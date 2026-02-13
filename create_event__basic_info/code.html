@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Create Event: Basic Info</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#8c2bee",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#191022",
+                    },
+                    fontFamily: {
+                        "display": ["Be Vietnam Pro", "Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for horizontal scroll areas */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-white">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto shadow-2xl bg-background-light dark:bg-background-dark">
+<!-- TopAppBar -->
+<div class="flex items-center px-4 pt-6 pb-2 justify-between bg-background-light dark:bg-background-dark sticky top-0 z-50 backdrop-blur-md bg-opacity-90 dark:bg-opacity-90">
+<button class="text-gray-900 dark:text-white flex size-12 shrink-0 items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-2xl">close</span>
+</button>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Create Event</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="text-primary text-base font-bold leading-normal tracking-[0.015em] shrink-0 disabled:opacity-50 disabled:cursor-not-allowed">Next</button>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="flex flex-col gap-3 px-6 pt-2 pb-6">
+<div class="flex gap-6 justify-between">
+<p class="text-gray-500 dark:text-gray-400 text-sm font-medium leading-normal">Step 1 of 4: Basic Info</p>
+<p class="text-primary text-sm font-bold">25%</p>
+</div>
+<div class="rounded-full bg-gray-200 dark:bg-[#4d3267] h-2 w-full overflow-hidden">
+<div class="h-full rounded-full bg-primary transition-all duration-300 ease-out" style="width: 25%;"></div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto pb-24">
+<!-- Video Upload Hero -->
+<div class="px-4 mb-8">
+<div class="relative w-full aspect-[4/5] rounded-xl overflow-hidden group cursor-pointer border-2 border-dashed border-gray-300 dark:border-gray-600 hover:border-primary dark:hover:border-primary transition-colors bg-gray-100 dark:bg-[#261933]">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent z-10"></div>
+<!-- Background Placeholder Image -->
+<div class="w-full h-full bg-center bg-cover opacity-50 transition-transform duration-700 group-hover:scale-105" data-alt="Blurred party lights abstract background purple and pink" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDvnS5dp8_AHepFXwYBXwf37vyr47aXNLxqzBBmP_ef98_1CUVdSmzBLqI5rhL5pf_tphwo0NHADSJCNd8Lg3hnQghDR6MvfoUQamQNZF1uGGZC6XBowUAV6zmfzPF2xoo1ZZ7RC9B82t73Lnf6VjbL7fTDXhxzfIy1L7jHej-p2JUDVwdbkhnSsI7DiF3V_qWTunWDcze_HA3C51AOWRl799BBxjoszxpckcj7lhCvXVdZCv646N5O3UyONmyhyFF295LjGfgwd-0U");'>
+</div>
+<div class="absolute inset-0 flex flex-col items-center justify-center z-20 gap-4 p-6 text-center">
+<div class="size-16 rounded-full bg-primary/20 backdrop-blur-sm flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300">
+<span class="material-symbols-outlined text-3xl">videocam</span>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-white text-xl font-bold leading-tight">Show them the vibe</p>
+<p class="text-gray-300 text-sm font-medium">Add a cover video (9:16)</p>
+</div>
+<button class="mt-2 flex items-center justify-center rounded-full h-10 px-6 bg-primary text-white text-sm font-bold shadow-lg hover:shadow-primary/50 transition-shadow">
+<span class="material-symbols-outlined text-lg mr-2">upload</span>
+                            Upload Video
+                        </button>
+</div>
+</div>
+</div>
+<!-- Form Fields -->
+<div class="px-4 flex flex-col gap-6">
+<!-- Event Name -->
+<div class="flex flex-col gap-2">
+<label class="text-gray-900 dark:text-white text-sm font-bold uppercase tracking-wide ml-1">Event Name</label>
+<input class="w-full h-14 rounded-full bg-white dark:bg-[#261933] border border-gray-200 dark:border-transparent focus:border-primary focus:ring-0 text-gray-900 dark:text-white px-6 placeholder-gray-400 dark:placeholder-gray-500 font-medium text-lg transition-all shadow-sm" placeholder="e.g. Neon Rooftop Party" type="text"/>
+</div>
+<!-- Category Selector -->
+<div class="flex flex-col gap-3">
+<label class="text-gray-900 dark:text-white text-sm font-bold uppercase tracking-wide ml-1">Category</label>
+<div class="flex gap-3 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4">
+<!-- Active Item -->
+<button class="shrink-0 h-10 px-5 rounded-full bg-primary text-white text-sm font-bold shadow-md shadow-primary/20 whitespace-nowrap flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">music_note</span>
+                            Music
+                        </button>
+<!-- Inactive Items -->
+<button class="shrink-0 h-10 px-5 rounded-full bg-gray-200 dark:bg-[#261933] text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-[#3d2a50] transition-colors text-sm font-medium whitespace-nowrap flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">nightlife</span>
+                            Nightlife
+                        </button>
+<button class="shrink-0 h-10 px-5 rounded-full bg-gray-200 dark:bg-[#261933] text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-[#3d2a50] transition-colors text-sm font-medium whitespace-nowrap flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">restaurant</span>
+                            Food
+                        </button>
+<button class="shrink-0 h-10 px-5 rounded-full bg-gray-200 dark:bg-[#261933] text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-[#3d2a50] transition-colors text-sm font-medium whitespace-nowrap flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">palette</span>
+                            Arts
+                        </button>
+</div>
+</div>
+<!-- Date & Time -->
+<div class="flex flex-col gap-2">
+<label class="text-gray-900 dark:text-white text-sm font-bold uppercase tracking-wide ml-1">Date &amp; Time</label>
+<div class="relative">
+<input class="w-full h-14 rounded-full bg-white dark:bg-[#261933] border border-gray-200 dark:border-transparent focus:border-primary focus:ring-0 text-gray-900 dark:text-white pl-12 pr-6 placeholder-gray-400 dark:placeholder-gray-500 font-medium text-base transition-all shadow-sm appearance-none" type="datetime-local"/>
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary text-2xl pointer-events-none">calendar_month</span>
+</div>
+</div>
+<!-- Location -->
+<div class="flex flex-col gap-2 mb-8">
+<label class="text-gray-900 dark:text-white text-sm font-bold uppercase tracking-wide ml-1">Location</label>
+<div class="relative group">
+<input class="w-full h-14 rounded-full bg-white dark:bg-[#261933] border border-gray-200 dark:border-transparent focus:border-primary focus:ring-0 text-gray-900 dark:text-white pl-12 pr-6 placeholder-gray-400 dark:placeholder-gray-500 font-medium text-base transition-all shadow-sm" placeholder="Search for a venue or address" type="text"/>
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary text-2xl transition-transform group-focus-within:scale-110">location_on</span>
+<div class="absolute right-2 top-1/2 -translate-y-1/2">
+<button class="bg-primary/10 hover:bg-primary/20 text-primary p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined text-xl">my_location</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom CTA (Mobile Convenience) -->
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-white via-white to-transparent dark:from-[#191022] dark:via-[#191022] dark:to-transparent pt-12 max-w-md mx-auto pointer-events-none">
+<button class="w-full h-14 rounded-full bg-primary text-white text-lg font-bold shadow-lg shadow-primary/30 active:scale-[0.98] transition-all hover:bg-primary/90 flex items-center justify-center gap-2 pointer-events-auto">
+                Next Step
+                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</body></html>

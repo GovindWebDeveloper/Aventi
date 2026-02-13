@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smart Event Calendar</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f23684",
+                        "background-light": "#f8f6f7",
+                        "background-dark": "#180a10", /* Slightly darker than provided to make cards pop */
+                        "card-dark": "#2a151f",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for clean UI */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-white antialiased transition-colors duration-200">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden pb-24">
+<!-- TopAppBar -->
+<div class="sticky top-0 z-30 flex items-center bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md p-4 pb-2 justify-between border-b border-gray-200 dark:border-white/5">
+<div class="text-gray-900 dark:text-white flex size-12 shrink-0 items-center cursor-pointer hover:opacity-70 transition-opacity">
+<span class="material-symbols-outlined" style="font-size: 24px;">arrow_back</span>
+</div>
+<h2 class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center uppercase">October 2023</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="flex size-12 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-transparent text-gray-900 dark:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 24px;">search</span>
+</button>
+</div>
+</div>
+<!-- SegmentedButtons -->
+<div class="flex px-4 py-3 bg-background-light dark:bg-background-dark">
+<div class="flex h-12 flex-1 items-center justify-center rounded-full bg-gray-200 dark:bg-[#482332] p-1 relative">
+<!-- Visual Indicator Animation could be added here, keeping it simple for now -->
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-full px-2 has-[:checked]:bg-white dark:has-[:checked]:bg-background-dark has-[:checked]:shadow-sm transition-all duration-200">
+<span class="truncate text-gray-600 dark:text-[#ca91a9] has-[:checked]:text-primary font-bold text-sm">Overview</span>
+<input class="invisible w-0 absolute" name="view-toggle" type="radio" value="Overview"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-full px-2 has-[:checked]:bg-white dark:has-[:checked]:bg-background-dark has-[:checked]:shadow-sm transition-all duration-200">
+<span class="truncate text-gray-600 dark:text-[#ca91a9] has-[:checked]:text-primary font-bold text-sm">Timeline</span>
+<input checked="" class="invisible w-0 absolute" name="view-toggle" type="radio" value="Timeline"/>
+</label>
+</div>
+</div>
+<!-- Collapsible Monthly Calendar (CalendarPicker) -->
+<div class="flex flex-col bg-background-light dark:bg-background-dark transition-all duration-300 overflow-hidden">
+<div class="flex flex-wrap items-center justify-center gap-6 px-4 pb-4">
+<div class="flex w-full flex-1 flex-col gap-0.5">
+<!-- Weekday Headers -->
+<div class="grid grid-cols-7 mb-2">
+<p class="text-gray-400 dark:text-white/60 text-[11px] font-bold uppercase tracking-wider flex h-8 w-full items-center justify-center">S</p>
+<p class="text-gray-400 dark:text-white/60 text-[11px] font-bold uppercase tracking-wider flex h-8 w-full items-center justify-center">M</p>
+<p class="text-gray-400 dark:text-white/60 text-[11px] font-bold uppercase tracking-wider flex h-8 w-full items-center justify-center">T</p>
+<p class="text-gray-400 dark:text-white/60 text-[11px] font-bold uppercase tracking-wider flex h-8 w-full items-center justify-center">W</p>
+<p class="text-gray-400 dark:text-white/60 text-[11px] font-bold uppercase tracking-wider flex h-8 w-full items-center justify-center">T</p>
+<p class="text-gray-400 dark:text-white/60 text-[11px] font-bold uppercase tracking-wider flex h-8 w-full items-center justify-center">F</p>
+<p class="text-gray-400 dark:text-white/60 text-[11px] font-bold uppercase tracking-wider flex h-8 w-full items-center justify-center">S</p>
+</div>
+<!-- Calendar Days Grid -->
+<div class="grid grid-cols-7 gap-y-2">
+<!-- Empty start -->
+<div class="col-start-1 col-span-3"></div>
+<!-- Days -->
+<button class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium leading-normal relative group">
+<div class="flex size-8 mx-auto items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-white/10 transition-colors">1</div>
+</button>
+<button class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium leading-normal relative group">
+<div class="flex size-8 mx-auto items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-white/10 transition-colors">2</div>
+</button>
+<button class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium leading-normal relative group">
+<div class="flex size-8 mx-auto items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-white/10 transition-colors">3</div>
+</button>
+<button class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium leading-normal relative group">
+<div class="flex size-8 mx-auto items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-white/10 transition-colors">4</div>
+</button>
+<!-- Event Dot Example -->
+<button class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium leading-normal relative group">
+<div class="flex size-8 mx-auto items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-white/10 transition-colors">5</div>
+<div class="absolute bottom-1 left-1/2 -translate-x-1/2 size-1 rounded-full bg-primary"></div>
+</button>
+<button class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium leading-normal relative group">
+<div class="flex size-8 mx-auto items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-white/10 transition-colors">6</div>
+</button>
+<button class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium leading-normal relative group">
+<div class="flex size-8 mx-auto items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-white/10 transition-colors">7</div>
+</button>
+<button class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium leading-normal relative group">
+<div class="flex size-8 mx-auto items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-white/10 transition-colors">8</div>
+</button>
+<button class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium leading-normal relative group">
+<div class="flex size-8 mx-auto items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-white/10 transition-colors">9</div>
+</button>
+<button class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium leading-normal relative group">
+<div class="flex size-8 mx-auto items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-white/10 transition-colors">10</div>
+</button>
+<button class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium leading-normal relative group">
+<div class="flex size-8 mx-auto items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-white/10 transition-colors">11</div>
+</button>
+<button class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium leading-normal relative group">
+<div class="flex size-8 mx-auto items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-white/10 transition-colors">12</div>
+<div class="absolute bottom-1 left-1/2 -translate-x-1/2 size-1 rounded-full bg-primary"></div>
+</button>
+<button class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium leading-normal relative group">
+<div class="flex size-8 mx-auto items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-white/10 transition-colors">13</div>
+<div class="absolute bottom-1 left-1/2 -translate-x-1/2 size-1 rounded-full bg-primary"></div>
+</button>
+<!-- Selected Day -->
+<button class="h-10 w-full text-white text-sm font-bold leading-normal relative group shadow-primary/40 drop-shadow-lg">
+<div class="flex size-8 mx-auto items-center justify-center rounded-full bg-primary shadow-lg shadow-primary/50 ring-2 ring-background-light dark:ring-background-dark ring-offset-2 ring-offset-primary">14</div>
+</button>
+<button class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium leading-normal relative group">
+<div class="flex size-8 mx-auto items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-white/10 transition-colors">15</div>
+<div class="absolute bottom-1 left-1/2 -translate-x-1/2 size-1 rounded-full bg-gray-400"></div> <!-- Recommended -->
+</button>
+<button class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium leading-normal relative group">
+<div class="flex size-8 mx-auto items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-white/10 transition-colors">16</div>
+<div class="absolute bottom-1 left-1/2 -translate-x-1/2 size-1 rounded-full bg-gray-400"></div> <!-- Recommended -->
+</button>
+<button class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium leading-normal relative group opacity-40">
+<div class="flex size-8 mx-auto items-center justify-center rounded-full">17</div>
+</button>
+<button class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium leading-normal relative group opacity-40">
+<div class="flex size-8 mx-auto items-center justify-center rounded-full">18</div>
+</button>
+</div>
+<!-- Drag handle / Expand hint -->
+<div class="flex justify-center mt-2">
+<div class="h-1 w-12 bg-gray-300 dark:bg-white/10 rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- SectionHeader: Current Day View -->
+<div class="sticky top-[138px] z-20 bg-background-light dark:bg-background-dark border-t border-gray-200 dark:border-white/5">
+<div class="flex justify-between items-center px-4 py-3">
+<h3 class="text-gray-900 dark:text-white text-xl font-bold leading-tight tracking-[-0.015em]">Friday, Oct 14th</h3>
+<span class="text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full uppercase tracking-wide">Day 2</span>
+</div>
+</div>
+<!-- Timeline: The core experience -->
+<div class="flex-1 px-4 relative">
+<!-- Timeline Grid Container -->
+<div class="grid grid-cols-[48px_1fr] gap-x-4 pb-8">
+<!-- 14:00 Block -->
+<div class="flex flex-col items-center pt-2">
+<span class="text-xs font-medium text-gray-500 dark:text-gray-400">14:00</span>
+<div class="mt-2 w-[2px] bg-gray-200 dark:bg-white/10 h-full grow rounded-full"></div>
+</div>
+<div class="py-2 group">
+<!-- Event Card 1 -->
+<div class="relative overflow-hidden rounded-[2rem] aspect-[16/9] shadow-lg shadow-black/20">
+<!-- Background Image -->
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="Excited crowd at a music festival with stage lights" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDQra-sFucdCjg5nCFQbEHknbdV1R4sAmQ2eZ1eYVhGfnltwr3yxJFONjkXUOM7vYxnaI2_msWx5AToZz2ytuLA-YMMOEJaQjbyYUS09e3XTpuEfBccAxUm7K_qeqyu1CMITuNaH-ybQbvpezzTSwc-tzuEIHDLQjLw8sp3TWpD0HNcIniSlOz4ByZe2SB1MBctYjZd6-jN_vkY-0PwGx9F5IxjRqZj0l73fVxfh0zwmOyCIyILOxHPPGEPQSWKBRKDm0dwkxey_pXO');">
+</div>
+<!-- Gradient Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+<!-- Live Badge -->
+<div class="absolute top-4 right-4 bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 animate-pulse">
+<div class="size-1.5 bg-white rounded-full"></div> LIVE
+                         </div>
+<!-- Content -->
+<div class="absolute bottom-0 left-0 p-5 w-full">
+<div class="flex items-end justify-between">
+<div>
+<h4 class="text-white text-2xl font-bold tracking-tight mb-1">DJ Snake</h4>
+<div class="flex items-center gap-2 text-white/80 text-sm font-medium">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                                        Sahara Tent
+                                    </div>
+</div>
+<button class="size-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center text-white hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-center mt-2 px-1">
+<span class="text-xs font-medium text-gray-500 dark:text-gray-400">14:00 - 15:00</span>
+<div class="flex -space-x-2">
+<img alt="Friend 1" class="size-6 rounded-full border-2 border-background-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQrYx-AxoZmffFS3Qe4n8EYgzO4gUyPrxrN6B71_WBgUX0Vle9-5jwK9n4eHIiM6lrXvsxyMWmMVNjj5PGO43s60fXD10c2yUC-xd_SiD-e-bb2Ftx-pzIImK7W6ZpFAz3aeUY8kLUocreyIfsNRI1MwCwVGs7BhB4MufSByjlFJ-hw9QRtGWSza-pSMpn_2zvzx7azJ3Sff74dcGh0NHpstOdu3dYJeVzhL8X6uOGg1DpZxmUCm4y8MYhfLlf8mfL5NeOiLdLPvQC"/>
+<img alt="Friend 2" class="size-6 rounded-full border-2 border-background-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTO0fk74XUE5IMN-wjvia2UaUFGXupeDUk9syzsXPYy_yh-pg5kzidQY-Um2FmxkceQWIoSscbUKYHfuQSzVl8ijVvdpiaaT4g-Zi95agGXozdXF5uHvFT9yDKIlHSK5qBYSAZLoitbXNcs8o9R9WhZTQJU8dNEA1S55TsZ0MS3U9VT_TCxDwKqz388nTw5baEHW_aT9tPldm-nUyvdjeyBcJlE3wiMX9AClecerP3d4hYmxvigBWYLUWSXv-PM7JH3o7f0ulUbSTd"/>
+<div class="size-6 rounded-full border-2 border-background-dark bg-gray-700 text-[8px] text-white flex items-center justify-center">+3</div>
+</div>
+</div>
+</div>
+<!-- 15:30 Block -->
+<div class="flex flex-col items-center pt-2">
+<div class="w-[2px] bg-gray-200 dark:bg-white/10 h-4 rounded-full"></div>
+<span class="text-xs font-medium text-gray-500 dark:text-gray-400 my-2">15:30</span>
+<div class="w-[2px] bg-gray-200 dark:bg-white/10 h-full grow rounded-full"></div>
+</div>
+<div class="py-2 group">
+<!-- Event Card 2 -->
+<div class="relative overflow-hidden rounded-[2rem] aspect-[16/9] shadow-lg shadow-black/20 border border-white/5">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="Musician playing electric guitar on a large stage" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAbN3bGjtKJrz8fOU-cQlHncjBtBaS6lA6N4uH7JESFpoCMhTTEkiJWRVUt3O5zJXr2UWebA16jtAtWTtZC_YCkV9uqCX11xkHUcuGWFAOmrslcvTwaRaRcJZDbKZ_dC6EwbJs6XY4kyQQhdqHQ3OdBDaVw7QeZFdGd1XfW9zkYrBKh_a2Q0T014sEFNt2fyaJdSzjM2QErDwaeJwqKZw_hSMGJHWo_jco31EIPLapd0opYuotDcqcmImNAnfPpbbit87CnxlgahqsR');">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-5 w-full">
+<h4 class="text-white text-2xl font-bold tracking-tight mb-1">Glass Animals</h4>
+<div class="flex items-center gap-2 text-white/80 text-sm font-medium">
+<span class="material-symbols-outlined text-[16px] text-primary">podium</span>
+                                Main Stage
+                            </div>
+</div>
+</div>
+</div>
+<!-- 16:30 Gap / Recommendations -->
+<div class="flex flex-col items-center pt-1">
+<div class="w-[2px] bg-gray-200 dark:bg-white/10 h-4 rounded-full"></div>
+<div class="size-8 rounded-full bg-gray-100 dark:bg-white/10 flex items-center justify-center text-primary z-10 ring-4 ring-background-light dark:ring-background-dark">
+<span class="material-symbols-outlined text-sm">spark</span>
+</div>
+<div class="w-[2px] bg-gray-200 dark:bg-white/10 h-full grow rounded-full"></div>
+</div>
+<div class="py-4">
+<div class="rounded-3xl border border-dashed border-gray-300 dark:border-white/20 p-4 bg-gray-50 dark:bg-white/5">
+<div class="flex justify-between items-start mb-3">
+<div>
+<h5 class="text-gray-900 dark:text-white font-bold text-base">Free Time</h5>
+<p class="text-gray-500 dark:text-[#ca91a9] text-sm">16:30 - 18:00</p>
+</div>
+<span class="text-xs font-bold bg-white/10 text-white px-2 py-1 rounded-lg border border-white/10 hidden dark:block">1.5h</span>
+</div>
+<!-- Mini Recommendations Rail -->
+<div class="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
+<div class="min-w-[120px] rounded-2xl bg-white dark:bg-[#2a151f] p-3 shadow-sm border border-gray-100 dark:border-white/5">
+<div class="size-8 rounded-full bg-orange-500/20 text-orange-500 flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-sm">fastfood</span>
+</div>
+<p class="text-xs font-bold text-gray-900 dark:text-white">Food Court</p>
+<p class="text-[10px] text-gray-500 dark:text-gray-400">5 min walk</p>
+</div>
+<div class="min-w-[120px] rounded-2xl bg-white dark:bg-[#2a151f] p-3 shadow-sm border border-gray-100 dark:border-white/5">
+<div class="size-8 rounded-full bg-purple-500/20 text-purple-500 flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-sm">palette</span>
+</div>
+<p class="text-xs font-bold text-gray-900 dark:text-white">Art Install</p>
+<p class="text-[10px] text-gray-500 dark:text-gray-400">Nearby</p>
+</div>
+</div>
+</div>
+</div>
+<!-- 18:00 Block -->
+<div class="flex flex-col items-center pt-2">
+<span class="text-xs font-medium text-gray-500 dark:text-gray-400">18:00</span>
+<div class="mt-2 w-[2px] bg-gray-200 dark:bg-white/10 h-full grow rounded-full"></div>
+</div>
+<div class="py-2 group pb-24">
+<!-- Event Card 3 -->
+<div class="relative overflow-hidden rounded-[2rem] aspect-[16/9] shadow-lg shadow-black/20 border border-white/5">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="Band silhouette performing on outdoor theatre stage with smoke" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBtFSk8oV9cisfcV14Keso5qL50jB3oGdNvarCjkSN5WlIN8YYk7Jz2E6ZaF0G9GuLG-PkK9YntaKFmDObkQ71Zai6jl8GFYSfLV4uu4C3BWmf59zgSevke8EXTq2HjuHpBrwOeqGTZ5tKKEx8VH1DwODoPSmkNBhCTGbnjsG8viPOpC_JipHrFvcjMIhOhMqb4yFPIjCvNGVPh6-S_ngGXM-bZ7duPLro_NyzuvDVsNvLE9H_OWhZHV4KtMwQ_clzcsN1IvJoKMk1C');">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+<!-- Clash Warning Example -->
+<div class="absolute top-0 right-0 p-3">
+<div class="bg-red-500/90 backdrop-blur text-white text-[10px] font-bold px-2 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">warning</span> CLASH
+                             </div>
+</div>
+<div class="absolute bottom-0 left-0 p-5 w-full">
+<h4 class="text-white text-2xl font-bold tracking-tight mb-1">The Strokes</h4>
+<div class="flex items-center gap-2 text-white/80 text-sm font-medium">
+<span class="material-symbols-outlined text-[16px]">theater_comedy</span>
+                                Outdoor Theatre
+                            </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Action Button -->
+<div class="fixed bottom-24 right-4 z-40">
+<button class="flex items-center justify-center size-14 rounded-full bg-primary text-white shadow-xl shadow-primary/40 hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+<!-- Bottom Navigation -->
+<div class="fixed bottom-0 left-0 w-full z-50 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-xl border-t border-gray-200 dark:border-white/5 pb-6 pt-2">
+<div class="flex justify-around items-center">
+<button class="flex flex-col items-center gap-1 p-2 text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 p-2 text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">
+<span class="material-symbols-outlined">explore</span>
+<span class="text-[10px] font-medium">Discover</span>
+</button>
+<button class="flex flex-col items-center gap-1 p-2 text-primary">
+<span class="material-symbols-outlined fill-current">calendar_month</span>
+<span class="text-[10px] font-bold">Schedule</span>
+</button>
+<button class="flex flex-col items-center gap-1 p-2 text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="text-[10px] font-medium">Inbox</span>
+</button>
+<button class="flex flex-col items-center gap-1 p-2 text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

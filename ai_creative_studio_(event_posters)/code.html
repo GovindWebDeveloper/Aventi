@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Creative Studio</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#8c2bee",
+                "background-light": "#f7f6f8",
+                "background-dark": "#191022",
+                "surface-dark": "#2d1b3e",
+                "surface-light": "#ffffff",
+              },
+              fontFamily: {
+                "display": ["Space Grotesk", "sans-serif"],
+                "body": ["Noto Sans", "sans-serif"],
+              },
+              borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+            },
+          },
+        }
+      </script>
+<style>
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen flex flex-col overflow-hidden text-gray-900 dark:text-white">
+<!-- Header -->
+<header class="flex items-center justify-between p-4 z-20 relative">
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-white/10 backdrop-blur-md active:bg-white/20 transition">
+<span class="material-symbols-outlined text-white">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold tracking-tight">Create Event Poster</h1>
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-primary text-white shadow-[0_0_15px_rgba(140,43,238,0.5)]">
+<span class="material-symbols-outlined">check</span>
+</button>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col relative z-10 w-full max-w-md mx-auto h-full">
+<!-- Input Section -->
+<div class="px-4 pb-2 pt-2">
+<div class="relative group">
+<div class="absolute -inset-0.5 bg-gradient-to-r from-primary to-pink-600 rounded-xl blur opacity-30 group-focus-within:opacity-75 transition duration-500"></div>
+<div class="relative flex items-center bg-surface-dark rounded-xl p-1 pr-2">
+<span class="material-symbols-outlined text-gray-400 ml-3 mr-2">magic_button</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-white placeholder-gray-400 py-3 text-sm font-medium" placeholder="Describe your vibe (e.g., Cyberpunk Party)" type="text" value="Cyberpunk Rooftop Party"/>
+<button class="bg-primary hover:bg-primary/90 text-white p-2 rounded-lg transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">send</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Style Chips -->
+<div class="flex gap-2 overflow-x-auto px-4 py-4 scrollbar-hide pb-6">
+<button class="flex items-center gap-2 px-4 py-2 rounded-full bg-primary text-white border border-primary shadow-[0_0_10px_rgba(140,43,238,0.4)] whitespace-nowrap transition-all">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+<span class="text-sm font-bold">Neon</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-full bg-surface-dark border border-white/10 text-gray-300 whitespace-nowrap hover:bg-white/10 transition-all">
+<span class="material-symbols-outlined text-[18px]">brush</span>
+<span class="text-sm font-medium">Minimalist</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-full bg-surface-dark border border-white/10 text-gray-300 whitespace-nowrap hover:bg-white/10 transition-all">
+<span class="material-symbols-outlined text-[18px]">texture</span>
+<span class="text-sm font-medium">Grunge</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-full bg-surface-dark border border-white/10 text-gray-300 whitespace-nowrap hover:bg-white/10 transition-all">
+<span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+<span class="text-sm font-medium">Futuristic</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-full bg-surface-dark border border-white/10 text-gray-300 whitespace-nowrap hover:bg-white/10 transition-all">
+<span class="material-symbols-outlined text-[18px]">radio</span>
+<span class="text-sm font-medium">Retro</span>
+</button>
+</div>
+<!-- Generated Results (Main Canvas) -->
+<div class="flex-1 relative flex flex-col items-center justify-center px-4 min-h-0">
+<!-- Central Carousel -->
+<div class="w-full h-full max-h-[500px] flex items-center justify-center gap-4 overflow-visible relative">
+<!-- Previous Preview (Peeking) -->
+<div class="absolute left-[-85%] md:left-[-60%] w-[80%] h-[85%] opacity-40 scale-90 blur-[1px] rounded-[2rem] overflow-hidden border border-white/10">
+<div class="w-full h-full bg-cover bg-center" data-alt="Dark neon cityscape poster design" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCB2IlmpQJfaprUhSG4d97dnhIHp_u_HfnhiqEz7LGi73KtkzUB6BD5KstWeMj0vWqEbCSycVo1Y0Cwpjh4XIQhkCbTccNyNZPRihj4QVc-BiRcs9Yw-050kcJa3YuSYgexjUlRtPVSFz-hRRZY56ROS_okYp7uZI4G-pfi9Q0jDKecfKf419LRH81fWRyasEh8ThGho8c_pem5mC3J905CwZPtgMMVvxfCKoAOlwklHiLHEgK8DqiH-nQfpwsjaXXqwoTwiPB1GbLs");'></div>
+</div>
+<!-- Main Active Card -->
+<div class="relative w-full max-w-[320px] aspect-[3/4] rounded-[2.5rem] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10 group">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Cyberpunk rooftop party poster with neon pink and blue lighting" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB0bcnPYpAITrSSgA_h3HPHy4kgBc4KsRfw6iD-bkeGzZ8TzkO3quQIlDnztk-Hx9XJ8zMNr2xklRvraxhJAdsFQ046HUPbQTVlKGxjquKXgabbaUQpMDGVRhF1O3KyCZ5kVeLOdVLRRWuTEPwfLTmMA2OErZQXzCofA7YhsQQEFwA-06iJr-79o25U0WHY7a7lJDK2ZQkCRIVrixDAkMLlZrTMTtInu0mSQsAc16E9j_yQO852y459oBVQZvJciS7UCJyy04oYvSbB");'></div>
+<!-- Poster Content Overlay (Editable) -->
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/90 p-6 flex flex-col justify-end">
+<div class="border-l-4 border-primary pl-4 mb-2">
+<h2 class="text-3xl font-bold text-white leading-none tracking-tighter drop-shadow-lg">NEON<br/>NIGHTS</h2>
+</div>
+<div class="flex flex-col gap-1 text-gray-200 text-sm font-medium">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">calendar_month</span>
+<span>SAT, OCT 24 • 10 PM</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>SKYBAR ROOFTOP</span>
+</div>
+</div>
+</div>
+<!-- Selected Indicator -->
+<div class="absolute top-4 right-4 bg-primary/90 backdrop-blur text-white text-xs font-bold px-3 py-1 rounded-full border border-white/20">
+                        V2
+                    </div>
+</div>
+<!-- Next Preview (Peeking) -->
+<div class="absolute right-[-85%] md:right-[-60%] w-[80%] h-[85%] opacity-40 scale-90 blur-[1px] rounded-[2rem] overflow-hidden border border-white/10">
+<div class="w-full h-full bg-cover bg-center" data-alt="Abstract colorful glitch art poster" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDdZngYN1uFX7ZRjn8bi-44YghiZoGDTdthT3Ev9fILpmTIsYTAhslQYwfnTmKGgvfLo1RpCiG4_5Z0-uhIdO2lFWQ6VC8S0PFvdezx0iM02cnWm_1Tjz4WGoIO_CZsVGB5E8jTb_z7NnxSF42Qojtxu05HqIHpdRhu_FT69uVIvWGtqLcRveQmHIlatn67qjJsEWg2woDsNz36t-UrLh-Q7oGPEeLwsT7esYDB45JjVZit6VfbF1F_5ECdc9JIjzVmTfASkL7Ap9K5");'></div>
+</div>
+</div>
+<!-- Floating Editor Toolbar -->
+<div class="absolute right-4 bottom-8 flex flex-col gap-4">
+<button class="group relative flex flex-col items-center gap-1">
+<div class="w-12 h-12 rounded-full bg-surface-dark border border-white/10 flex items-center justify-center shadow-lg hover:bg-surface-dark/80 hover:scale-105 transition-all active:scale-95">
+<span class="material-symbols-outlined text-white">title</span>
+</div>
+<span class="text-[10px] font-medium text-white/60 opacity-0 group-hover:opacity-100 transition absolute right-14 top-4 bg-black/50 px-2 py-1 rounded backdrop-blur-md">Text</span>
+</button>
+<button class="group relative flex flex-col items-center gap-1">
+<div class="w-12 h-12 rounded-full bg-surface-dark border border-white/10 flex items-center justify-center shadow-lg hover:bg-surface-dark/80 hover:scale-105 transition-all active:scale-95">
+<span class="material-symbols-outlined text-white">palette</span>
+</div>
+<span class="text-[10px] font-medium text-white/60 opacity-0 group-hover:opacity-100 transition absolute right-14 top-4 bg-black/50 px-2 py-1 rounded backdrop-blur-md">Color</span>
+</button>
+<button class="group relative flex flex-col items-center gap-1">
+<div class="w-12 h-12 rounded-full bg-surface-dark border border-white/10 flex items-center justify-center shadow-lg hover:bg-surface-dark/80 hover:scale-105 transition-all active:scale-95">
+<span class="material-symbols-outlined text-white">dashboard</span>
+</div>
+<span class="text-[10px] font-medium text-white/60 opacity-0 group-hover:opacity-100 transition absolute right-14 top-4 bg-black/50 px-2 py-1 rounded backdrop-blur-md">Layout</span>
+</button>
+<button class="group relative flex flex-col items-center gap-1">
+<div class="w-12 h-12 rounded-full bg-primary border border-white/20 flex items-center justify-center shadow-[0_0_15px_rgba(140,43,238,0.4)] hover:bg-primary/90 hover:scale-105 transition-all active:scale-95 animate-pulse">
+<span class="material-symbols-outlined text-white">cached</span>
+</div>
+<span class="text-[10px] font-medium text-white/60 opacity-0 group-hover:opacity-100 transition absolute right-14 top-4 bg-black/50 px-2 py-1 rounded backdrop-blur-md">Regenerate</span>
+</button>
+</div>
+</div>
+<!-- Bottom Action Bar -->
+<div class="p-4 pt-2 bg-gradient-to-t from-background-dark via-background-dark/80 to-transparent">
+<button class="w-full bg-white text-black font-bold text-lg py-4 rounded-full shadow-lg hover:bg-gray-100 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+<span>Next</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</main>
+<!-- Background Elements for Atmosphere -->
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none z-0 overflow-hidden">
+<div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-primary rounded-full blur-[120px] opacity-20 animate-pulse"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-600 rounded-full blur-[100px] opacity-10"></div>
+</div>
+</body></html>

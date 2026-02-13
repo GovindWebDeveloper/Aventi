@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Digital Ticket &amp; QR Code</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#8c2bee",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#191022",
+                    },
+                    fontFamily: {
+                        "display": ["Be Vietnam Pro", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Ticket Tear Effect */
+        .ticket-tear {
+            position: relative;
+        }
+        .ticket-tear::before,
+        .ticket-tear::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 20px;
+            height: 20px;
+            background-color: #1a1122; /* Matches the dark overlay background */
+            border-radius: 50%;
+            transform: translateY(-50%);
+        }
+        .ticket-tear::before { left: -10px; }
+        .ticket-tear::after { right: -10px; }
+        
+        /* Glassmorphism utilities */
+        .glass-panel {
+            background: rgba(25, 16, 34, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased overflow-hidden">
+<!-- Background Layer (Immersive) -->
+<div class="fixed inset-0 z-0">
+<div class="absolute inset-0 bg-[#191022]/80 z-10"></div> <!-- Dark Overlay -->
+<!-- Background Image: Blurred concert atmosphere -->
+<img alt="Background" class="w-full h-full object-cover blur-xl opacity-60 scale-110" data-alt="Blurred background showing concert lights and crowd in purple hues" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXuxRBeBLH1_R-Q6ArnB2_cE5KNul2gktc5TuMdWt_FTtP2j1TDvPY9OVCHRlKbSSn2DqfkI2LjHO5gwN5L7RYp7ZHZWK1Y-hj3IPo9snzzgVebxP122iMn3f4httZQFs4pG-s1Lx4u7WcQdjAhH9uMyCAc_sPby8FcR3InUOxDkXtAfWMouBwNPrCQ6olwol3X_yONPkmTmKlJdziIX9IhOHAsQP2nW8R-imbVUJRtKnAhnCwuORb-1QbGWgrD8qN2SwQjem-sLQQ"/>
+</div>
+<!-- Main Content -->
+<div class="relative z-20 flex flex-col h-screen max-w-md mx-auto w-full">
+<!-- Top Bar -->
+<div class="flex items-center justify-between p-4 pt-6">
+<div class="w-10"></div> <!-- Spacer for centering -->
+<h1 class="text-white text-lg font-bold tracking-tight">My Ticket</h1>
+<button class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white hover:bg-white/20 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 20px;">close</span>
+</button>
+</div>
+<!-- Ticket Area -->
+<div class="flex-1 flex flex-col items-center justify-center px-6 py-2 overflow-y-auto no-scrollbar">
+<!-- Ticket Card -->
+<div class="w-full bg-[#231b2e] dark:bg-[#231b2e] rounded-[32px] overflow-hidden shadow-2xl border border-white/5 flex flex-col">
+<!-- Ticket Header Image -->
+<div class="h-48 relative w-full shrink-0">
+<img class="w-full h-full object-cover" data-alt="Exciting concert crowd with stage lights and confetti" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmjWKK5i0b0wDucYPGEZp-ODojilwtnHUgtPy5Jdrk1DK9WvkEl2PjrLfA7j2YTM8oIanBt-SffarhPRcNOHVe9JUe37X60m1soTF0EO8XVicW0XX_IXoeMN2nbCv1-KTykMHAvX-zYXfRzMNXf_EeWGa95w3Ypuu8VPfgssjKJhvutvfmwd5Wq2qSC83dUcJfKGNg8jTSVNpSwAGwhwCwx8asgdWmvhCOfuNWkOFj3gmfJploBJsK3QtMYq0NJ9frq0BVGhT6pf9U"/>
+<!-- Gradient Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-[#231b2e] via-transparent to-black/30"></div>
+<!-- Event Info Overlay -->
+<div class="absolute bottom-0 left-0 right-0 p-6">
+<h2 class="text-white text-3xl font-black leading-tight mb-1 drop-shadow-lg">Neon Nights Festival</h2>
+<div class="flex items-center gap-2 text-white/90 font-medium text-sm">
+<span class="material-symbols-outlined text-primary" style="font-size: 18px;">calendar_today</span>
+<span>Oct 14, 2023 • 8:00 PM</span>
+</div>
+</div>
+</div>
+<!-- Ticket Body -->
+<div class="flex flex-col items-center p-6 bg-[#231b2e] relative">
+<!-- QR Code Container -->
+<div class="bg-white p-5 rounded-3xl shadow-[0_0_40px_-10px_rgba(140,43,238,0.3)] mb-4 w-64 h-64 flex items-center justify-center relative group cursor-pointer">
+<!-- QR Code -->
+<img alt="QR Code" class="w-full h-full mix-blend-multiply opacity-90 group-hover:scale-105 transition-transform duration-300" data-alt="High contrast QR code for ticket scanning" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxZQnupNOTSrqxpun635l99Yfm0VDkUQ9Z7yf4FqFaXyY30B43A3zDC654NzjmAysUazzWovbXFw_YMMxuzGsL6xfQNLc3QDroL0hPVeiYBkOLLKdWytoCqVBXwB_RZ8QlEe0f6q8IXbuHQ0uUVDEzT_pBnDiO-n3Gvx8rq-5xYpMGKueX9BY8onEXcgMnRSTj_GYXBjyICj3kH7mHVqimTvBh3K_YHLOHVcngBtq4MOF1eGMFocsw4XctLU4L-w1I_6kA-4c7VhWT"/>
+<!-- Decorative corner accents for scanner feel -->
+<div class="absolute top-3 left-3 w-4 h-4 border-l-2 border-t-2 border-black rounded-tl-sm"></div>
+<div class="absolute top-3 right-3 w-4 h-4 border-r-2 border-t-2 border-black rounded-tr-sm"></div>
+<div class="absolute bottom-3 left-3 w-4 h-4 border-l-2 border-b-2 border-black rounded-bl-sm"></div>
+<div class="absolute bottom-3 right-3 w-4 h-4 border-r-2 border-b-2 border-black rounded-br-sm"></div>
+</div>
+<!-- Brightness Toggle -->
+<button class="flex items-center gap-2 text-primary hover:text-white transition-colors text-sm font-bold py-2 px-4 rounded-full bg-primary/10 hover:bg-primary/20">
+<span class="material-symbols-outlined" style="font-size: 18px;">brightness_7</span>
+<span>Max Brightness</span>
+</button>
+</div>
+<!-- Perforated Line Divider -->
+<div class="relative w-full h-8 bg-[#231b2e] flex items-center justify-center ticket-tear">
+<div class="w-full border-t-2 border-dashed border-white/10 mx-4"></div>
+</div>
+<!-- Ticket Details -->
+<div class="bg-[#231b2e] p-6 pt-2 pb-8">
+<div class="grid grid-cols-2 gap-y-6 gap-x-4">
+<!-- Location -->
+<div class="col-span-2">
+<p class="text-xs text-white/40 uppercase font-bold tracking-wider mb-1">Location</p>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-white/60 mt-0.5" style="font-size: 18px;">location_on</span>
+<div>
+<p class="text-white text-base font-bold leading-tight">The Grand Arena</p>
+<p class="text-white/60 text-sm">4 Penn Plaza, New York, NY</p>
+</div>
+</div>
+</div>
+<!-- Seat Info -->
+<div>
+<p class="text-xs text-white/40 uppercase font-bold tracking-wider mb-2">Section</p>
+<span class="inline-block bg-[#2d2438] text-white px-3 py-1.5 rounded-lg text-sm font-bold border border-white/5">
+                                Main Floor
+                            </span>
+</div>
+<div>
+<p class="text-xs text-white/40 uppercase font-bold tracking-wider mb-2">Seat</p>
+<div class="flex gap-2">
+<span class="inline-block bg-primary/20 text-primary px-3 py-1.5 rounded-lg text-sm font-bold">
+                                    Row G
+                                </span>
+<span class="inline-block bg-primary/20 text-primary px-3 py-1.5 rounded-lg text-sm font-bold">
+                                    #12
+                                </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Actions -->
+<div class="p-6 pb-8 bg-gradient-to-t from-[#191022] via-[#191022] to-transparent">
+<div class="flex flex-col gap-3">
+<!-- Apple Wallet Button -->
+<button class="w-full h-14 bg-black border border-[#333] active:scale-[0.98] transition-transform rounded-full flex items-center justify-center gap-3 group relative overflow-hidden">
+<div class="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<!-- Simple Wallet Icon mimic -->
+<div class="w-6 h-6 rounded bg-gradient-to-tr from-[#5E82FF] to-[#34D399] flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-white" style="font-size: 16px;">wallet</span>
+</div>
+<span class="text-white font-bold text-sm tracking-wide">Add to Apple Wallet</span>
+</button>
+<!-- Share Button -->
+<button class="w-full h-14 bg-primary text-white rounded-full font-bold text-base shadow-[0_4px_20px_rgba(140,43,238,0.4)] active:scale-[0.98] transition-all hover:bg-[#7a25d1] flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-size: 20px;">ios_share</span>
+                    Share with Friends
+                </button>
+</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Event Viral Challenges</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100;200;300;400;500;600;700;800;900&amp;family=Noto+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#8c2bee",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#191022",
+                    },
+                    fontFamily: {
+                        "display": ["Be Vietnam Pro", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white min-h-screen flex flex-col antialiased pb-24">
+<!-- Top App Bar -->
+<div class="sticky top-0 z-50 flex items-center justify-between p-4 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md transition-colors">
+<button class="flex size-10 items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-white" style="font-size: 24px;">arrow_back</span>
+</button>
+<div class="text-sm font-bold tracking-wide uppercase opacity-70">Challenge Details</div>
+<button class="flex size-10 items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-white" style="font-size: 24px;">share</span>
+</button>
+</div>
+<!-- Hero Section -->
+<div class="@container px-4 pt-2 pb-6">
+<div class="relative flex min-h-[320px] flex-col gap-6 overflow-hidden rounded-2xl bg-cover bg-center bg-no-repeat p-6 shadow-xl" data-alt="Abstract energetic purple and blue gradient light streams representing music and dance energy" style='background-image: linear-gradient(180deg, rgba(26, 17, 34, 0.1) 0%, rgba(26, 17, 34, 0.8) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuBM5qGU8LObJqn2napnf1PDY-CrEbIEQ_r48eOQJm6PSVNKdfJ-zYp2ctGTpZiuHjdFSkphToSu631xxZLdiVEXe24Gk5w9vOJH8rAWIT-xsFYfJkDXB1IurnZXdytKs3dqTs1kerkfjxlhmiXx7xvND3BYtwvIbkm_MMnhijcPq9qZTl4eaEP1azQuYoxAVKJlARdDShB6hSOyI_8Ajtrgv1tKwWaZYRenCUy1e-2xk9qZBnTgj_J3LrY85EH-72T7l_XfiCszVQIl");'>
+<div class="absolute top-4 right-4 rounded-full bg-black/40 px-3 py-1 text-xs font-bold text-white backdrop-blur-md border border-white/10">
+                Ends in 14h
+            </div>
+<div class="mt-auto flex flex-col items-center text-center gap-2">
+<div class="flex items-center gap-2 rounded-full bg-primary/20 px-3 py-1 backdrop-blur-sm">
+<span class="material-symbols-outlined text-primary text-sm">music_note</span>
+<span class="text-xs font-medium text-white">Golden Hour - JVKE</span>
+</div>
+<h1 class="text-3xl font-black leading-tight tracking-tight text-white drop-shadow-md @[480px]:text-4xl">
+                    The Sunset Dance Challenge
+                </h1>
+<p class="text-sm text-slate-200 max-w-[80%] line-clamp-2">
+                    Show us your best moves as the sun goes down! Top voted video wins big.
+                </p>
+</div>
+</div>
+</div>
+<!-- Prize Card -->
+<div class="px-4 mb-6">
+<div class="relative overflow-hidden rounded-xl bg-[#261933] p-0.5 shadow-lg">
+<!-- Gradient Border Effect -->
+<div class="absolute inset-0 bg-gradient-to-r from-primary via-purple-400 to-primary opacity-50"></div>
+<div class="relative flex items-center justify-between gap-4 rounded-[10px] bg-[#1f162b] p-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="text-2xl">🏆</span>
+<p class="text-base font-bold leading-tight text-white">Grand Prize</p>
+</div>
+<p class="text-[#ad92c9] text-sm font-normal">VIP Backstage Pass Upgrade + Free Drinks</p>
+</div>
+<button class="flex shrink-0 items-center justify-center rounded-lg bg-[#362348] hover:bg-[#462d5d] px-3 py-2 text-xs font-bold text-white transition-colors">
+                    Rules
+                </button>
+</div>
+</div>
+</div>
+<!-- Segmented Control (Leaderboard Tabs) -->
+<div class="sticky top-[72px] z-40 bg-background-light dark:bg-background-dark pt-2 pb-4 px-4 shadow-[0_10px_20px_-10px_rgba(0,0,0,0.5)]">
+<div class="flex h-12 w-full items-center rounded-xl bg-slate-200 dark:bg-[#261933] p-1">
+<label class="group flex h-full flex-1 cursor-pointer items-center justify-center rounded-lg px-2 transition-all has-[:checked]:bg-white dark:has-[:checked]:bg-[#362348] has-[:checked]:shadow-sm">
+<span class="text-xs font-bold text-slate-500 dark:text-[#ad92c9] group-has-[:checked]:text-primary dark:group-has-[:checked]:text-white">Top Voted</span>
+<input checked="" class="hidden" name="tab_group" type="radio" value="Top Voted"/>
+</label>
+<label class="group flex h-full flex-1 cursor-pointer items-center justify-center rounded-lg px-2 transition-all has-[:checked]:bg-white dark:has-[:checked]:bg-[#362348] has-[:checked]:shadow-sm">
+<span class="text-xs font-bold text-slate-500 dark:text-[#ad92c9] group-has-[:checked]:text-primary dark:group-has-[:checked]:text-white">Newest</span>
+<input class="hidden" name="tab_group" type="radio" value="Newest"/>
+</label>
+<label class="group flex h-full flex-1 cursor-pointer items-center justify-center rounded-lg px-2 transition-all has-[:checked]:bg-white dark:has-[:checked]:bg-[#362348] has-[:checked]:shadow-sm">
+<span class="text-xs font-bold text-slate-500 dark:text-[#ad92c9] group-has-[:checked]:text-primary dark:group-has-[:checked]:text-white">Friends</span>
+<input class="hidden" name="tab_group" type="radio" value="Friends"/>
+</label>
+</div>
+</div>
+<!-- Video Grid -->
+<div class="grid grid-cols-2 gap-3 px-4 pb-4">
+<!-- Rank #1 -->
+<div class="relative aspect-[3/5] overflow-hidden rounded-xl bg-slate-800 group">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Young woman dancing in festival outfit with sunset lighting" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCuams6WWMBm-KBdC5MXVxDomLRQtB0d3dirYLBUPLn6U8sBVqIjWq2uMfEzHnnATmOZzUgbkBR2XKKx4vP3dDG-VVjpl1G_Ek-XYFTlbHHY7lHuud476JoMaM_ap3qFXmXmys1sqQHHUvk3YcMNDYZkEY5XkWyo-qnyvYJ2Dgo7irAun8hBzRFHBlj5h_36l7GfhxFit6D7AhV6gjQP-WVGKOUmo5TMNsMS5EhvsSLXx3fTRpq6gy_i2rFsipJleAdC3Z5ardFWSeW");'>
+</div>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/80"></div>
+<!-- Rank Badge -->
+<div class="absolute top-2 left-2 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-yellow-400 to-orange-500 text-sm font-black text-white shadow-lg border-2 border-white/20">
+                1
+            </div>
+<div class="absolute bottom-0 left-0 right-0 p-3">
+<div class="flex items-center gap-2 mb-1">
+<div class="size-6 rounded-full bg-slate-300 bg-cover" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBq862yiJDB6D2tl0qciYtnxBREL9dZy_asIULkKslTkWFM_SaG3JVZ5M9xHqRm5DEacak19tC80PgVEhX3X-mI5kR8rCFaxoMvbDSE6upE-0jgryWLUKLHyHzQ6OT96iKS4jfdHv_njxjc7au0_dg-EYvpko3k1ufB1JI_BK1XrFQg68WFIT4QSR29umR1dSMvUngA6EGE2w3Kjf_jHzj5egbLWNeICesw1cBEOXSnPNohBk6MTz6jzVDqvJCv-6PChdhTP2Hvu-kU")'></div>
+<span class="text-xs font-bold text-white truncate">@FestivalQueen</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-red-500 fill-current" style="font-size: 14px; font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="text-xs text-white/90">15.2k</span>
+</div>
+</div>
+</div>
+<!-- Rank #2 -->
+<div class="relative aspect-[3/5] overflow-hidden rounded-xl bg-slate-800 group">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Young man with neon glasses dancing at a rave" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBGt9zZh02jXJCxMLarC0UDdrfa2Q9EhyIRliHn8cfDGPIyi7uJ6mmcsp4MHvfoflCO4JRNmGsdp7mns1hxM2RG3t1qAg6Y-BTsgXeTcXl3nbKsVjgYXrnXh7kTxvLTtxScIccnNLjy8Uxfl4fYWILjq4yYkgaq0ThmOcBEa5zQv-ZQ0paMEj68pR7_uFmAQulP6Iz9amJUQwagWRuFm5gWeEg4cWjNAXmOp1SwvXZYLsOuAJ8o4AY0B5AKaXBKIaahsNrBy4DCfi-s");'>
+</div>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/80"></div>
+<div class="absolute top-2 left-2 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-gray-300 to-gray-400 text-sm font-black text-white shadow-lg border-2 border-white/20">
+                2
+            </div>
+<div class="absolute bottom-0 left-0 right-0 p-3">
+<div class="flex items-center gap-2 mb-1">
+<div class="size-6 rounded-full bg-slate-300 bg-cover" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAwdFbIam_KB43uDRHHx7zehYVHhpaz8lI6ZMoJFyp-R2j3fArzhlMveQ0Cu0790WOfcFSZbDYkbKdoND8uw8QPuQAUiV_Ar1LH8xJqatYus1GLE2t2YZP2tGy42S692u36Lxv67agIAZTSgYSaW1STfqeCjy64LXp3ALdoG5DcrpMHaGrNQgM9js5tm-jRpIEXTnScgs2cdSn8FcFWo3Fh83j8shK6H1b0d2CgJ-CP_ohRZ6lMdMq0aNnotKcEXyqaDu3Q2rQ8Dpib")'></div>
+<span class="text-xs font-bold text-white truncate">@RaveDave</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-white" style="font-size: 14px;">favorite</span>
+<span class="text-xs text-white/90">12k</span>
+</div>
+</div>
+</div>
+<!-- Rank #3 -->
+<div class="relative aspect-[3/5] overflow-hidden rounded-xl bg-slate-800 group">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Silhouette of a dancer against stage lights" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBr6Wj5CzgVnn6PNNIhHa9BcAwgENm51iQKDR6y14_XgMdEAVUdPOm-IgTfTTyZUrQcC1oDNxbXR84JXFHWF2d1tnRnf63y8IZawM_07C1hmuG2bJ-I5XccNqlhBlL2ihAk6UwTayC10TmqD3NQ3opUSGPlkrCGJA9KuynRFmP9YI3t5m0H5GO49-I8iN5xhs4O4ImZj-eF1K-DXkjGvka9-mMTcUkAlUzu80hq_q0jtaoEazm7bsSbZ-PM_dQHvYutjl5Ew-y3AAU0");'>
+</div>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/80"></div>
+<div class="absolute top-2 left-2 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-amber-700 to-orange-800 text-sm font-black text-white shadow-lg border-2 border-white/20">
+                3
+            </div>
+<div class="absolute bottom-0 left-0 right-0 p-3">
+<div class="flex items-center gap-2 mb-1">
+<div class="size-6 rounded-full bg-slate-300 bg-cover" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCIkqXSC8arobhSAV2YBBr_xkmKECZLb1kXwVvKi-WDNF97lAmYrzQpmWqDsPRbFaRRTmfbCpq2rMW_4DKa-piKUu-tTia6kb16oN2H4naHmEKHUf3Pv1DPIWi-ip1G-fEW2-zTEN-visJaVPpfKQEnE39pRJw5xbGXnIh4QW_5Mv-eNKwDoaBBqWvQjD7U7SHabZ_BktDwcSNSv-OjDKzH5LWlfMIKXpWMQoS7pyMjN6MjziSZYOvy7nClXgJtoJ6lLUoebvi_sVPK")'></div>
+<span class="text-xs font-bold text-white truncate">@TechnoTess</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-white" style="font-size: 14px;">favorite</span>
+<span class="text-xs text-white/90">10.5k</span>
+</div>
+</div>
+</div>
+<!-- Other Entries -->
+<div class="relative aspect-[3/5] overflow-hidden rounded-xl bg-slate-800 group">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Group of friends jumping in the air at a concert" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDoM_F-OhInTKWhxDCg5cZ_6afArSF1TX1cqbX6kPFpNituWJVeerkuQqAbsju0YEmTIsN9tvZCBXIa5XBGFFZyZNOf8FLNcFZiy6fzbHbQa68tweAVqJtcEcF_O9p8N6O9nt5iNtdy92S75b0PgZRSYc0Io3UAC_Y6PxAUH6UyGU7ENRHQAdsEmyUjifYl2ZKPEBgX4DmNFx_uk2M83FDjFDpXqLTFNshXVApNoB0ptC026RAYpOMUBgLCdxhhyk0ngijv0Z5Vphk1");'>
+</div>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/80"></div>
+<div class="absolute top-2 left-2 flex h-6 w-6 items-center justify-center rounded-full bg-black/50 backdrop-blur-sm text-xs font-bold text-white border border-white/10">
+                4
+            </div>
+<div class="absolute bottom-0 left-0 right-0 p-3">
+<div class="flex items-center gap-2 mb-1">
+<div class="size-6 rounded-full bg-slate-300 bg-cover" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA9z7c2FtH1CsirFMYgMhIuW0PPWNKDfzdwHw-7yv5h067VqEH83s_UhS3QQzCMQmK4AxvOKC223eIEC7h--N4mEs-pDRSf12T26SSEbnxApxrdGzlwAvfV0ugQZ6QBybRo0-r1iWT88Gf4iDcYwl_R1O2XTOtf1aKZOQcFGC_FDUXF0CT8UGQ_55JmXcuW7LwLLLvotO1P7Qe5AW5Uez61Oe_CHXFW3g_vxNUcntdpsmxFtW9e7bvxb80UfUT-mGkVDNmJeeieyfOO")'></div>
+<span class="text-xs font-bold text-white truncate">@PartyMike</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-white" style="font-size: 14px;">favorite</span>
+<span class="text-xs text-white/90">9.2k</span>
+</div>
+</div>
+</div>
+<div class="relative aspect-[3/5] overflow-hidden rounded-xl bg-slate-800 group">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Close up of confetti falling on a crowd" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA9F9B2rSuMOyeAAFtrg739RhXUvfC33z8UB-kfdx0X96kcRRHIL_r2IIPaEvUqmaTVZ1-Glh6S4V84WqrVT9NAYzfngHcdH78svlqZ9F-cQ3MzoVrQbpxYH36zLzXsU97lytoWU7Wle5m0C0Je7EPtLJCk7VLuuUd-1TBWH5zMTDY_nA0mJIxR3w_8UXmFeiQcbHp3KPWg5E5-YPHgYGHABF3KI8605lIwTDFO3lN-SBZQGZK-dc4c_oI0UmpV0_c4j0ZkMYWLA0ca");'>
+</div>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/80"></div>
+<div class="absolute top-2 left-2 flex h-6 w-6 items-center justify-center rounded-full bg-black/50 backdrop-blur-sm text-xs font-bold text-white border border-white/10">
+                5
+            </div>
+<div class="absolute bottom-0 left-0 right-0 p-3">
+<div class="flex items-center gap-2 mb-1">
+<div class="size-6 rounded-full bg-slate-300 bg-cover" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDc4JDqbK8YW8K_Gd7VhTz7jMOllbdTAzogPyzRVIRdu7AIIb9ofjUxogDzI64W-dVEbdp8K42RZD6xX_rhDxh2l0YUmYd-PuIPFOp5YrprQ-0c3ZYCZema_CX_L7PUgVHnp-CJ31-kzYY2x1a0Bhb7lFDmhScExlXQSwUbGvzow4L-mO0-TAtBxG-5L-kUOs9AbzW_p3S0SASDPgOpUb5m8AQdyQWLwm82T1knjDL4U_pJvy3IsoFLqnOO3NaeGA6galcuFhpxj1wL")'></div>
+<span class="text-xs font-bold text-white truncate">@GlitterGal</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-white" style="font-size: 14px;">favorite</span>
+<span class="text-xs text-white/90">8.1k</span>
+</div>
+</div>
+</div>
+<div class="relative aspect-[3/5] overflow-hidden rounded-xl bg-slate-800 group">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Person holding a flare at a music festival" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB6Njm_XPXPMAx90yiBokV3AuMyRZlSuH8Dt7vxdKXg_YbgaLXzrZjmTOolnK26UTD_3rcIJ8-f5CWoUAVCBFucYJXcKEamxzUMRUGZlkqYo6yav9sn4qqx_h7zAfA1DvaZqIXiTI2xHg5_0rEwr8enuLeBFj523v4GrIcy4Kd2Z-6J_wCv3odRtBKpi4hSWTGVJmvjlCcXMacuSjhoLiZs-XxhWkOZTRFTeQjezt-rDtWmmEkjNYYGINwcZJ_n91LfTI0jtAVg83UA");'>
+</div>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/80"></div>
+<div class="absolute top-2 left-2 flex h-6 w-6 items-center justify-center rounded-full bg-black/50 backdrop-blur-sm text-xs font-bold text-white border border-white/10">
+                6
+            </div>
+<div class="absolute bottom-0 left-0 right-0 p-3">
+<div class="flex items-center gap-2 mb-1">
+<div class="size-6 rounded-full bg-slate-300 bg-cover" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB-2SyLYcmX8FarboLRnqpodXobYIvzBgnBAHVE2Si2ro2QiU5mjXVxkEFlB0rU61uGesvKNO0VUT4OiLas3gDy-NXPNdszzi-S_v032RIKycjmN0k2oW3AfCSHwtMgEHJMqK-VEyMCTdn4g3kaLVwoRN2D10S31fsx5voeNvzhS1wfkUL9Fcqgnk6WHyiF8TgFSNluHd5yNcsGSnL6edpVMjfXEtXcWCkFVxzpu1RFPs6vlnsBhJo1UB4tajiWvTpTgUXq0QmLbyU_")'></div>
+<span class="text-xs font-bold text-white truncate">@BassHead</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-white" style="font-size: 14px;">favorite</span>
+<span class="text-xs text-white/90">6.4k</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Action Button -->
+<div class="fixed bottom-6 left-0 right-0 flex justify-center px-4 z-50">
+<button class="group flex w-full max-w-[320px] items-center justify-center gap-3 rounded-full bg-primary py-3.5 shadow-[0_0_20px_rgba(140,43,238,0.5)] transition-all hover:scale-[1.02] active:scale-[0.98]">
+<span class="material-symbols-outlined text-white" style="font-size: 24px;">videocam</span>
+<span class="text-base font-bold text-white">Join Challenge</span>
+</button>
+</div>
+</body></html>

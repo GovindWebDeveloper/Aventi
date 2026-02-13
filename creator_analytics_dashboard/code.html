@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Creator Analytics Dashboard</title>
+<!-- Google Fonts: Be Vietnam Pro & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#8c2bee",
+                        "primary-dark": "#6a1cb5",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#191022",
+                        "surface-dark": "#2a1e36",
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Be Vietnam Pro", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "1.5rem", "xl": "2rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased selection:bg-primary selection:text-white">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden pb-24">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-50 flex items-center justify-between bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm p-4 pb-2">
+<button class="text-slate-900 dark:text-white flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Analytics</h2>
+<div class="flex size-10 items-center justify-end">
+<button class="flex items-center justify-center overflow-hidden rounded-full size-10 bg-surface-dark">
+<img alt="User Profile" class="h-full w-full object-cover" data-alt="Portrait of a young woman with a neutral expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7ZR6XD_eAqa5ZWeU5LX-zeBqJGewMC3ivv7eTWxXtjC1RnLPkMyF2IQGzzGvsP_Gh7AOsZDA6hRKlGL0semQcOimQUzgxi3S-JGXVGhTZAUPL-TSFS5BnDFfGkQoFQoK26qSvgXc_PV_VAP69ZtxGozJCVD7OlY0FdzWZXjhmMpZpotIZjxG3FfHO0DHxown93MUddIlDOVW0YckNSBzi-FsJSYzjWX5E_KnpwCh47SQqAR3v8A6Z3BSXwrCjrQfkOkYky8M_eD77"/>
+</button>
+</div>
+</header>
+<!-- Timeframe Selector -->
+<div class="sticky top-[60px] z-40 bg-background-light dark:bg-background-dark pb-2">
+<div class="flex gap-3 px-4 py-2 overflow-x-auto no-scrollbar">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary px-5 shadow-lg shadow-primary/25 transition-transform active:scale-95">
+<p class="text-white text-sm font-bold leading-normal">Last 24h</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-surface-dark border border-slate-200 dark:border-white/5 px-5 transition-colors hover:bg-slate-50 dark:hover:bg-white/5">
+<p class="text-slate-600 dark:text-slate-300 text-sm font-medium leading-normal">7 Days</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-surface-dark border border-slate-200 dark:border-white/5 px-5 transition-colors hover:bg-slate-50 dark:hover:bg-white/5">
+<p class="text-slate-600 dark:text-slate-300 text-sm font-medium leading-normal">All Time</p>
+</button>
+</div>
+</div>
+<!-- Hero Metric Cards (Horizontal Scroll) -->
+<div class="mt-2 flex w-full gap-4 overflow-x-auto px-4 pb-4 no-scrollbar">
+<!-- Card 1: Views -->
+<div class="flex min-w-[200px] flex-col gap-4 rounded-xl bg-white dark:bg-surface-dark p-5 shadow-sm border border-slate-100 dark:border-white/5">
+<div class="flex items-center justify-between">
+<div class="flex size-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</div>
+<div class="flex items-center gap-1 rounded-full bg-[#0bda73]/10 px-2 py-1">
+<span class="material-symbols-outlined text-[14px] text-[#0bda73]">trending_up</span>
+<span class="text-xs font-bold text-[#0bda73]">+12%</span>
+</div>
+</div>
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Total Views</p>
+<p class="text-slate-900 dark:text-white text-3xl font-bold tracking-tight mt-1">124.5k</p>
+</div>
+<!-- Mini Sparkline -->
+<div class="h-8 w-full">
+<svg class="h-full w-full overflow-visible" preserveaspectratio="none" viewbox="0 0 100 40">
+<path d="M0 30 Q 10 35, 20 20 T 40 25 T 60 10 T 80 15 T 100 5" fill="none" stroke="#8c2bee" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<!-- Card 2: Shares -->
+<div class="flex min-w-[200px] flex-col gap-4 rounded-xl bg-white dark:bg-surface-dark p-5 shadow-sm border border-slate-100 dark:border-white/5">
+<div class="flex items-center justify-between">
+<div class="flex size-10 items-center justify-center rounded-full bg-blue-500/10 text-blue-500">
+<span class="material-symbols-outlined text-[20px]">ios_share</span>
+</div>
+<div class="flex items-center gap-1 rounded-full bg-[#0bda73]/10 px-2 py-1">
+<span class="material-symbols-outlined text-[14px] text-[#0bda73]">trending_up</span>
+<span class="text-xs font-bold text-[#0bda73]">+5%</span>
+</div>
+</div>
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Total Shares</p>
+<p class="text-slate-900 dark:text-white text-3xl font-bold tracking-tight mt-1">4.2k</p>
+</div>
+<div class="h-8 w-full">
+<svg class="h-full w-full overflow-visible" preserveaspectratio="none" viewbox="0 0 100 40">
+<path d="M0 25 Q 20 35, 40 15 T 70 20 T 100 10" fill="none" stroke="#3b82f6" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<!-- Card 3: Ticket Conversions -->
+<div class="flex min-w-[200px] flex-col gap-4 rounded-xl bg-white dark:bg-surface-dark p-5 shadow-sm border border-slate-100 dark:border-white/5">
+<div class="flex items-center justify-between">
+<div class="flex size-10 items-center justify-center rounded-full bg-pink-500/10 text-pink-500">
+<span class="material-symbols-outlined text-[20px]">local_activity</span>
+</div>
+<div class="flex items-center gap-1 rounded-full bg-[#0bda73]/10 px-2 py-1">
+<span class="material-symbols-outlined text-[14px] text-[#0bda73]">trending_up</span>
+<span class="text-xs font-bold text-[#0bda73]">+8%</span>
+</div>
+</div>
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Ticket Clicks</p>
+<p class="text-slate-900 dark:text-white text-3xl font-bold tracking-tight mt-1">850</p>
+</div>
+<div class="h-8 w-full">
+<svg class="h-full w-full overflow-visible" preserveaspectratio="none" viewbox="0 0 100 40">
+<path d="M0 35 L 20 30 L 40 32 L 60 15 L 80 18 L 100 5" fill="none" stroke="#ec4899" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- Engagement Heatmap Section -->
+<div class="mt-4 px-4">
+<div class="rounded-2xl bg-white dark:bg-surface-dark p-6 shadow-sm border border-slate-100 dark:border-white/5">
+<div class="mb-6 flex items-center justify-between">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Audience Retention</h3>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-slate-500 dark:text-slate-400">AVG</span>
+<span class="rounded-md bg-primary/10 px-2 py-1 text-sm font-bold text-primary">55%</span>
+</div>
+</div>
+<div class="relative h-[160px] w-full">
+<!-- Graph -->
+<svg fill="none" height="100%" preserveaspectratio="none" viewbox="0 0 478 150" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="paint0_linear" x1="239" x2="239" y1="0" y2="150">
+<stop stop-color="#8c2bee" stop-opacity="0.5"></stop>
+<stop offset="1" stop-color="#8c2bee" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M0 109C18.1538 109 18.1538 21 36.3077 21C54.4615 21 54.4615 41 72.6154 41C90.7692 41 90.7692 93 108.923 93C127.077 93 127.077 33 145.231 33C163.385 33 163.385 101 181.538 101C199.692 101 199.692 61 217.846 61C236 61 236 45 254.154 45C272.308 45 272.308 121 290.462 121C308.615 121 308.615 149 326.769 149C344.923 149 344.923 1 363.077 1C381.231 1 381.231 81 399.385 81C417.538 81 417.538 129 435.692 129C453.846 129 453.846 25 472 25V149H0V109Z" fill="url(#paint0_linear)"></path>
+<path d="M0 109C18.1538 109 18.1538 21 36.3077 21C54.4615 21 54.4615 41 72.6154 41C90.7692 41 90.7692 93 108.923 93C127.077 93 127.077 33 145.231 33C163.385 33 163.385 101 181.538 101C199.692 101 199.692 61 217.846 61C236 61 236 45 254.154 45C272.308 45 272.308 121 290.462 121C308.615 121 308.615 149 326.769 149C344.923 149 344.923 1 363.077 1C381.231 1 381.231 81 399.385 81C417.538 81 417.538 129 435.692 129C453.846 129 453.846 25 472 25" stroke="#8c2bee" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<!-- Time Labels -->
+<div class="absolute bottom-0 left-0 right-0 flex justify-between px-2 pt-2">
+<span class="text-xs font-medium text-slate-400">0:00</span>
+<span class="text-xs font-medium text-slate-400">0:15</span>
+<span class="text-xs font-medium text-slate-400">0:30</span>
+<span class="text-xs font-medium text-slate-400">0:45</span>
+<span class="text-xs font-medium text-slate-400">1:00</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Conversion Funnel -->
+<div class="mt-6 px-4">
+<h3 class="mb-4 text-lg font-bold text-slate-900 dark:text-white">Conversion Funnel</h3>
+<div class="flex flex-col gap-3 rounded-2xl bg-white dark:bg-surface-dark p-6 shadow-sm border border-slate-100 dark:border-white/5">
+<!-- Stage 1 -->
+<div class="group relative">
+<div class="mb-1 flex justify-between text-sm">
+<span class="font-medium text-slate-600 dark:text-slate-300">Video Views</span>
+<span class="font-bold text-slate-900 dark:text-white">124.5k</span>
+</div>
+<div class="h-3 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-white/10">
+<div class="h-full rounded-full bg-primary/40" style="width: 100%"></div>
+</div>
+</div>
+<!-- Connector -->
+<div class="ml-4 h-4 w-0.5 border-l border-dashed border-slate-300 dark:border-white/20"></div>
+<!-- Stage 2 -->
+<div class="group relative">
+<div class="mb-1 flex justify-between text-sm">
+<span class="font-medium text-slate-600 dark:text-slate-300">Button Clicks</span>
+<span class="font-bold text-slate-900 dark:text-white">850</span>
+</div>
+<div class="h-3 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-white/10">
+<div class="h-full rounded-full bg-primary/70" style="width: 35%"></div>
+</div>
+<p class="mt-1 text-xs text-slate-500 dark:text-slate-400">0.68% conversion rate</p>
+</div>
+<!-- Connector -->
+<div class="ml-4 h-4 w-0.5 border-l border-dashed border-slate-300 dark:border-white/20"></div>
+<!-- Stage 3 -->
+<div class="group relative">
+<div class="mb-1 flex justify-between text-sm">
+<span class="font-medium text-slate-600 dark:text-slate-300">Ticket Sales</span>
+<span class="font-bold text-slate-900 dark:text-white">142</span>
+</div>
+<div class="h-3 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-white/10">
+<div class="h-full rounded-full bg-primary" style="width: 12%"></div>
+</div>
+<p class="mt-1 text-xs text-slate-500 dark:text-slate-400">16.7% close rate</p>
+</div>
+</div>
+</div>
+<!-- Top Performing Videos -->
+<div class="mt-6 px-4 pb-8">
+<div class="mb-4 flex items-center justify-between">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Top Videos</h3>
+<button class="text-sm font-medium text-primary hover:text-primary-dark">View All</button>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Video Item 1 -->
+<div class="flex items-center gap-4 rounded-xl bg-white dark:bg-surface-dark p-3 pr-5 shadow-sm border border-slate-100 dark:border-white/5 transition-transform active:scale-[0.99]">
+<div class="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-slate-800">
+<img alt="Concert crowd with hands raised" class="h-full w-full object-cover" data-alt="Vibrant concert crowd with purple stage lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFl5zdfEtnVcpglNsrrou0A3xSozdQLoiCWz2EzNXJ2ALXhwk3DDHyPYH2ZDRS-sf3NpeTvvxGHV-DvHeD_-X6VosESrbfCVPFNB8BbzWGdwdn1hKHfTPRDhVypT6pBynuxq6g3oNV22JenHCm_ECBcBZl7t6cjwu1MrEf0SC3ORFZI7HRvOozUtE_N9pSxzcmD0WrJkyrGNRJOgzNsyUYZjMY7fwYaraVjUlvKHgXbETrTYheIEMjkLsRHkB6wp40DFE0TP2aWx6-"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/20">
+<span class="material-symbols-outlined text-white text-[20px]">play_arrow</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="truncate font-semibold text-slate-900 dark:text-white">Summer Fest Teaser</h4>
+<p class="text-xs text-slate-500 dark:text-slate-400">Posted 2 days ago</p>
+</div>
+<div class="flex flex-col items-end gap-1">
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px]">local_activity</span>
+<span class="text-sm font-bold">420</span>
+</div>
+<span class="text-[10px] text-slate-500 dark:text-slate-400">Clicks</span>
+</div>
+</div>
+<!-- Video Item 2 -->
+<div class="flex items-center gap-4 rounded-xl bg-white dark:bg-surface-dark p-3 pr-5 shadow-sm border border-slate-100 dark:border-white/5 transition-transform active:scale-[0.99]">
+<div class="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-slate-800">
+<img alt="Music festival stage" class="h-full w-full object-cover" data-alt="Outdoor music festival stage view" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMOFhnAf0e5-sUDh83-6-t27_bo7Ey-MJMybnIOZnaeZoouVdMujNeTzX-yTGWJ_l9ymAqbXsxnZYHfZuatBoWM2QLMAXaDfscm-Ox7C2aviW5-duvQ_Ymj9oTXNwEU_bxPTXQXkzDpwMuUZz1qkJuw3NwF_OF1MQX1qGt532XT-K3Rr-v6QmxBZJfCcMgrjfc4RkJr6T38RtkBueJ04Jr8_oW2Kc9T4vsyI9Zw8CcBKGb7GRnGDoDzkwr_iGzcK2TdnqU1PsqxXb0"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/20">
+<span class="material-symbols-outlined text-white text-[20px]">play_arrow</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="truncate font-semibold text-slate-900 dark:text-white">Behind The Scenes</h4>
+<p class="text-xs text-slate-500 dark:text-slate-400">Posted 5 days ago</p>
+</div>
+<div class="flex flex-col items-end gap-1">
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px]">local_activity</span>
+<span class="text-sm font-bold">215</span>
+</div>
+<span class="text-[10px] text-slate-500 dark:text-slate-400">Clicks</span>
+</div>
+</div>
+<!-- Video Item 3 -->
+<div class="flex items-center gap-4 rounded-xl bg-white dark:bg-surface-dark p-3 pr-5 shadow-sm border border-slate-100 dark:border-white/5 transition-transform active:scale-[0.99]">
+<div class="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-slate-800">
+<img alt="DJ mixing music" class="h-full w-full object-cover" data-alt="DJ hands mixing on a turntable" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2JfplOiH0ElDdlA8DlWNW07DEK61aNhkiskCehn0MEUf-jKPG4A8cgcSYhCMmUJEAvWZRriCr8x_dT62U2ot-NXQIrFq3cZTGkNTufE1-YNfoi7pkmJJDeWG4iRr2rcjO8uhhhD5FKekbqO82lUZabfe5ByAb3E-f8W-nbpsbDiHq9bs5rBW6hkSPlRmede9tRoQ-KhzB7MD0TcHqFYJp0rF89vHAUNWn5nJBIS9S-NGyouy3bcf4YKCF-hur_GH8SGmXR9-LZElF"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/20">
+<span class="material-symbols-outlined text-white text-[20px]">play_arrow</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="truncate font-semibold text-slate-900 dark:text-white">Early Bird Announcement</h4>
+<p class="text-xs text-slate-500 dark:text-slate-400">Posted 1 week ago</p>
+</div>
+<div class="flex flex-col items-end gap-1">
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px]">local_activity</span>
+<span class="text-sm font-bold">188</span>
+</div>
+<span class="text-[10px] text-slate-500 dark:text-slate-400">Clicks</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Action Button -->
+<div class="fixed bottom-6 right-6 z-50">
+<button class="group flex h-14 items-center gap-2 rounded-full bg-primary pl-4 pr-6 shadow-[0_8px_30px_rgb(140,43,238,0.4)] transition-all hover:bg-primary-dark active:scale-95">
+<span class="material-symbols-outlined text-white">campaign</span>
+<span class="font-bold text-white">Promote</span>
+</button>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Night-Life Safety Map</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b8cee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-panel {
+            background-color: rgba(25, 38, 51, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-hidden h-screen w-full relative flex flex-col group/design-root">
+<!-- Main Map Container -->
+<div class="flex-1 relative w-full h-full overflow-hidden">
+<!-- Map Background -->
+<div class="absolute inset-0 bg-cover bg-center z-0 scale-105" data-alt="Dark abstract city map background with street layout visible in night mode" data-location="Downtown Los Angeles" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDv8pzOUeC5fEcu4IqDIY3HrVBX4CcbY0znozU--TjUZrjhCL6H3F7sW5pkoNOR_134A8sjaVJPzhoIZifP9vZBHPG_gY8NDq5Lx0VZFYi1x6LTK2GMMp8Ch4AE2Tae983-bq5Neb25GOR_CdeLu6cd4hF1Tpd1qpy-3Ydzks8jtbUkXbsq0tIuCH1xQ1eeyNk9ly7TrNezeKiXkE5MBMJbYOkwOlfDPNviyz6l-Zcb3PxAxnd7OlaZl-lrX9RtJMlmirzVweveApJy'); filter: grayscale(100%) brightness(30%) contrast(120%) sepia(20%) hue-rotate(180deg) saturate(150%);">
+</div>
+<!-- Map Overlay Gradient (Vignette) -->
+<div class="absolute inset-0 bg-gradient-to-b from-background-dark/80 via-transparent to-background-dark/90 pointer-events-none z-0"></div>
+<!-- Safe Path Overlays (Simulated with SVG) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-60" xmlns="http://www.w3.org/2000/svg">
+<path class="drop-shadow-[0_0_8px_rgba(43,140,238,0.8)]" d="M-100 200 Q 150 250 200 400 T 400 600" fill="none" stroke="#2b8cee" stroke-dasharray="8 4" stroke-linecap="round" stroke-width="4"></path>
+<path class="drop-shadow-[0_0_8px_rgba(43,140,238,0.8)]" d="M200 400 Q 300 450 450 350" fill="none" stroke="#2b8cee" stroke-linecap="round" stroke-width="4"></path>
+</svg>
+<!-- Top UI Area -->
+<div class="absolute top-0 left-0 right-0 z-20 pt-14 px-4 flex flex-col gap-4">
+<!-- Search Bar -->
+<label class="flex w-full items-stretch rounded-full h-12 shadow-lg">
+<div class="glass-panel flex w-full flex-1 items-center rounded-full border border-[#233648]">
+<div class="text-[#92adc9] flex items-center justify-center pl-4 pr-2">
+<span class="material-symbols-outlined" style="font-size: 24px;">search</span>
+</div>
+<input class="flex w-full min-w-0 flex-1 bg-transparent border-none text-white focus:outline-0 focus:ring-0 placeholder:text-[#92adc9] px-0 text-base font-normal leading-normal" placeholder="Find safety point..." value=""/>
+<div class="pr-1.5">
+<button class="w-9 h-9 rounded-full bg-[#233648] flex items-center justify-center text-white hover:bg-primary transition-colors">
+<span class="material-symbols-outlined" style="font-size: 20px;">tune</span>
+</button>
+</div>
+</div>
+</label>
+<!-- Filter Chips -->
+<div class="flex gap-3 overflow-x-auto no-scrollbar pb-2 mask-linear">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary text-white pl-4 pr-4 shadow-[0_0_10px_rgba(43,140,238,0.4)] transition-transform active:scale-95">
+<p class="text-sm font-medium leading-normal">All</p>
+</button>
+<button class="glass-panel flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full border border-[#233648] pl-3 pr-4 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-primary" style="font-size: 18px;">verified_user</span>
+<p class="text-white text-sm font-medium leading-normal">Safe Zones</p>
+</button>
+<button class="glass-panel flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full border border-[#233648] pl-3 pr-4 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-red-400" style="font-size: 18px;">medical_services</span>
+<p class="text-white text-sm font-medium leading-normal">First Aid</p>
+</button>
+<button class="glass-panel flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full border border-[#233648] pl-3 pr-4 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-yellow-400" style="font-size: 18px;">local_taxi</span>
+<p class="text-white text-sm font-medium leading-normal">Ride Share</p>
+</button>
+</div>
+</div>
+<!-- Map Markers -->
+<!-- User Location Pulse -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none">
+<div class="relative flex items-center justify-center">
+<div class="absolute w-24 h-24 bg-primary/20 rounded-full animate-ping"></div>
+<div class="absolute w-12 h-12 bg-primary/30 rounded-full animate-pulse"></div>
+<div class="w-4 h-4 bg-primary border-[3px] border-white rounded-full shadow-[0_0_15px_#2b8cee] z-20"></div>
+<!-- Direction Cone -->
+<div class="absolute w-24 h-24 bg-gradient-to-t from-primary/0 via-primary/10 to-primary/30 rounded-full transform -rotate-45 clip-path-cone" style="clip-path: polygon(50% 50%, 0 0, 100% 0);"></div>
+</div>
+</div>
+<!-- Safe Zone Marker -->
+<div class="absolute top-[38%] left-[68%] z-10 flex flex-col items-center group cursor-pointer">
+<div class="relative">
+<div class="bg-primary text-white p-2 rounded-full shadow-[0_0_20px_#2b8cee] transform group-hover:scale-110 transition-transform duration-300 border-2 border-[#111a22]">
+<span class="material-symbols-outlined block" style="font-size: 24px;">verified_user</span>
+</div>
+<div class="absolute -top-1 -right-1 w-3 h-3 bg-green-400 rounded-full border-2 border-[#111a22]"></div>
+</div>
+<div class="mt-2 glass-panel px-3 py-1 rounded-lg border border-[#233648] transform translate-y-1 opacity-100 transition-all">
+<p class="text-[11px] font-bold text-white whitespace-nowrap">Zone #4</p>
+<p class="text-[9px] text-green-400 font-medium text-center">Open</p>
+</div>
+</div>
+<!-- Medical Marker -->
+<div class="absolute top-[28%] left-[25%] z-10 flex flex-col items-center group cursor-pointer opacity-90 hover:opacity-100 hover:z-20">
+<div class="bg-[#192633] text-red-400 p-2 rounded-full shadow-lg border border-[#233648] transform group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined block" style="font-size: 20px;">medical_services</span>
+</div>
+<div class="mt-1 bg-black/70 backdrop-blur-sm px-2 py-0.5 rounded text-[10px] text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                Med Tent A
+             </div>
+</div>
+<!-- Ride Share Marker -->
+<div class="absolute top-[60%] left-[80%] z-10 flex flex-col items-center group cursor-pointer opacity-90 hover:opacity-100">
+<div class="bg-[#192633] text-yellow-400 p-2 rounded-full shadow-lg border border-[#233648] transform group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined block" style="font-size: 20px;">local_taxi</span>
+</div>
+</div>
+<!-- Map Controls (Right Side) -->
+<div class="absolute right-4 top-1/2 -translate-y-1/2 flex flex-col items-end gap-3 z-20">
+<div class="flex flex-col glass-panel rounded-full shadow-lg border border-[#233648]">
+<button class="flex size-10 items-center justify-center text-white border-b border-[#233648]/50 active:bg-[#233648]/50 rounded-t-full transition-colors">
+<span class="material-symbols-outlined" style="font-size: 24px;">add</span>
+</button>
+<button class="flex size-10 items-center justify-center text-white active:bg-[#233648]/50 rounded-b-full transition-colors">
+<span class="material-symbols-outlined" style="font-size: 24px;">remove</span>
+</button>
+</div>
+<button class="glass-panel flex size-10 items-center justify-center rounded-full text-primary shadow-lg border border-[#233648] active:bg-[#233648]/50 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 24px;">near_me</span>
+</button>
+</div>
+<!-- Bottom Sheet Content -->
+<div class="absolute bottom-0 left-0 right-0 z-30 pb-[90px] px-4 flex flex-col gap-4">
+<!-- Floating Main Action Button -->
+<div class="flex justify-center -mb-2 z-40">
+<button class="flex min-w-[200px] cursor-pointer items-center justify-center rounded-full h-14 px-6 bg-primary text-white gap-3 shadow-[0_0_25px_rgba(43,140,238,0.5)] border-2 border-[#111a22] hover:scale-105 active:scale-95 transition-all duration-200 group">
+<div class="bg-white/20 p-1.5 rounded-full animate-pulse">
+<span class="material-symbols-outlined block" style="font-size: 20px;">share_location</span>
+</div>
+<span class="text-lg font-bold tracking-wide">Share Live Location</span>
+</button>
+</div>
+<!-- Location Details Card -->
+<div class="glass-panel w-full rounded-2xl p-4 shadow-xl border border-[#233648] flex gap-4 transform transition-all duration-300 hover:bg-[#192633]/95">
+<div class="w-28 rounded-xl bg-cover bg-center shrink-0 relative overflow-hidden group cursor-pointer aspect-[3/4]" data-alt="Crowd of people at a concert night event" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD_ne9H0s3mAKKCdZ417JCO97P1PB2vI4T4OeTnOj3n3bnPI9JPJKb_G5A3MNaIx7PlwZM6nAv5UCIKgqVxpJakOEaESiyFsS_JuOQogwKQyzbwAH0yJoNRsDP3jZdmsH4Dj6ZUg2bSn4Hb5IjtOd1VDDDmOGnJyF1AeijV85B9zaqyUfGgySx6HxehiJz8JSo5BOoxmCBG0QAHCl9pznTOndCIemOIwkG-f2hP8UQlCm1bQSMbm35NkYxqhqFCcZ_5DTx6aTEgG3YD');">
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors flex items-center justify-center">
+<div class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center border border-white/40">
+<span class="material-symbols-outlined text-white" style="font-size: 20px;">play_arrow</span>
+</div>
+</div>
+<div class="absolute top-2 left-2 bg-primary/90 text-white text-[10px] font-bold px-1.5 py-0.5 rounded backdrop-blur-sm">
+                        LIVE
+                    </div>
+</div>
+<div class="flex flex-1 flex-col justify-between py-1">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<h3 class="text-white text-lg font-bold leading-tight">Safe Zone #4</h3>
+<div class="flex items-center gap-1 bg-green-500/10 px-2 py-0.5 rounded-full border border-green-500/20">
+<div class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div>
+<span class="text-green-400 text-[10px] font-bold uppercase">Safe</span>
+</div>
+</div>
+<p class="text-[#92adc9] text-xs font-normal leading-normal flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">directions_walk</span>
+                            0.2 miles away • Open until 4 AM
+                        </p>
+</div>
+<div class="flex flex-col gap-3 mt-2">
+<!-- Social Proof -->
+<div class="flex items-center gap-2">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-[#192633] bg-gray-500 bg-cover" data-alt="User avatar 1" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBwW3LbnVLa_G4Qj_lsA7R7N_1d1Xx772ygX5f8SvuhnlZmG3ILF6HgUgUPrHV_CRK8-MyB5WvLCz_j9UjU8UmR-t8I9RKYE3hM3XHeLKUZDQlSSHYx8srLpeXzN3o441IV7ZTXzXv6N6vdk8hPHZlkbhnetDRYT_hR4KnGezW5yV7TRL0THBuZa0seIoegTaSWBc-v51ECU_XjVTozSeoseV4aTj7CCQm6uBmypLcCvP5bWbp4haDLEWM0HVQ5rVbNuuIdeHj-OsZg');"></div>
+<div class="w-6 h-6 rounded-full border-2 border-[#192633] bg-gray-600 bg-cover" data-alt="User avatar 2" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBvlF0_rRF5l6VNdZV14hlGgBGv1mssnj-r4-2NiW08By91F_7R-R-a5lKsTSKLGGtLljB_0AJb631kPx8iBgKRqrkdCMdcdtwofi1oZR4J57LSkUmWOkV5safNvxoK5oPXSTE-y_uKOwiXeJRSF4DHznYGlVV7gmL0uQap1fh0TJBXP4GzmQUZsKEViTppDXybyfhdWPoeW58cmIxBijt8E9CWp0_cCoVib2gvJ86q_SUISsTnK2yKzOrT7Vscv-3D7Y436LyUO4ja');"></div>
+<div class="w-6 h-6 rounded-full border-2 border-[#192633] bg-[#233648] flex items-center justify-center text-[9px] text-white font-bold">+12</div>
+</div>
+<span class="text-[#92adc9] text-[10px]">Friends here</span>
+</div>
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-full h-9 px-4 bg-[#233648] hover:bg-[#2c445a] text-white gap-2 text-sm font-medium leading-normal border border-[#344a61] transition-colors">
+<span class="truncate">Get Directions</span>
+<span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation Bar -->
+<div class="absolute bottom-0 w-full z-50">
+<div class="flex gap-2 border-t border-[#233648] bg-[#192633]/95 backdrop-blur-xl px-4 pb-6 pt-3 justify-between items-end">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-[#92adc9] hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:-translate-y-0.5 transition-transform" style="font-size: 24px;">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-[#92adc9] hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:-translate-y-0.5 transition-transform" style="font-size: 24px;">explore</span>
+<span class="text-[10px] font-medium">Discover</span>
+</a>
+<!-- Center Upload/Record Button -->
+<div class="relative -top-6">
+<button class="flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-tr from-cyan-400 to-blue-600 text-white shadow-[0_0_15px_rgba(43,140,238,0.6)] border-[3px] border-[#111a22] transform transition-transform active:scale-95">
+<span class="material-symbols-outlined" style="font-size: 28px;">add</span>
+</button>
+</div>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-size: 24px; font-variation-settings: 'FILL' 1;">map</span>
+<span class="text-[10px] font-medium">Map</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-[#92adc9] hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:-translate-y-0.5 transition-transform" style="font-size: 24px;">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</div>
+</div>
+</body></html>

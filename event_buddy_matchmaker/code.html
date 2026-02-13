@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Event Buddy Matchmaker</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#8c2bee",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#191022",
+                        "card-dark": "#2a1e36", // Custom slightly lighter dark for cards
+                        "surface-dark": "#362348", // Provided in example components
+                    },
+                    fontFamily: {
+                        "display": ["Be Vietnam Pro", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark min-h-screen text-slate-900 dark:text-white overflow-x-hidden selection:bg-primary selection:text-white">
+<div class="relative mx-auto flex h-full min-h-screen w-full max-w-md flex-col overflow-hidden bg-background-light dark:bg-background-dark shadow-2xl">
+<!-- Header -->
+<header class="flex items-center justify-between p-4 pb-2 z-10">
+<div class="flex size-12 shrink-0 items-center justify-center rounded-full bg-surface-dark/50 text-white backdrop-blur-sm">
+<span class="material-symbols-outlined text-[24px]">location_on</span>
+</div>
+<div class="flex flex-col items-center">
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] text-slate-900 dark:text-white">Neon Nights Festival</h2>
+<div class="flex items-center gap-1 opacity-70">
+<span class="h-2 w-2 rounded-full bg-green-500 animate-pulse"></span>
+<span class="text-xs font-medium">342 Online</span>
+</div>
+</div>
+<div class="flex w-12 items-center justify-end">
+<button class="flex size-12 cursor-pointer items-center justify-center rounded-full bg-surface-dark/50 text-white backdrop-blur-sm transition-colors hover:bg-surface-dark">
+<span class="material-symbols-outlined text-[24px]">tune</span>
+</button>
+</div>
+</header>
+<!-- Incognito Toggle & View Switcher -->
+<div class="px-4 py-2 space-y-4 z-10">
+<!-- Incognito Row -->
+<div class="flex items-center gap-4 justify-between rounded-2xl bg-white dark:bg-surface-dark/30 p-3 shadow-sm dark:shadow-none border border-slate-100 dark:border-white/5">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center rounded-lg bg-indigo-100 dark:bg-surface-dark shrink-0 size-10 text-primary dark:text-white">
+<span class="material-symbols-outlined text-[24px]">visibility_off</span>
+</div>
+<div>
+<p class="text-sm font-bold leading-tight">Go Incognito</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Hidden from nearby list</p>
+</div>
+</div>
+<div class="shrink-0">
+<label class="relative flex h-[31px] w-[51px] cursor-pointer items-center rounded-full border-none bg-slate-200 dark:bg-surface-dark p-0.5 has-[:checked]:justify-end has-[:checked]:bg-primary transition-colors">
+<div class="h-full w-[27px] rounded-full bg-white shadow-sm"></div>
+<input class="invisible absolute" type="checkbox"/>
+</label>
+</div>
+</div>
+<!-- View Switcher -->
+<div class="flex h-12 w-full items-center justify-center rounded-full bg-slate-200 dark:bg-surface-dark p-1">
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-full px-2 has-[:checked]:bg-white dark:has-[:checked]:bg-background-dark has-[:checked]:shadow-sm text-slate-500 dark:text-[#ad92c9] dark:has-[:checked]:text-white text-sm font-bold transition-all">
+<span class="mr-2 material-symbols-outlined text-[18px]">style</span>
+<span class="truncate">Swipe</span>
+<input checked="" class="invisible w-0" name="view-toggle" type="radio" value="Stack"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-full px-2 has-[:checked]:bg-white dark:has-[:checked]:bg-background-dark has-[:checked]:shadow-sm text-slate-500 dark:text-[#ad92c9] dark:has-[:checked]:text-white text-sm font-bold transition-all">
+<span class="mr-2 material-symbols-outlined text-[18px]">grid_view</span>
+<span class="truncate">Grid</span>
+<input class="invisible w-0" name="view-toggle" type="radio" value="Grid"/>
+</label>
+</div>
+</div>
+<!-- Main Content Area: Card Stack -->
+<div class="relative flex-1 px-4 py-2 flex flex-col justify-center mb-24">
+<!-- Background Card (Stack Effect) -->
+<div class="absolute inset-x-8 top-6 bottom-4 rounded-xl bg-surface-dark/40 scale-95 opacity-50 z-0 transform translate-y-4"></div>
+<!-- Main Card -->
+<div class="relative z-10 h-full max-h-[560px] w-full overflow-hidden rounded-xl bg-slate-800 shadow-xl group">
+<!-- Image/Video Container -->
+<div class="absolute inset-0 h-full w-full bg-slate-700 bg-cover bg-center" data-alt="Young woman dancing at a neon-lit music festival with purple and blue lights" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCPV7Q3iYnepmasTNpo9PCp3rknlA948w2aPQoXthvKKl4RdK3DMOguplkNlKC3psGWuDpm5GZ6zFjHoogjhehysxA_REJerzznOMsXhIJsE7DExDD6zd1_D8qxFRW2lk46kN_VAuLB6F2iMAheibDT1Yl3AyfZvJk2ns7vGn9H4Vu4vTtNnM57f1NHRHCZ_5oDvY5nTXHcH4hrlUO129gz8H_ZaOfp8Oo-r-uKOXCdzLbiwYTdtW_Wg2-ijb5lbQkBwt5U570GwJFq");'>
+<!-- Gradient Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+</div>
+<!-- Card Content -->
+<div class="absolute bottom-0 left-0 right-0 p-5 flex flex-col gap-4">
+<!-- Match Badge -->
+<div class="self-start rounded-full bg-primary/90 px-3 py-1 text-xs font-bold text-white shadow-lg backdrop-blur-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+                        95% Match
+                    </div>
+<!-- User Info -->
+<div>
+<div class="flex items-end justify-between">
+<h3 class="text-3xl font-extrabold text-white leading-tight">Sarah, 24</h3>
+<button class="mb-1 rounded-full bg-white/20 p-2 text-white backdrop-blur-sm hover:bg-white/30 transition">
+<span class="material-symbols-outlined text-[20px]">info</span>
+</button>
+</div>
+<p class="text-lg font-medium text-slate-200 mt-1">Here for the music 🎵</p>
+</div>
+<!-- Chips -->
+<div class="flex flex-wrap gap-2">
+<div class="flex h-7 items-center justify-center rounded-full bg-white/20 px-3 backdrop-blur-md border border-white/10">
+<span class="text-xs font-semibold text-white">Techno Lover</span>
+</div>
+<div class="flex h-7 items-center justify-center rounded-full bg-white/20 px-3 backdrop-blur-md border border-white/10">
+<span class="text-xs font-semibold text-white">Networking</span>
+</div>
+<div class="flex h-7 items-center justify-center rounded-full bg-white/20 px-3 backdrop-blur-md border border-white/10">
+<span class="text-xs font-semibold text-white">VIP Access</span>
+</div>
+</div>
+</div>
+<!-- Video Icon (Simulated) -->
+<div class="absolute top-4 right-4 rounded-full bg-black/40 p-2 text-white backdrop-blur-sm">
+<span class="material-symbols-outlined text-[20px] block">videocam</span>
+</div>
+</div>
+<!-- Floating Action Bar -->
+<div class="absolute -bottom-6 left-0 right-0 z-20 flex items-center justify-center gap-6">
+<!-- Pass Button -->
+<button class="flex size-14 items-center justify-center rounded-full bg-surface-dark border border-white/10 text-rose-500 shadow-lg transition-transform hover:scale-110 active:scale-95">
+<span class="material-symbols-outlined text-[32px] font-bold">close</span>
+</button>
+<!-- Super Wave Button (Middle, Slightly smaller) -->
+<button class="flex size-10 items-center justify-center rounded-full bg-surface-dark border border-white/10 text-amber-400 shadow-lg transition-transform hover:scale-110 active:scale-95 -mt-8">
+<span class="material-symbols-outlined text-[24px] fill-current">star</span>
+</button>
+<!-- Wave/Connect Button (Primary) -->
+<button class="flex size-16 items-center justify-center rounded-full bg-primary text-white shadow-[0_0_20px_rgba(140,43,238,0.5)] transition-transform hover:scale-110 active:scale-95">
+<span class="material-symbols-outlined text-[36px]">waving_hand</span>
+</button>
+</div>
+</div>
+<!-- Spacer for Bottom Nav -->
+<div class="h-10"></div>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 right-0 z-50 mx-auto max-w-md border-t border-slate-200 bg-white dark:border-white/5 dark:bg-background-dark pb-safe">
+<div class="flex h-16 items-center justify-around px-2">
+<a class="flex flex-col items-center gap-1 p-2 text-slate-400 transition hover:text-primary" href="#">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-primary" href="#">
+<span class="material-symbols-outlined text-[24px] fill-current">explore</span>
+<span class="text-[10px] font-medium">Discover</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-slate-400 transition hover:text-primary relative" href="#">
+<span class="absolute right-2 top-1 h-2.5 w-2.5 rounded-full bg-rose-500 border-2 border-white dark:border-background-dark"></span>
+<span class="material-symbols-outlined text-[24px]">chat_bubble</span>
+<span class="text-[10px] font-medium">Chat</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-slate-400 transition hover:text-primary" href="#">
+<span class="material-symbols-outlined text-[24px]">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</div>
+</nav>
+</div>
+</body></html>

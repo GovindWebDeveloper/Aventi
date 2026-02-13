@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Time-Travel Event Map</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b8cee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-dark": "#192633",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Custom Range Slider Styling */
+        input[type=range] {
+            -webkit-appearance: none; 
+            background: transparent; 
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #2b8cee;
+            border: 2px solid white;
+            cursor: pointer;
+            margin-top: -10px; 
+            box-shadow: 0 0 10px rgba(43, 140, 238, 0.5);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: transparent;
+            border-radius: 2px;
+        }
+        
+        .glass-panel {
+            background: rgba(16, 25, 34, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .pulse-ring {
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        
+        @keyframes pulse-ring {
+            0% { transform: scale(0.33); opacity: 1; }
+            80%, 100% { transform: scale(2); opacity: 0; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display overflow-hidden h-screen w-full select-none text-white">
+<!-- ROOT CONTAINER -->
+<div class="relative h-full w-full flex flex-col group/design-root">
+<!-- MAP LAYER (Absolute Background) -->
+<div class="absolute inset-0 z-0 bg-[#0a1016]">
+<!-- Map Base Image -->
+<div class="w-full h-full bg-cover bg-center opacity-60 mix-blend-luminosity" data-alt="Dark stylized map view of city streets at night" data-location="Brooklyn" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAEejMSrzFdQrCiTLgSl3N50FWQjXTQ4qhoRQUhAI4M7nmBiD5TYiDThLeXPnLKnQAsVEtZMjAMTFq4Up1aYrAnv11zew1KVT-Ts7fywdhSC1jfQaTt3SaLqZ9B4NhfcFNbB8JALRRGSNxSzTDY0oWguNad93r8D0db583cZ5DV4WEnZ7bQvzPEBCJM_gZgwXW4_VdC4T3gnhJ-w_aV2zwEL_8AQWDn3USsrB66Z7EvP0I6v_cBF1EkhdQ_kCCxdnQAl56_jVDzSEsH');">
+</div>
+<!-- Heatmap Overlays (Simulated with gradients) -->
+<div class="absolute top-[30%] left-[20%] w-64 h-64 bg-primary/30 rounded-full blur-[80px] mix-blend-screen animate-pulse"></div>
+<div class="absolute bottom-[40%] right-[10%] w-80 h-80 bg-purple-600/20 rounded-full blur-[100px] mix-blend-screen"></div>
+<!-- PIN: Peaking Event (Club Nebula) -->
+<button class="absolute top-[35%] left-[25%] flex flex-col items-center gap-1 transform -translate-x-1/2 -translate-y-1/2 z-10 group">
+<div class="relative flex items-center justify-center">
+<div class="absolute inset-0 rounded-full bg-primary/50 pulse-ring w-16 h-16 -m-3"></div>
+<div class="relative z-10 h-10 w-10 rounded-full border-2 border-white bg-cover bg-center shadow-[0_0_15px_rgba(43,140,238,0.6)]" data-alt="Crowd dancing at a club with lasers" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD877acZc-JDLAKK-5ocmmjC-0wSkt7lCtSTfz162B7rdqSi_eiEoMvcE3nl25gQWPZUUBXvKKLAgQmfGa7OY1YX4P70-Zy8Ftu30KAjc-WBeZNIL9-DSW7XFaD-0P1S5naZBZI9AFspCH5LYmsz5A1ssFxt_hGxXg9iodIFWwYnMeIAI-8hNcNI-eR-JQTI_NbQe1yer5oEE8EbfhdAENz6rCoMSJDvwRrf_RFZklKjHBXbsxhHzWYa8XQ9xiXoPuijovrK_0m43Yc');">
+</div>
+<div class="absolute -top-2 -right-2 bg-red-500 text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-surface-dark shadow-sm">LIVE</div>
+</div>
+<div class="bg-surface-dark/90 backdrop-blur px-2 py-1 rounded-md border border-white/10 shadow-lg mt-1 opacity-100 transition-opacity">
+<span class="text-xs font-bold whitespace-nowrap">Club Nebula</span>
+</div>
+</button>
+<!-- PIN: Starting Event -->
+<button class="absolute bottom-[45%] right-[20%] flex flex-col items-center gap-1 transform z-0 opacity-80 hover:opacity-100 hover:z-20 hover:scale-110 transition-all">
+<div class="h-8 w-8 rounded-full bg-surface-dark border border-primary/50 flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-primary text-sm">music_note</span>
+</div>
+</button>
+<!-- PIN: Ending Event -->
+<button class="absolute top-[20%] right-[35%] flex flex-col items-center gap-1 transform z-0 opacity-60 grayscale">
+<div class="h-6 w-6 rounded-full bg-surface-dark border border-white/20 flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-white/50 text-xs">local_bar</span>
+</div>
+</button>
+</div>
+<!-- TOP BAR (Floating Overlay) -->
+<div class="relative z-20 flex items-center justify-between p-4 pt-12 bg-gradient-to-b from-black/80 to-transparent">
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm text-white hover:bg-white/20 transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="flex flex-col items-center">
+<h2 class="text-white text-lg font-bold tracking-tight shadow-sm drop-shadow-md">Tonight in Brooklyn</h2>
+<div class="flex items-center gap-1 text-xs font-medium text-white/70 bg-black/30 px-2 py-0.5 rounded-full backdrop-blur-md border border-white/5">
+<span class="material-symbols-outlined text-[12px]">cloud</span>
+<span>68° Clear Sky</span>
+</div>
+</div>
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm text-white hover:bg-white/20 transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+<!-- SPACER -->
+<div class="flex-1"></div>
+<!-- FLOATING ACTION BUTTON (NOW) -->
+<div class="relative z-20 px-4 flex justify-end mb-4">
+<button class="flex items-center gap-2 px-4 py-2 bg-white text-background-dark rounded-full font-bold text-sm shadow-[0_4px_12px_rgba(0,0,0,0.3)] hover:bg-gray-100 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[18px]">history_toggle_off</span>
+<span>Reset to Now</span>
+</button>
+</div>
+<!-- BOTTOM SHEET / CONTROLS -->
+<div class="relative z-30 glass-panel rounded-t-2xl pb-8 pt-2 shadow-[0_-4px_20px_rgba(0,0,0,0.4)]">
+<!-- Handle -->
+<div class="w-full flex justify-center pt-2 pb-1">
+<div class="w-12 h-1.5 bg-white/20 rounded-full"></div>
+</div>
+<div class="px-5 pt-2">
+<!-- SELECTED EVENT CARD PREVIEW -->
+<div class="mb-6 bg-surface-dark rounded-xl p-3 border border-white/5 shadow-lg flex gap-3 items-center transform transition-transform active:scale-[0.99]">
+<div class="relative h-16 w-16 shrink-0 rounded-lg overflow-hidden bg-gray-800">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Dark nightclub interior with blue lighting" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAmbTIWCBjxB3rn2stF8HOIZvwMOFYmdhOYow-iBrly9U_W6DNbvJFuG2aYm38fXFPOZVbl9Hj8OqRfCa58SiZMXCMazhcfSY0Jiz1rLeUADK42QNkcIFpFn3QgMaBwAtUlXVAafWdQ_CgJcbpK5fX5qkVTkrjlOZ9cFuJ4-eGSG6k9wbVMmFXv8lLKISR-OMjGwNeBotycCLnmfzTbk9-W9JsEPcyGPV3H3C1n-F-Vtt6Npvbv9BZURP4gF7z7icic0c4nTDU9F8Wn');"></div>
+<div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-white drop-shadow-md">play_circle</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="text-base font-bold text-white truncate">Club Nebula</h3>
+<span class="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded border border-primary/20">PEAKING</span>
+</div>
+<p class="text-xs text-gray-400 mt-0.5 truncate">House Music • DJ Solstice</p>
+<div class="flex items-center gap-1 mt-1.5">
+<div class="flex -space-x-1.5">
+<div class="w-4 h-4 rounded-full border border-surface-dark bg-gray-600 bg-cover" data-alt="User avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAU3XiL_voGiJYNp-UxIR6OEzkHz0Ov-7hrNCchZOun8cnH5rhbMqzWm_BCEWCUc6LzTAy-QzNqL6sukznPHbuLlQ5jH6XMqcfsIVXh6K7QdD3PDovWwiINMAtGrcl57UIubHim_IGfKSbPdKlg44HGv7Lka8TS2BAxaWoEg5VRU1yNQ6O630JlSET-mEyi4Qc96weoWDGQUmHGFueZxq2fqXFDzP-bc_2hwaHSYpp8UIhTl_dK-3sid4BPjNmdW7qi_K4k6kZoSuJS')"></div>
+<div class="w-4 h-4 rounded-full border border-surface-dark bg-gray-600 bg-cover" data-alt="User avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuArqxcAvxpkW_Gigce7v21KfwMEK7fLZcAZ8o-YGUvhVuLN-2OyZr1PtqoN1nt0lqhR1FoVZVt15V912fHCDM7CN6bSC9G7juY5Z0yMEnz7YNXesjdJMqFNLESY3RXYpdwfSS4CZW759waVG1WwNO1YLU72h0P9ErVRYELl7lfyObDA3H8a_LVlU5diBHIa0nFoPvPAUvBwhrhl1FZmXNc5NM_nTqgDQ3XyfptZFpu--bJYy71DDhC5-NfS2Ud8sX_KvIzdNSiob_4r')"></div>
+<div class="w-4 h-4 rounded-full border border-surface-dark bg-gray-600 bg-cover" data-alt="User avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB6TRxABvBpeVDt1FHLUHtgnllNPeF85GNTSq1PBBKX7aCfUVwQ7oQSDQQHLPjTaopCtOdwJEyyNUSN0pSH2TiH7McM7ZKstU3KYwGvURW4M6_XEZpqOszwfg9gI3NsZS9MGlpxjv_9uzsfIwVWTJGvI22YiUI3Mnny3s2bUoUH6IfcEu1eL35FTzSQy-6mdCNdhv_vhFFpBugzvEO1LTWoHm1m6YAJCDT-ImiK-IUMXbAFGBrp8S1CFQDBwnSpYWwDc09VhyJnQN99')"></div>
+</div>
+<span class="text-[10px] text-gray-400 ml-1">+12 friends here</span>
+</div>
+</div>
+<button class="h-8 w-8 flex items-center justify-center rounded-full bg-white/5 text-white hover:bg-white/10">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</div>
+<!-- TIME SCRUBBER -->
+<div class="flex flex-col gap-4">
+<!-- Text Info -->
+<div class="flex justify-between items-end px-1">
+<div>
+<p class="text-xs text-gray-400 font-medium uppercase tracking-wider mb-0.5">Time Travel</p>
+<div class="flex items-baseline gap-2">
+<h1 class="text-2xl font-bold text-white tabular-nums leading-none">11:30 PM</h1>
+<span class="text-sm font-medium text-primary">Peak Energy</span>
+</div>
+</div>
+<div class="flex gap-2">
+<span class="text-[10px] font-bold text-gray-500 uppercase">Start</span>
+<span class="text-[10px] font-bold text-gray-500 uppercase">End</span>
+</div>
+</div>
+<!-- Slider Component -->
+<div class="relative h-12 w-full flex items-center">
+<!-- Visual Waveform Track Background -->
+<div class="absolute inset-0 flex items-end justify-between px-1 pointer-events-none opacity-50">
+<!-- Generate bars programmatically for visual clutter reduction in code, manually here -->
+<div class="w-1 bg-white/20 rounded-t-sm h-[30%]"></div>
+<div class="w-1 bg-white/20 rounded-t-sm h-[40%]"></div>
+<div class="w-1 bg-white/20 rounded-t-sm h-[30%]"></div>
+<div class="w-1 bg-white/20 rounded-t-sm h-[50%]"></div>
+<div class="w-1 bg-white/20 rounded-t-sm h-[70%]"></div>
+<div class="w-1 bg-white/20 rounded-t-sm h-[60%]"></div>
+<div class="w-1 bg-white/20 rounded-t-sm h-[40%]"></div> <!-- 8pm -->
+<div class="w-1 bg-white/40 rounded-t-sm h-[60%]"></div>
+<div class="w-1 bg-white/40 rounded-t-sm h-[80%]"></div>
+<div class="w-1 bg-white/40 rounded-t-sm h-[70%]"></div>
+<div class="w-1 bg-white/40 rounded-t-sm h-[90%]"></div>
+<div class="w-1 bg-primary rounded-t-sm h-[100%] shadow-[0_0_8px_theme(colors.primary)]"></div> <!-- Peak 11:30 -->
+<div class="w-1 bg-white/40 rounded-t-sm h-[90%]"></div>
+<div class="w-1 bg-white/40 rounded-t-sm h-[70%]"></div>
+<div class="w-1 bg-white/40 rounded-t-sm h-[60%]"></div>
+<div class="w-1 bg-white/20 rounded-t-sm h-[50%]"></div>
+<div class="w-1 bg-white/20 rounded-t-sm h-[40%]"></div>
+<div class="w-1 bg-white/20 rounded-t-sm h-[30%]"></div>
+<div class="w-1 bg-white/20 rounded-t-sm h-[20%]"></div>
+<div class="w-1 bg-white/20 rounded-t-sm h-[30%]"></div>
+<div class="w-1 bg-white/20 rounded-t-sm h-[10%]"></div>
+</div>
+<!-- Labels for Hours -->
+<div class="absolute -bottom-2 w-full flex justify-between text-[10px] text-gray-500 font-medium px-1 pointer-events-none">
+<span>8P</span>
+<span class="text-white">11P</span>
+<span>2A</span>
+<span>4A</span>
+</div>
+<!-- Actual Input Range -->
+<input class="relative z-10 w-full bg-transparent focus:outline-none" max="100" min="0" type="range" value="45"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

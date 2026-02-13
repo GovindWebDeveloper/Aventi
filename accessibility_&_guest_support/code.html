@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Accessibility &amp; Guest Support</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b8cee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-dark": "#1a2632", 
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hide for cleaner mobile look if needed */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Toggle Switch Styles */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #2b8cee;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #2b8cee;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white font-display overflow-x-hidden">
+<div class="relative flex h-full min-h-screen w-full flex-col max-w-md mx-auto bg-background-light dark:bg-background-dark shadow-xl">
+<!-- TopAppBar -->
+<div class="sticky top-0 z-50 flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between border-b border-gray-200 dark:border-gray-800/50 backdrop-blur-md bg-opacity-95 dark:bg-opacity-95">
+<button class="text-white flex size-12 shrink-0 items-center justify-center rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<h2 class="text-[#111418] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">
+                Accessibility &amp; Support
+            </h2>
+</div>
+<!-- HeadlineText -->
+<div class="px-4 pt-6 pb-2">
+<h3 class="text-[#111418] dark:text-white tracking-tight text-[28px] font-bold leading-tight text-left">
+                How can we assist you?
+            </h3>
+<p class="text-[#637588] dark:text-[#93aebf] text-sm mt-2 font-normal">Select the services you need for today's event.</p>
+</div>
+<!-- ImageGrid (Quick Requests) -->
+<div class="grid grid-cols-2 gap-3 p-4">
+<!-- Card 1 -->
+<div class="group flex flex-col gap-3 p-3 rounded-xl bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700/50 active:ring-2 active:ring-primary transition-all cursor-pointer">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg overflow-hidden relative" data-alt="Icon representing wheelchair accessibility ramp" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCuz5aIa1m7vDSt0yWVqZee6MWvR_yYrg25gVYFD69ygZ0bYs1mW61Oe6-feKfi6eG5a1GpiblgGcL6OMll-n-nufP7kCm2_gKbuOlmRExajUUt7Ty3hvAEFi0vLZFJu9nNH-JVVuNCmz4TOK5MZx0qPGVQfavB7Xrux8VdfseGPJyXuIxtcOOrqwF1VrEBr8GKsAFbDKVczErQAqPk0fH0f3CQtJcPtkuKolufG3MBhUPiNyDm4Ic5Np0RIZNVV0KRvBO6Up9idRta");'>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[32px]">accessible</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<p class="text-[#111418] dark:text-white text-base font-medium leading-normal">Mobility Access</p>
+<div class="size-5 rounded-full border-2 border-gray-400 dark:border-gray-500 group-active:border-primary group-active:bg-primary"></div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group flex flex-col gap-3 p-3 rounded-xl bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700/50 active:ring-2 active:ring-primary transition-all cursor-pointer">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg overflow-hidden relative" data-alt="Icon representing sign language interpretation" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBe-zGDQ7b0MuZROyTkFexpE6uSb4TiMMn8q2NOy0fMZEs6y6Q_ZusPt7jxJGBKFvek36TnzDFEl4fSp4AyWv_SKOuyOgzS7U9RXfH3fULidW722MQ4eXkD5OQeO3Yw24unOCx0zVoVP40vRkmm4P516Vu8KHhNFQbvQrcfy8wcnNbkz-_cKP-MAkt7zizpMXPom2TYjRaDoQTR1gy_qMAL3vlTsHGNWoPVcwvc7PXFnAA0kFhnBYizC4lCSE3IgzRVG-sSC8QbLY_B");'>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[32px]">sign_language</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<p class="text-[#111418] dark:text-white text-base font-medium leading-normal">Sign Language</p>
+<div class="size-5 rounded-full border-2 border-gray-400 dark:border-gray-500 group-active:border-primary group-active:bg-primary"></div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group flex flex-col gap-3 p-3 rounded-xl bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700/50 active:ring-2 active:ring-primary transition-all cursor-pointer">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg overflow-hidden relative" data-alt="Calm abstract pattern representing quiet zone" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCcr-wXZWb6nVUlm1GiEdvnKI4YkwE2mDcWpzEJWYVI51ehQV0C0EH3AfpN-nA5Yc1-SYdvxLQA3t7suyCMpe8VpbiAc6HTvWMWtAFLdDqVZIZW7K4ih2XTqoEhpjZzNqcWxF9HG7Vp1SYKsbjVgysAS1vuRZ-5awYm7jtU8FviN5U0KushKiClcTKAJX8LOR_kwYuXzssLfc8SDofBoIMQlVEUN4NQWzF2nsSoUXDUagwZevN5GWebIF_MPb_XReaXDVv0TpYwiUcS");'>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[32px]">volume_off</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<p class="text-[#111418] dark:text-white text-base font-medium leading-normal">Quiet Zone</p>
+<div class="size-5 rounded-full border-2 border-gray-400 dark:border-gray-500 group-active:border-primary group-active:bg-primary"></div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="group flex flex-col gap-3 p-3 rounded-xl bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700/50 active:ring-2 active:ring-primary transition-all cursor-pointer">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg overflow-hidden relative" data-alt="Abstract food pattern representing dietary needs" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA8rNL5KQ_thgSkJaeQ5LprvdTvN1FGoWD8DCiRgLrOpHXHmBJHqW6Z_Hrx2J5S6-UtoBvX7I3907YR3MGcn6UEf_MPfAo7nqUWoL98gtu6EVofWNiwxhgEbQMIvz4sTOObvBAT7J_i5__DJV41qV4ISZF-Az_45ROwbAzmT2dF8QcBmCKO8f9sShDgoypl67Ez4rhXSJt1nYWgbr3DaSl-8hHQmasm4hmJ-V2ojRbnFzQtO8AXSmFAVhPYLTnk2Y4a2RaEfENmlz0O");'>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[32px]">restaurant</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<p class="text-[#111418] dark:text-white text-base font-medium leading-normal">Dietary Needs</p>
+<div class="size-5 rounded-full border-2 border-gray-400 dark:border-gray-500 group-active:border-primary group-active:bg-primary"></div>
+</div>
+</div>
+</div>
+<div class="h-2 bg-transparent"></div>
+<!-- SectionHeader: Accessible Routes -->
+<div class="flex items-center justify-between px-4 pb-3 pt-4">
+<h2 class="text-[#111418] dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em]">Accessible Routes</h2>
+<button class="text-primary text-sm font-bold px-2 py-1 rounded hover:bg-primary/10 transition-colors">Full Map</button>
+</div>
+<!-- Map -->
+<div class="px-4 pb-6">
+<div class="relative w-full aspect-[16/9] rounded-xl overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700/50">
+<div class="absolute inset-0 bg-center bg-no-repeat bg-cover" data-alt="Map showing accessible paths highlighted in blue" data-location="Main Event Hall" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDBBluMiiRGAvTOn-JGTDdtv5aYqCHfYbJe6EydoQ1jflLx0SQKN9ixaMkpExuyJYdRoBUp5SmgiQky-tfEUgd30HZ-82rBYBIhSqSeH8OF0DIRTvY0jslnu8SfB8KbdIb_gGkoMSfG7HPxSaqEJe2oji19pw6lFz2fWyCznL11M4DYDq7NMXS8AQUKeslkP3aoePmN3tOk-85uWYKvY-wGT7Ck2tI7wwxiJ3rRVLCLVe-owk35pUVynfhWVlWFV1aY1cELunq-EWy5");'>
+</div>
+<!-- Overlay badge -->
+<div class="absolute bottom-3 left-3 bg-background-dark/90 backdrop-blur-sm text-white px-3 py-1.5 rounded-lg flex items-center gap-2 border border-gray-600">
+<span class="material-symbols-outlined text-primary text-[18px]">alt_route</span>
+<span class="text-xs font-bold uppercase tracking-wider">Step-free Path</span>
+</div>
+</div>
+<p class="text-[#637588] dark:text-[#93aebf] text-sm mt-3 px-1">
+<span class="material-symbols-outlined align-middle text-sm mr-1">info</span>
+                Blue routes indicate elevators and ramps.
+            </p>
+</div>
+<!-- Notify Staff Section -->
+<div class="px-4 pb-2">
+<h2 class="text-[#111418] dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] mb-4">Staff Notification</h2>
+<div class="bg-white dark:bg-surface-dark rounded-xl p-5 border border-gray-200 dark:border-gray-700/50 shadow-sm">
+<!-- Toggle Row -->
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<div class="bg-primary/20 p-2 rounded-full text-primary">
+<span class="material-symbols-outlined">person_alert</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[#111418] dark:text-white font-bold text-lg">Notify staff of arrival</span>
+<span class="text-[#637588] dark:text-[#93aebf] text-xs">Alerts nearest steward</span>
+</div>
+</div>
+<!-- Switch Component -->
+<label class="flex items-center cursor-pointer relative" for="toggle-arrival">
+<input class="sr-only peer" id="toggle-arrival" type="checkbox"/>
+<div class="w-14 h-8 bg-gray-200 dark:bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary/30 rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[4px] after:start-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Input Field -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-[#111418] dark:text-white ml-1" for="notes">Add special instructions</label>
+<div class="relative">
+<textarea class="w-full bg-[#f0f2f5] dark:bg-[#111a22] text-[#111418] dark:text-white rounded-lg p-3 text-base border-none focus:ring-2 focus:ring-primary resize-none placeholder-gray-500 dark:placeholder-gray-600" id="notes" placeholder="I'm at the north entrance..." rows="2"></textarea>
+<div class="absolute bottom-3 right-3 text-gray-400">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Spacer for FAB/Footer -->
+<div class="h-24 bg-transparent"></div>
+<!-- Emergency Footer -->
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-background-light dark:bg-background-dark border-t border-gray-200 dark:border-gray-800 z-40 max-w-md mx-auto">
+<button class="w-full flex items-center justify-center gap-3 bg-red-600 hover:bg-red-700 text-white font-bold text-lg py-4 rounded-xl shadow-lg transition-transform active:scale-[0.98]">
+<span class="material-symbols-outlined">support_agent</span>
+                Call Support Staff
+            </button>
+</div>
+</div>
+</body></html>

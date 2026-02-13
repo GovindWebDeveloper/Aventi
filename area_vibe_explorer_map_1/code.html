@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Area Vibe Explorer Map</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&amp;family=Noto+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#cd2bee",
+                        "background-light": "#f8f6f8",
+                        "background-dark": "#1f1022",
+                        "surface-dark": "#2f1933",
+                        "surface-dark-transparent": "rgba(47, 25, 51, 0.85)",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                    boxShadow: {
+                        "neon": "0 0 15px rgba(205, 43, 238, 0.6), inset 0 0 10px rgba(205, 43, 238, 0.2)",
+                        "neon-text": "0 0 5px rgba(205, 43, 238, 0.8)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .animate-pulse-slow {
+            animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-hidden h-screen w-full flex flex-col">
+<div class="relative flex-1 w-full overflow-hidden group/design-root">
+<div class="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-60" data-alt="Dark stylized map background of a city street layout" data-location="London" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDkO9PnTHHnNJFSpqeiMBtaLmutxPOoLW88-DnFQTqyW4Bog5c6YuJNyP2xmKm4YctrLvWCZJPU8_64YWxElBz4AU9Up6ufIPtL2Ltk1_5OUGhGJ5486STshxb7a_vkr7mi3WP7hvMpoF8E4NX-VDl8Tpx6pydbE3wuD7s3LCopX3hkHk1jPns1Ug-7ak6NH7iRLhThyccMEi-ZYtQoWpMyV8S1fHP7j4SkEMBbEF04dMUp4gH3U0Fn1o8tQnWi4K6epDG6gbD4ctjq'); filter: grayscale(100%) contrast(120%) brightness(60%);">
+</div>
+<div class="absolute inset-0 z-0 bg-gradient-to-b from-background-dark/80 via-transparent to-background-dark/90 pointer-events-none"></div>
+<div class="absolute top-0 left-0 right-0 z-30 pt-12 pb-4 px-4 bg-gradient-to-b from-background-dark via-background-dark/80 to-transparent">
+<div class="flex items-center gap-3">
+<div class="flex-1 h-12 bg-surface-dark-transparent glass-panel rounded-full flex items-center px-4 border border-white/10 shadow-lg">
+<span class="material-symbols-outlined text-primary mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-white placeholder-white/50 w-full text-sm font-medium" placeholder="Search vibes, areas..." type="text"/>
+</div>
+<button class="size-12 rounded-full bg-surface-dark-transparent glass-panel flex items-center justify-center border border-white/10 shadow-lg active:scale-95 transition-transform">
+<div class="size-8 rounded-full bg-gradient-to-br from-primary to-purple-800 overflow-hidden p-0.5">
+<img alt="User profile picture" class="rounded-full w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDG2riIsUU1_mf8bhMnhOf9ummomtYoX5x0dCbRmybQwjPrNhnyppXbzFD3nrOX0rHBAf0_vVBHdvGb5Qk4sCa_rBWFrTl73LseIQN5Y7x66LzMcs6ApRQfkal7moBedU0qy6WNiaBqOmdB0aek6myrTcm69PsQCQpfSCMTQRcxP8wRA8QK7KsLMoPly7WMf5kEG1LYcnUyW3P01suJ8CBnj_S1XMcVh_raL-UNPO9Dw6pFIkmsDpIi84yolUjOfHGKsxhF1JKDdF9z"/>
+</div>
+</button>
+</div>
+<div class="flex gap-2 mt-4 overflow-x-auto no-scrollbar pb-2 mask-linear">
+<button class="flex items-center gap-1.5 h-8 px-4 rounded-full bg-primary text-white text-xs font-bold shadow-neon whitespace-nowrap">
+<span class="material-symbols-outlined text-[16px]">local_fire_department</span>
+                Trending
+            </button>
+<button class="flex items-center gap-1.5 h-8 px-4 rounded-full bg-surface-dark border border-white/10 text-white/90 text-xs font-medium whitespace-nowrap active:bg-white/10">
+<span class="material-symbols-outlined text-[16px]">music_note</span>
+                Live Music
+            </button>
+<button class="flex items-center gap-1.5 h-8 px-4 rounded-full bg-surface-dark border border-white/10 text-white/90 text-xs font-medium whitespace-nowrap active:bg-white/10">
+<span class="material-symbols-outlined text-[16px]">wine_bar</span>
+                Food &amp; Drink
+            </button>
+<button class="flex items-center gap-1.5 h-8 px-4 rounded-full bg-surface-dark border border-white/10 text-white/90 text-xs font-medium whitespace-nowrap active:bg-white/10">
+<span class="material-symbols-outlined text-[16px]">nightlife</span>
+                Parties
+            </button>
+</div>
+</div>
+<div class="absolute inset-0 z-10 pointer-events-none">
+<div class="absolute top-[40%] left-[20%] flex items-center justify-center">
+<div class="size-16 bg-blue-500/20 rounded-full animate-ping absolute"></div>
+<div class="size-4 bg-blue-500 border-2 border-white rounded-full shadow-[0_0_10px_rgba(59,130,246,0.8)] relative z-10"></div>
+</div>
+<div class="absolute top-[30%] right-[10%] w-32 h-32 pointer-events-auto">
+<div class="relative w-full h-full flex items-center justify-center group cursor-pointer">
+<svg class="absolute inset-0 w-full h-full text-white/20 overflow-visible" viewBox="0 0 100 100">
+<path d="M10,50 Q20,20 50,10 T90,50 T50,90 T10,50" fill="rgba(255,255,255,0.05)" stroke="currentColor" stroke-dasharray="4 2" stroke-width="2"></path>
+</svg>
+<div class="bg-surface-dark/90 px-3 py-1 rounded-full border border-white/10 flex flex-col items-center">
+<span class="text-xs font-bold text-white tracking-wider">SHOREDITCH</span>
+<span class="text-[10px] text-gray-400">👻 Chill</span>
+</div>
+</div>
+</div>
+<div class="absolute top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-48 h-48 pointer-events-auto z-20">
+<div class="relative w-full h-full flex items-center justify-center animate-pulse-slow">
+<svg class="absolute inset-0 w-full h-full text-primary drop-shadow-[0_0_10px_rgba(205,43,238,0.5)] overflow-visible" viewBox="0 0 100 100">
+<path d="M20,50 Q10,20 50,15 T85,50 T50,95 T20,50" fill="rgba(205,43,238,0.15)" stroke="currentColor" stroke-width="3"></path>
+</svg>
+<div class="absolute -top-2 right-4 size-8 rounded-full border-2 border-primary bg-gray-800 bg-cover" data-alt="User avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD9HLUmqOC_3j5pt6hiUJn6VbrVI7Woq0-6mn6FdI0TQjdUtDO5fEIGVLC-x8LyOlF_MnRb-y7WVOjTRx5HYVSCk85yNWg-Npw2c5xaHc6mBfbr7GozBrsXHyw3q9UPuF0gDk7WckwMzYOJ97tFqzLUeQUlxfm0t1uOnMc1SKIHVK1Z2FR88pAWFNSR656UjLEMfurGa8p_PrWZcQEJAG-mPbmjYCFN8Fs7iKGiZbBG3X9rhPbOSpUfJdS5f2qZYWUU8_Cfsv4yxPHi');"></div>
+<div class="absolute bottom-4 left-2 size-6 rounded-full border-2 border-primary bg-gray-800 bg-cover" data-alt="User avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCUBUOzerVggrhpLfMeuXMRBy_Kjj7ko00YUYbtBEANsD9IuCip_USd0Px-AQv68dmwiW96ZHDwY6aJ0TtaC23alnJO3ak5-4MnrcD8UneZol2b8g9ljGDH_3s0UhTo6MpWeeyhftLEVZJNM4uY0jz5WOv3nSzHF7yPIo7wLknR5irAlI7dkfdHLcq4QoLNCn4zbstveVCU6zFAjtma7M4zZhZSIF9dwDnQuhpxPztNknCMwE9FgYI5ysItgVKppOYSVGkLD_jfjSrt');"></div>
+<div class="bg-primary/90 px-4 py-1.5 rounded-full shadow-neon flex flex-col items-center backdrop-blur-sm transform scale-110 transition-transform">
+<span class="text-sm font-black text-white tracking-wider uppercase">Soho</span>
+</div>
+</div>
+</div>
+<div class="absolute right-4 bottom-36 pointer-events-auto">
+<button class="size-14 rounded-full bg-white text-primary shadow-[0_0_20px_rgba(255,255,255,0.4)] flex items-center justify-center hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[32px]">photo_camera</span>
+</button>
+</div>
+<div class="absolute right-4 bottom-56 pointer-events-auto">
+<button class="size-10 rounded-full bg-surface-dark border border-white/20 text-white shadow-lg flex items-center justify-center hover:bg-surface-dark/80 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]">my_location</span>
+</button>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 right-0 z-40 p-3 pb-24">
+<div class="bg-surface-dark/95 glass-panel border border-white/10 rounded-3xl overflow-hidden shadow-2xl flex flex-col backdrop-blur-xl">
+<div class="p-5 pb-4 border-b border-white/5 bg-gradient-to-b from-white/5 to-transparent">
+<div class="flex items-start justify-between mb-5">
+<div>
+<h2 class="text-2xl font-bold text-white tracking-tight flex items-center gap-2">
+                            Soho District 
+                            <span class="material-symbols-outlined text-blue-400 text-lg filled" style="font-variation-settings: 'FILL' 1">verified</span>
+</h2>
+<p class="text-xs text-gray-400 font-medium mt-1">0.4 mi away • <span class="text-white">32 friends here</span></p>
+</div>
+<div class="flex gap-2">
+<button class="size-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white hover:bg-white/10">
+<span class="material-symbols-outlined text-base">share</span>
+</button>
+<button class="size-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white hover:bg-white/10">
+<span class="material-symbols-outlined text-base">close</span>
+</button>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-end px-1">
+<span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Real-time Vibe</span>
+<div class="flex items-center gap-1.5 animate-pulse">
+<span class="size-2 rounded-full bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.8)]"></span>
+<span class="text-base font-black italic text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-500">PACKED</span>
+</div>
+</div>
+<div class="relative h-6 w-full bg-gray-900 rounded-full p-1 shadow-inner border border-white/5">
+<div class="absolute inset-1 rounded-full bg-gradient-to-r from-cyan-500 via-yellow-400 to-red-500 opacity-90 blur-[1px]"></div>
+<div class="absolute top-0 bottom-0 w-1.5 bg-white shadow-[0_0_10px_white] z-10 left-[85%] rounded-full scale-y-125 transition-all"></div>
+<div class="absolute top-1/2 left-[85%] -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-white/20 rounded-full blur-sm"></div>
+</div>
+<div class="grid grid-cols-3 gap-2 mt-2">
+<div class="bg-black/20 rounded-xl p-2.5 flex flex-col items-center border border-white/5 backdrop-blur-sm">
+<div class="size-8 rounded-full bg-white/5 flex items-center justify-center mb-1 text-cyan-300">
+<span class="material-symbols-outlined text-lg">graphic_eq</span>
+</div>
+<span class="text-lg font-bold text-white leading-none">96<span class="text-[10px] font-normal text-gray-400 ml-0.5">dB</span></span>
+<span class="text-[9px] text-gray-500 font-bold uppercase mt-1">Loudness</span>
+</div>
+<div class="bg-black/20 rounded-xl p-2.5 flex flex-col items-center border border-white/5 backdrop-blur-sm relative overflow-hidden">
+<div class="absolute inset-0 bg-red-500/5 animate-pulse"></div>
+<div class="size-8 rounded-full bg-white/5 flex items-center justify-center mb-1 text-orange-400">
+<span class="material-symbols-outlined text-lg">bolt</span>
+</div>
+<span class="text-lg font-bold text-white leading-none">92<span class="text-[10px] font-normal text-gray-400 ml-0.5">%</span></span>
+<span class="text-[9px] text-gray-500 font-bold uppercase mt-1">Energy</span>
+</div>
+<div class="bg-black/20 rounded-xl p-2.5 flex flex-col items-center border border-white/5 backdrop-blur-sm">
+<div class="size-8 rounded-full bg-white/5 flex items-center justify-center mb-1 text-primary">
+<span class="material-symbols-outlined text-lg">music_note</span>
+</div>
+<span class="text-sm font-bold text-white leading-tight truncate w-full text-center mt-0.5">Afro House</span>
+<span class="text-[9px] text-gray-500 font-bold uppercase mt-1">Genre</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-black/20 p-4">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+</span>
+<h3 class="text-xs font-bold text-white uppercase tracking-wider">Live Snaps <span class="text-gray-500 font-medium normal-case ml-1">Last 15m</span></h3>
+</div>
+<button class="text-[10px] font-bold text-primary">See All</button>
+</div>
+<div class="flex gap-3 overflow-x-auto no-scrollbar pb-1 mask-linear-right">
+<div class="relative w-28 aspect-[3/4] shrink-0 rounded-xl overflow-hidden border border-white/10 group cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDKp46UlQoKSkUahxq3O6MRFDpS3f_x1Q0J-bYddR_s3dMs5y1G-5Am8PKbUHcH_DtptgKo87umXK2NkzhZ_86C_tRr6hBQmAqr3JExQzMYNFZPIiv0hc5vKRLS6F4BS9Kf19nKs1tyHVr21WhuVCTLvcACJYTgdVKR3UZZjOKvgw3qfCGYMAAASWiOq7BlUNvcRzFiwoi9c-nvwnNsX_N_gQQk1z2JPEtjMSwkHhTivnCtqMLNWQqOjed2N8NNsAMsg2GpAiJW3eVC');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-2 left-2 right-2 flex items-center gap-1.5">
+<div class="size-5 rounded-full border border-white bg-gray-700 bg-cover" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBlDWyAO193jDO91jvkLvJtAeSd5vRnBVfwrccXeqeVx5S6aZ5ibreQ_ZwU0O9MCfm8uK7kJkaYlv-OAE-_-jMW_45KTmrWBGvcvrgTjtPzi18-IE-F5AaPCb1TOrDruG7dk62LKY-5yU2HsMf95MIYhogcTcpiIHHNhSPlmJauwomnETvu8HIXLVBEzA76OrXS6SgO5V3sRi79auQjaw7QYVh-GsH3mqVVKPO2CA5e9Rr19yo3c9oQAIsQtocKHwlpmKOjxt-MwRfV');"></div>
+<span class="text-[10px] font-bold text-white shadow-black drop-shadow-md">2m ago</span>
+</div>
+<div class="absolute top-2 right-2">
+<span class="material-symbols-outlined text-white text-base drop-shadow-md">play_arrow</span>
+</div>
+</div>
+<div class="relative w-28 aspect-[3/4] shrink-0 rounded-xl overflow-hidden border border-white/10 group cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center filter grayscale-[30%] transition-transform duration-700 group-hover:scale-110" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDkO9PnTHHnNJFSpqeiMBtaLmutxPOoLW88-DnFQTqyW4Bog5c6YuJNyP2xmKm4YctrLvWCZJPU8_64YWxElBz4AU9Up6ufIPtL2Ltk1_5OUGhGJ5486STshxb7a_vkr7mi3WP7hvMpoF8E4NX-VDl8Tpx6pydbE3wuD7s3LCopX3hkHk1jPns1Ug-7ak6NH7iRLhThyccMEi-ZYtQoWpMyV8S1fHP7j4SkEMBbEF04dMUp4gH3U0Fn1o8tQnWi4K6epDG6gbD4ctjq');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-2 left-2 right-2 flex items-center gap-1.5">
+<div class="size-5 rounded-full border border-white bg-gray-700 bg-cover" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD9HLUmqOC_3j5pt6hiUJn6VbrVI7Woq0-6mn6FdI0TQjdUtDO5fEIGVLC-x8LyOlF_MnRb-y7WVOjTRx5HYVSCk85yNWg-Npw2c5xaHc6mBfbr7GozBrsXHyw3q9UPuF0gDk7WckwMzYOJ97tFqzLUeQUlxfm0t1uOnMc1SKIHVK1Z2FR88pAWFNSR656UjLEMfurGa8p_PrWZcQEJAG-mPbmjYCFN8Fs7iKGiZbBG3X9rhPbOSpUfJdS5f2qZYWUU8_Cfsv4yxPHi');"></div>
+<span class="text-[10px] font-bold text-white shadow-black drop-shadow-md">5m ago</span>
+</div>
+</div>
+<div class="relative w-28 aspect-[3/4] shrink-0 rounded-xl overflow-hidden border border-white/10 group cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center filter sepia-[20%] transition-transform duration-700 group-hover:scale-110" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCUBUOzerVggrhpLfMeuXMRBy_Kjj7ko00YUYbtBEANsD9IuCip_USd0Px-AQv68dmwiW96ZHDwY6aJ0TtaC23alnJO3ak5-4MnrcD8UneZol2b8g9ljGDH_3s0UhTo6MpWeeyhftLEVZJNM4uY0jz5WOv3nSzHF7yPIo7wLknR5irAlI7dkfdHLcq4QoLNCn4zbstveVCU6zFAjtma7M4zZhZSIF9dwDnQuhpxPztNknCMwE9FgYI5ysItgVKppOYSVGkLD_jfjSrt');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-2 left-2 right-2 flex items-center gap-1.5">
+<div class="size-5 rounded-full border border-white bg-gray-700 bg-cover" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDG2riIsUU1_mf8bhMnhOf9ummomtYoX5x0dCbRmybQwjPrNhnyppXbzFD3nrOX0rHBAf0_vVBHdvGb5Qk4sCa_rBWFrTl73LseIQN5Y7x66LzMcs6ApRQfkal7moBedU0qy6WNiaBqOmdB0aek6myrTcm69PsQCQpfSCMTQRcxP8wRA8QK7KsLMoPly7WMf5kEG1LYcnUyW3P01suJ8CBnj_S1XMcVh_raL-UNPO9Dw6pFIkmsDpIi84yolUjOfHGKsxhF1JKDdF9z');"></div>
+<span class="text-[10px] font-bold text-white shadow-black drop-shadow-md">11m ago</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-[88px] bg-background-dark/95 backdrop-blur-lg border-t border-white/5 flex items-start justify-around pt-4 pb-8 z-50">
+<button class="flex flex-col items-center gap-1 text-primary group">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform filled">map</span>
+<span class="text-[10px] font-bold">Map</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-gray-400 hover:text-white group transition-colors">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">dynamic_feed</span>
+<span class="text-[10px] font-medium">Feed</span>
+</button>
+<div class="w-12"></div> 
+<button class="flex flex-col items-center gap-1 text-gray-400 hover:text-white group transition-colors">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">chat_bubble</span>
+<span class="text-[10px] font-medium">Inbox</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-gray-400 hover:text-white group transition-colors">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</button>
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 pointer-events-none">
+</div>
+</div>
+</div>
+
+</body></html>

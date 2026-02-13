@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Historical Experience Map</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b2bee",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101022",
+                        "surface": "#191933",
+                        "surface-light": "#232348",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-white font-display overflow-hidden">
+<div class="relative flex h-screen w-full flex-col group/design-root">
+<!-- MAP BACKGROUND LAYER -->
+<!-- This acts as the base layer for the entire screen -->
+<div class="absolute inset-0 w-full h-full z-0 bg-background-dark">
+<!-- Map Image -->
+<div class="w-full h-full bg-cover bg-center opacity-60" data-alt="Dark stylized street map view of a city grid at night" data-location="London" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDkO9PnTHHnNJFSpqeiMBtaLmutxPOoLW88-DnFQTqyW4Bog5c6YuJNyP2xmKm4YctrLvWCZJPU8_64YWxElBz4AU9Up6ufIPtL2Ltk1_5OUGhGJ5486STshxb7a_vkr7mi3WP7hvMpoF8E4NX-VDl8Tpx6pydbE3wuD7s3LCopX3hkHk1jPns1Ug-7ak6NH7iRLhThyccMEi-ZYtQoWpMyV8S1fHP7j4SkEMBbEF04dMUp4gH3U0Fn1o8tQnWi4K6epDG6gbD4ctjq'); filter: grayscale(100%) contrast(120%) brightness(60%);">
+</div>
+<!-- Map Markers (Simulated) -->
+<!-- Marker 1: Inactive -->
+<div class="absolute top-[30%] left-[20%] flex flex-col items-center gap-1 group cursor-pointer">
+<div class="relative flex items-center justify-center">
+<div class="w-12 h-12 rounded-full bg-primary/20 animate-pulse absolute"></div>
+<div class="w-3 h-3 rounded-full bg-primary shadow-[0_0_10px_#2b2bee] border-2 border-white"></div>
+</div>
+</div>
+<!-- Marker 2: Inactive -->
+<div class="absolute top-[45%] right-[15%] flex flex-col items-center gap-1 group cursor-pointer">
+<div class="relative flex items-center justify-center">
+<div class="w-16 h-16 rounded-full bg-primary/10 animate-pulse absolute"></div>
+<div class="w-3 h-3 rounded-full bg-primary shadow-[0_0_10px_#2b2bee] border-2 border-white"></div>
+</div>
+</div>
+<!-- Marker 3: Active (Selected) -->
+<div class="absolute top-[55%] left-[45%] flex flex-col items-center gap-1 z-10">
+<!-- Label Tooltip -->
+<div class="bg-surface px-3 py-1 rounded-full border border-surface-light shadow-lg mb-1 whitespace-nowrap">
+<span class="text-xs font-bold text-white">The Warehouse Project</span>
+</div>
+<div class="relative flex items-center justify-center">
+<div class="w-20 h-20 rounded-full bg-primary/30 animate-pulse absolute"></div>
+<div class="w-28 h-28 rounded-full bg-primary/10 absolute"></div>
+<!-- Profile/Icon inside marker -->
+<div class="w-10 h-10 rounded-full bg-primary border-2 border-white flex items-center justify-center shadow-[0_0_15px_#2b2bee]">
+<span class="material-symbols-outlined text-white text-[20px]">music_note</span>
+</div>
+</div>
+</div>
+</div>
+<!-- UI OVERLAY LAYER -->
+<!-- Content sits on top of the map -->
+<div class="relative z-10 flex flex-col h-full pointer-events-none">
+<!-- 1. HEADER SECTION -->
+<!-- Pointer events auto enables interaction for children -->
+<div class="pointer-events-auto bg-gradient-to-b from-background-dark/90 via-background-dark/60 to-transparent pb-4">
+<!-- Top App Bar -->
+<div class="flex items-center p-4 pb-2 justify-between">
+<button class="text-white flex size-12 shrink-0 items-center justify-center rounded-full bg-surface/50 backdrop-blur-sm border border-white/5">
+<span class="material-symbols-outlined">history</span>
+</button>
+<h2 class="text-white text-lg font-extrabold leading-tight tracking-[-0.015em] flex-1 text-center drop-shadow-md">Rewind</h2>
+<div class="flex size-12 items-center justify-end">
+<button class="flex size-12 cursor-pointer items-center justify-center rounded-full bg-surface/50 backdrop-blur-sm border border-white/5 text-white">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+</div>
+<!-- Segmented Buttons (Timeframe) -->
+<div class="flex px-4 py-2 justify-center">
+<div class="flex h-10 w-full max-w-sm items-center justify-center rounded-lg bg-surface/80 backdrop-blur-md p-1 border border-white/5 shadow-lg">
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded px-2 has-[:checked]:bg-primary has-[:checked]:shadow-md has-[:checked]:text-white text-[#9292c9] text-xs font-bold leading-normal transition-all">
+<span class="truncate">Last Week</span>
+<input class="invisible w-0 absolute" name="timeframe" type="radio" value="Last Week"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded px-2 has-[:checked]:bg-primary has-[:checked]:shadow-md has-[:checked]:text-white text-[#9292c9] text-xs font-bold leading-normal transition-all">
+<span class="truncate">Last Month</span>
+<input class="invisible w-0 absolute" name="timeframe" type="radio" value="Last Month"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded px-2 has-[:checked]:bg-primary has-[:checked]:shadow-md has-[:checked]:text-white text-[#9292c9] text-xs font-bold leading-normal transition-all">
+<span class="truncate">All Time</span>
+<input checked="" class="invisible w-0 absolute" name="timeframe" type="radio" value="All Time"/>
+</label>
+</div>
+</div>
+<!-- Chips (Filters) -->
+<div class="flex gap-3 px-4 py-2 overflow-x-auto no-scrollbar mask-linear-fade">
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface/80 backdrop-blur-md border border-white/10 pl-3 pr-4 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary text-[18px]">speaker</span>
+<p class="text-white text-xs font-bold">Raves</p>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface/80 backdrop-blur-md border border-white/10 pl-3 pr-4 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[#ef4444] text-[18px]">music_note</span>
+<p class="text-white text-xs font-bold">Live Jazz</p>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface/80 backdrop-blur-md border border-white/10 pl-3 pr-4 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[#a855f7] text-[18px]">deck</span>
+<p class="text-white text-xs font-bold">Rooftops</p>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface/80 backdrop-blur-md border border-white/10 pl-3 pr-4 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[#eab308] text-[18px]">subway</span>
+<p class="text-white text-xs font-bold">Underground</p>
+</button>
+</div>
+</div>
+<!-- Spacer to push content down and allow map interaction in middle -->
+<div class="flex-1 relative w-full pointer-events-auto">
+<!-- Map Controls (Zoom/Nav) -->
+<div class="absolute right-4 top-4 flex flex-col gap-3">
+<div class="flex flex-col gap-0.5 rounded-lg shadow-lg overflow-hidden bg-surface/90 border border-white/10 backdrop-blur-md">
+<button class="flex size-10 items-center justify-center text-white hover:bg-white/10 active:bg-white/20">
+<span class="material-symbols-outlined">add</span>
+</button>
+<div class="h-[1px] w-full bg-white/10"></div>
+<button class="flex size-10 items-center justify-center text-white hover:bg-white/10 active:bg-white/20">
+<span class="material-symbols-outlined">remove</span>
+</button>
+</div>
+<button class="flex size-10 items-center justify-center rounded-lg bg-primary shadow-lg shadow-primary/40 text-white active:scale-95 transition-transform">
+<span class="material-symbols-outlined">near_me</span>
+</button>
+</div>
+</div>
+<!-- 2. BOTTOM CARD & NAV SECTION -->
+<div class="pointer-events-auto flex flex-col w-full pb-0 bg-gradient-to-t from-background-dark via-background-dark/90 to-transparent pt-8">
+<!-- Selected Location Card (Floating above Nav) -->
+<div class="px-4 pb-4">
+<div class="flex items-stretch justify-between gap-4 rounded-xl bg-surface/95 p-4 shadow-xl border border-white/10 backdrop-blur-xl relative overflow-hidden">
+<!-- Glow effect behind card -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-primary/20 blur-3xl rounded-full pointer-events-none"></div>
+<div class="flex flex-[2_2_0px] flex-col gap-3 z-10">
+<div class="flex flex-col gap-1">
+<h3 class="text-white text-lg font-extrabold leading-tight">The Warehouse Project</h3>
+<div class="flex items-center gap-1.5 text-[#9292c9]">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+<p class="text-xs font-medium leading-normal">Sat 14th • 2.4k Videos</p>
+</div>
+</div>
+<div class="flex gap-2 mt-1">
+<div class="flex -space-x-2">
+<img alt="" class="inline-block h-6 w-6 rounded-full ring-2 ring-surface object-cover" data-alt="User avatar 1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7pEKjSKoPcOoTGAtg9iCUG5LUo2uXUHIskfQXtEB3RLdpUKXJWdgZv0fq_O3BnRfIaSdYHVVK8DPHYC-RI4PSDILQk5AuGR_ESHobU0GZ3zw8aXcqUiFLCCtQD1DxNABBxt11cJnMnKewntSZppjK3mbQI1tHClLHbKWSMFzggi2LgkcHqRxjnIlPqgpE15yL4v4J694B7P1-NiRAQa-QYdX0842IweH2NqUXMmS7mzO6SOq4pvMGAfSHaBIcx6MDZuWxgxV9NOZy"/>
+<img alt="" class="inline-block h-6 w-6 rounded-full ring-2 ring-surface object-cover" data-alt="User avatar 2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA98zrrr4tWKOlW0ULesjfXp48s5zCstl_fLGf3jRK6kOP5AbCaerxIs8L5yXMMogQCXECj0XahLu6W1vPeTJ4vW5d3RsC6LSOJoHGyOAWr0Uue8QESZsL1Jkn0QonPKTejQZyNiblrPVqcbFQZmf-xtsK-w55cHBwCvY4fiwfC2uqNpXQD7EuuGnZr7tJNgzqz14oh4rjOl1_xxqOwgwqrRQjVlBYKeaPlupCFL-V0jsIqUWzVy9CG524EtKEuC9A194pHK9sgg6OH"/>
+<img alt="" class="inline-block h-6 w-6 rounded-full ring-2 ring-surface object-cover" data-alt="User avatar 3" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDr5tCGUXiUoD6sdJptFczhiG3_ptHJzCzZ0Wt3TNTZeJjw7UURwLw2njQ1KQA0lXgJO8ULk78tYORCXh0BKoXhNR0PI6D_Gh-bnUnNtnmEHWA2PkS0Cu7eOwGNYGMPvMgQjTOHKizvclUN5zf_tjunbsEoIKfqao0bPxaVGwAdXj7BqpWbFNwjMbvJD8VQ9zvE1CSuhe-kyuZ4ewS8sknmN_HdN6xEl9fAYJQ0KCAblbr-EwNRnZf9xFSPZxNcDsWhYwy701Wz3oZx"/>
+</div>
+<span class="text-[10px] text-white/60 self-center font-medium">+12 friends were here</span>
+</div>
+<button class="mt-2 flex w-full cursor-pointer items-center justify-center rounded-lg h-9 bg-primary text-white gap-2 text-sm font-bold leading-normal hover:bg-blue-600 transition-colors shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-[18px]">play_circle</span>
+<span>Watch Recap</span>
+</button>
+</div>
+<!-- Video Thumbnail -->
+<div class="w-24 shrink-0 bg-center bg-no-repeat bg-cover rounded-lg relative overflow-hidden border border-white/10 group/thumb cursor-pointer" data-alt="Blurred crowd in a nightclub with red lighting" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAzATOfOiF2R8GA7BD1nSSBEmb4-h_CR88zr8mGcUH2o-3FBiq4TGs3QKB8hGKI3xsrX3xlFtIYBGZ_P-2qxywz8pOpq1FZrdzctZJ-NvN6dQ8hIsVTZ7P6G3he6DC7EciYIvsbiBU1LMhiUE7Q-ky615d6hUXViiX_9b1NQRtwbsNGvEKMfAyhoiMJzMFHsWULxRfLxygkwL7m3-2i_oSkvIKxv3V1ijQjBY-q1hN1tUssSaa7YoLcnSz8TQSW83R7MF5pHzw0-riO');">
+<div class="absolute inset-0 bg-black/20 group-hover/thumb:bg-black/0 transition-colors"></div>
+<div class="absolute top-1 right-1 bg-black/60 backdrop-blur-sm rounded px-1 py-0.5">
+<span class="text-[8px] font-bold text-white uppercase tracking-wider">HYPE 9.8</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation Bar -->
+<div class="flex items-center justify-around h-16 bg-background-dark border-t border-white/5 pb-2">
+<button class="flex flex-col items-center justify-center gap-1 w-16 h-full text-white/50 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 w-16 h-full text-primary">
+<span class="material-symbols-outlined text-[24px] fill-current">map</span>
+<span class="text-[10px] font-medium">Map</span>
+</button>
+<button class="flex items-center justify-center -mt-6">
+<div class="size-12 rounded-full bg-gradient-to-tr from-primary to-blue-400 flex items-center justify-center shadow-lg shadow-primary/40 border-4 border-background-dark">
+<span class="material-symbols-outlined text-white text-[28px]">add</span>
+</div>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 w-16 h-full text-white/50 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[24px]">chat_bubble</span>
+<span class="text-[10px] font-medium">Inbox</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 w-16 h-full text-white/50 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[24px]">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</body></html>

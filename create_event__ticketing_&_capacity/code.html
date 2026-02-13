@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Create Event: Ticketing</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#8c2bee",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#191022",
+                        "surface-dark": "#2d1f3a", // Slightly lighter than background-dark for cards/inputs
+                    },
+                    fontFamily: {
+                        "display": ["Be Vietnam Pro", "Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display min-h-screen flex flex-col items-center justify-start overflow-x-hidden antialiased selection:bg-primary selection:text-white pb-24">
+<!-- Header / Progress -->
+<div class="w-full flex flex-col items-center pt-6 px-6 max-w-md mx-auto">
+<div class="flex w-full flex-row items-center justify-center gap-2 mb-6">
+<div class="h-1.5 flex-1 rounded-full bg-primary/30"></div>
+<div class="h-1.5 flex-1 rounded-full bg-primary"></div>
+<div class="h-1.5 flex-1 rounded-full bg-primary/30"></div>
+<div class="h-1.5 flex-1 rounded-full bg-primary/30"></div>
+</div>
+<div class="w-full text-center mb-2">
+<span class="text-xs font-bold tracking-widest uppercase text-primary">Step 2 of 4</span>
+</div>
+<h1 class="text-3xl font-black tracking-tight text-center mb-8 text-slate-900 dark:text-white">
+            Ticketing &amp; Access
+        </h1>
+</div>
+<!-- Main Form Container -->
+<div class="w-full max-w-md flex flex-col gap-8 px-4">
+<!-- Ticket Type Segmented Control -->
+<div class="bg-white dark:bg-surface-dark p-1.5 rounded-full flex shadow-sm">
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="ticket_type" type="radio" value="free"/>
+<div class="w-full py-3 rounded-full text-center text-sm font-bold transition-all duration-300 text-slate-500 dark:text-slate-400 peer-checked:bg-background-light dark:peer-checked:bg-background-dark peer-checked:text-slate-900 dark:peer-checked:text-white peer-checked:shadow-sm">
+                    Free Event
+                </div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input checked="" class="peer sr-only" name="ticket_type" type="radio" value="paid"/>
+<div class="w-full py-3 rounded-full text-center text-sm font-bold transition-all duration-300 text-slate-500 dark:text-slate-400 peer-checked:bg-primary peer-checked:text-white peer-checked:shadow-lg peer-checked:shadow-primary/40">
+                    Paid Ticket
+                </div>
+</label>
+</div>
+<!-- Ticket Tiers Section -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between px-2">
+<h2 class="text-lg font-bold">Ticket Tiers</h2>
+<button class="text-primary text-sm font-semibold hover:text-primary/80 transition-colors">Manage</button>
+</div>
+<!-- Existing Tier 1 -->
+<div class="group relative overflow-hidden rounded-xl bg-white dark:bg-surface-dark p-4 transition-transform active:scale-[0.98]">
+<div class="flex items-center justify-between gap-4">
+<div class="flex items-center gap-4 overflow-hidden">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary-300">
+<span class="material-symbols-outlined">confirmation_number</span>
+</div>
+<div class="flex flex-col truncate">
+<span class="text-base font-bold truncate">Early Bird</span>
+<span class="text-sm text-slate-500 dark:text-slate-400">$15.00 • 50/100 sold</span>
+</div>
+</div>
+<button class="flex h-8 w-8 items-center justify-center rounded-full bg-transparent text-slate-400 hover:bg-slate-100 hover:text-primary dark:hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+</div>
+</div>
+<!-- Existing Tier 2 -->
+<div class="group relative overflow-hidden rounded-xl bg-white dark:bg-surface-dark p-4 transition-transform active:scale-[0.98]">
+<div class="flex items-center justify-between gap-4">
+<div class="flex items-center gap-4 overflow-hidden">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-purple-100 text-purple-600 dark:bg-[#3d2454] dark:text-[#d4b3ff]">
+<span class="material-symbols-outlined">diamond</span>
+</div>
+<div class="flex flex-col truncate">
+<span class="text-base font-bold truncate">VIP Access</span>
+<span class="text-sm text-slate-500 dark:text-slate-400">$45.00 • 20/20 sold</span>
+</div>
+</div>
+<button class="flex h-8 w-8 items-center justify-center rounded-full bg-transparent text-slate-400 hover:bg-slate-100 hover:text-primary dark:hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+</div>
+</div>
+<!-- Add Tier Button -->
+<button class="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-300 dark:border-white/10 p-4 text-slate-500 transition-colors hover:border-primary hover:bg-primary/5 hover:text-primary dark:text-slate-400 dark:hover:border-primary dark:hover:text-primary">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-bold">Add Ticket Tier</span>
+</button>
+</div>
+<div class="h-px w-full bg-slate-200 dark:bg-white/5"></div>
+<!-- Capacity Section -->
+<div class="flex flex-col gap-6">
+<div class="flex flex-col gap-2">
+<label class="px-2 text-sm font-medium text-slate-500 dark:text-slate-400" for="capacity">Total Event Capacity</label>
+<div class="relative">
+<input class="peer w-full rounded-xl border-none bg-white py-4 pl-4 pr-12 text-lg font-bold text-slate-900 shadow-sm focus:ring-2 focus:ring-primary dark:bg-surface-dark dark:text-white" id="capacity" placeholder="0" type="number" value="250"/>
+<div class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-400">
+<span class="material-symbols-outlined">groups</span>
+</div>
+</div>
+</div>
+<!-- Waitlist Toggle -->
+<div class="flex items-center justify-between rounded-xl bg-white p-4 pr-3 dark:bg-surface-dark">
+<div class="flex flex-col gap-0.5">
+<span class="font-bold text-slate-900 dark:text-white">Enable Waitlist</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">Allow signups after sellout</span>
+</div>
+<label class="relative inline-flex cursor-pointer items-center">
+<input checked="" class="peer sr-only" type="checkbox" value=""/>
+<div class="peer h-7 w-12 rounded-full bg-slate-200 after:absolute after:left-[2px] after:top-[2px] after:h-6 after:w-6 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-primary peer-checked:after:translate-x-full peer-checked:after:border-white dark:bg-white/10 dark:border-gray-600"></div>
+</label>
+</div>
+</div>
+</div>
+<!-- Sticky Footer -->
+<div class="fixed bottom-0 left-0 right-0 w-full bg-gradient-to-t from-background-light via-background-light to-transparent pb-6 pt-12 px-6 dark:from-background-dark dark:via-background-dark">
+<div class="mx-auto max-w-md w-full">
+<button class="group relative flex w-full items-center justify-center gap-2 rounded-full bg-primary py-4 text-base font-bold text-white shadow-xl shadow-primary/20 transition-all hover:scale-[1.02] active:scale-[0.98]">
+<span>Continue to Details</span>
+<span class="material-symbols-outlined text-lg transition-transform group-hover:translate-x-1">arrow_forward</span>
+</button>
+</div>
+</div>
+</body></html>

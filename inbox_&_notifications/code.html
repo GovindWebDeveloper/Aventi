@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inbox &amp; Notifications</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#8c2bee",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#191022",
+                        "surface-dark": "#251b30",
+                    },
+                    fontFamily: {
+                        "display": ["Be Vietnam Pro", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto shadow-2xl bg-background-light dark:bg-background-dark">
+<!-- Top Navigation Bar -->
+<div class="sticky top-0 z-50 flex items-center bg-background-light dark:bg-background-dark/95 backdrop-blur-sm p-4 pb-2 justify-between border-b border-gray-200 dark:border-gray-800/50">
+<div class="flex-1"></div>
+<h2 class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-tight flex-none">Inbox</h2>
+<div class="flex flex-1 items-center justify-end">
+<button class="flex cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 w-10 hover:bg-gray-200 dark:hover:bg-surface-dark text-gray-900 dark:text-white transition-colors">
+<span class="material-symbols-outlined">edit_square</span>
+</button>
+</div>
+</div>
+<!-- Segmented Control (Tabs) -->
+<div class="px-4 py-3 sticky top-[60px] z-40 bg-background-light dark:bg-background-dark">
+<div class="flex h-12 w-full items-center justify-center rounded-full bg-gray-200 dark:bg-surface-dark p-1 relative">
+<!-- Messages Tab -->
+<label class="group flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-full px-2 relative z-10">
+<span class="truncate text-sm font-bold text-gray-500 dark:text-gray-400 group-has-[:checked]:text-gray-900 dark:group-has-[:checked]:text-white transition-colors">Messages</span>
+<input class="invisible w-0 absolute" name="inbox-tabs" type="radio" value="Messages"/>
+</label>
+<!-- Activities Tab (Active) -->
+<label class="group flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-full px-2 relative z-10 bg-white dark:bg-gray-700/50 shadow-sm transition-all">
+<span class="truncate text-sm font-bold text-gray-900 dark:text-white">Activities</span>
+<input checked="" class="invisible w-0 absolute" name="inbox-tabs" type="radio" value="Activities"/>
+</label>
+<!-- Visual Indicator for 'Messages' unread count (Optional polish) -->
+<div class="absolute top-3 left-[20%] h-2 w-2 rounded-full bg-primary opacity-0 group-has-[input[value='Messages']:not(:checked)]:opacity-100"></div>
+</div>
+</div>
+<!-- Content: Section NEW -->
+<div class="flex flex-col">
+<h3 class="text-gray-900 dark:text-white tracking-wide text-sm uppercase font-bold px-4 py-4 pt-2 opacity-80">New</h3>
+<!-- Item 1: Event Invite -->
+<div class="flex gap-3 px-4 py-3 hover:bg-gray-100 dark:hover:bg-surface-dark/50 transition-colors cursor-pointer group">
+<div class="shrink-0 relative">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-12 w-12 border-2 border-transparent group-hover:border-primary transition-colors" data-alt="Profile picture of User123" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAiaZGOufQTg1AkIlfFs9mRwEvuBM6n5yetl8FegZMvM_6TPkuGgfElhmbS9QWRT2MrVFq6a69VMgFLulZzVeqoJoWCtqjw0qLMQGCBP6jQkvyV2CMzStykAkArYqxmlzRQjcqDHJxOnumDU-ELb9Gr_6X0MgS7rMFTXChbiKqNyjSmkIPQN6CzgDStaB11bfF44NpPw_5mhg6b6gT3-FkYNvpR5dpetg33L-0xRx4t-X4clA1yHQ8haV-Zv19DPbEJhFlHdSgGfeU-");'></div>
+<div class="absolute bottom-0 right-0 h-4 w-4 rounded-full bg-primary flex items-center justify-center border-2 border-background-light dark:border-background-dark text-white">
+<span class="material-symbols-outlined text-[10px] font-bold">calendar_month</span>
+</div>
+</div>
+<div class="flex flex-1 flex-col justify-center min-w-0">
+<p class="text-gray-900 dark:text-white text-sm leading-snug">
+<span class="font-bold">User123</span> invited you to <span class="font-bold text-primary">Neon Nights Rave</span>
+</p>
+<p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">2h ago</p>
+</div>
+<div class="shrink-0 flex items-center">
+<button class="flex min-w-[70px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-8 px-4 bg-primary hover:bg-primary/90 text-white text-xs font-bold transition-colors shadow-[0_0_10px_rgba(140,43,238,0.3)]">
+                    Join
+                </button>
+</div>
+</div>
+<!-- Item 2: Like Notification -->
+<div class="flex gap-3 px-4 py-3 hover:bg-gray-100 dark:hover:bg-surface-dark/50 transition-colors cursor-pointer group">
+<div class="shrink-0 relative">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-12 w-12" data-alt="Profile picture of PartyGirl" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAqrnDjr5rYSsoouXARFElehZ3RG2t_S6pI5-6OmTP1fZ-RuInXXj1jCPpuovoqDiKoWXqGSzHtIvmQtlyO-Xf_u27-IhjesotrsT6up3NvnQr6xThASsnkqZhFoUB-J1NWn4ZHc4JF_4onzXEngm-9uNDPCO6hmfgCwqcd4pN9RBm9_xUjlNIGYSWs4gxzU-Bt2xtFqLOVcnZ2Bul4nTUF2p1F2UfxdJpT41lBey87rzDPjfr9qWH6t7IXhGPq6OaQ2Mpvcd-IvEG7");'></div>
+<div class="absolute bottom-0 right-0 h-4 w-4 rounded-full bg-pink-500 flex items-center justify-center border-2 border-background-light dark:border-background-dark text-white">
+<span class="material-symbols-outlined text-[10px] font-bold">favorite</span>
+</div>
+</div>
+<div class="flex flex-1 flex-col justify-center min-w-0">
+<p class="text-gray-900 dark:text-white text-sm leading-snug">
+<span class="font-bold">PartyGirl</span> liked your video
+                </p>
+<p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">4h ago</p>
+</div>
+<div class="shrink-0">
+<div class="h-12 w-10 bg-cover bg-center rounded-lg relative overflow-hidden group-hover:ring-2 ring-primary ring-offset-1 ring-offset-background-dark transition-all" data-alt="Thumbnail of the liked video showing abstract neon lights" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDV4g04CqbRasWWA2OPjCEfUGvMKmi_7clmezm5O12P0Z2-31PeOeRe4rvoKE97z6WZEhKeeDK4-rD_tcYT4qKM7ssyuG6gwRKXfR3IaknDEwotKsUcW16ooNMaMZljU3KBPF4eIjgAaqSIP23zogDx4CR3nVGRX5xTGBtH0lVuq-9oXtXde0AbJcXSAXtTuyeIdKmFn6oxPG6rixt-nzBZ4T2ZvuDyDcD2-GCeXhCHP50Lbvz0y-VASO9R_By2c0hddfxeWK0enKZK");'>
+<div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-base drop-shadow-md">play_arrow</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 3: Follow Notification -->
+<div class="flex gap-3 px-4 py-3 hover:bg-gray-100 dark:hover:bg-surface-dark/50 transition-colors cursor-pointer group">
+<div class="shrink-0 relative">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-12 w-12" data-alt="Profile picture of DjMike" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAJCJbwZIv6kXX7fTTOXaDRO4H5DoJaJL3xkacbK1YYWezgnOEA5z0p6eQQP-p2MupDT-t1iYl9dfNmVmWUljzj5Bw4Am5xcSe2KJAwV06g10y1Fz6at7_TTmV3X_MxlsQC-5SAkdpQDsRSSsby6jin8BL5P-IVnMizTare-PY_oy6g7_pW3_ETrDog6t3nnODgnoMF2b1Zp-2Hsh68JcNknLisDQdtQ_SP4DR_5VphWwmPUyKwRsz9Rmt6gnW1_HUGDF4rxcQVHdLa");'></div>
+<div class="absolute bottom-0 right-0 h-4 w-4 rounded-full bg-blue-500 flex items-center justify-center border-2 border-background-light dark:border-background-dark text-white">
+<span class="material-symbols-outlined text-[10px] font-bold">person_add</span>
+</div>
+</div>
+<div class="flex flex-1 flex-col justify-center min-w-0">
+<p class="text-gray-900 dark:text-white text-sm leading-snug">
+<span class="font-bold">DjMike</span> started following you
+                </p>
+<p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">5h ago</p>
+</div>
+<div class="shrink-0 flex items-center">
+<button class="flex min-w-[90px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-8 px-4 bg-primary hover:bg-primary/90 text-white text-xs font-bold transition-colors">
+                    Follow Back
+                </button>
+</div>
+</div>
+</div>
+<!-- Content: Section YESTERDAY -->
+<div class="flex flex-col">
+<h3 class="text-gray-900 dark:text-white tracking-wide text-sm uppercase font-bold px-4 py-4 pt-6 opacity-80">Yesterday</h3>
+<!-- Item 4: Like Notification -->
+<div class="flex gap-3 px-4 py-3 hover:bg-gray-100 dark:hover:bg-surface-dark/50 transition-colors cursor-pointer group">
+<div class="shrink-0 relative">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-12 w-12" data-alt="Profile picture of EventGuru" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAsuThsa3VAmL3p3BKXt3LLHt-0zlN-Y7ASnn98eYm9_vunJRuuCbavyXKr9ar3dwDGzaQh35dH6EGjFMj1AzJuVK0JTBCOOjTvQ2mVUKbzzI9gk6VhFECENM-wswYKLKqphJAWDVhP6PrPGyQ0atwWKzhx3OhrmWWumA2Zo7EI-DC-N7c5SvnNZsjDHmOkPIgWgpyg6agu2dqJHJcKUjJGyaovwUYbQBCziAzOkAyIwOAddRLQ-k9-HYDt6LT2vSfYiMNs6LEDJfxY");'></div>
+</div>
+<div class="flex flex-1 flex-col justify-center min-w-0">
+<p class="text-gray-900 dark:text-white text-sm leading-snug">
+<span class="font-bold">EventGuru</span> liked your video
+                </p>
+<p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">1d ago</p>
+</div>
+<div class="shrink-0">
+<div class="h-12 w-10 bg-cover bg-center rounded-lg relative overflow-hidden" data-alt="Thumbnail of video showing a concert crowd" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB4PsNPs-RkIo3fWbJ87KQxktB58bD1hknFsVsMTOLs9YNIlMSxQjeXJn5xO5HQmG2iG7O5lEtFbOC8DbzvtE6cpXCoP-Ww50X0QjyJP2JdRaNpWUy_SMc67nBy2-ZjbKDwx39Vp1QAU1bhQMWzVuLE8GzafAHBL0fBBwCG3gMpj-aa8kB_1PS13OCkgXsaf35V_8_SXJuYL0_Ujw605A28TLqwUA8-91qR1ocvpAq30XieYmLCP8cfacE7BnKGaimoFxaiII_QHjXY");'>
+<div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-base drop-shadow-md">play_arrow</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 5: Invite Notification -->
+<div class="flex gap-3 px-4 py-3 hover:bg-gray-100 dark:hover:bg-surface-dark/50 transition-colors cursor-pointer group">
+<div class="shrink-0 relative">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-12 w-12" data-alt="Profile picture of Sarah_J" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBACXSyne1he_AIiF4qbfHvyezARpGWHojiYVfUHqHKB6wU60zj3-xtijZHG2UcQkZePYxTjq6JZ2SK-P34INGtKnvs6YvJ2-wuCaoMJzljLDHROb_bzu8ed6GM89J3YrFf2GalYKC0MjZQQ702sO9ctmLk_1z9G7lZqLsEunyLUmkZhHHc4CmgDiqh979CXw17Z0r4DUfyghOJMhY3iC2RYv4thBIzdp4xcmN1nfk9YLmfc8R3kDIENEbVVQacaoyo-SCSW1F9byOl");'></div>
+<div class="absolute bottom-0 right-0 h-4 w-4 rounded-full bg-primary flex items-center justify-center border-2 border-background-light dark:border-background-dark text-white">
+<span class="material-symbols-outlined text-[10px] font-bold">calendar_month</span>
+</div>
+</div>
+<div class="flex flex-1 flex-col justify-center min-w-0">
+<p class="text-gray-900 dark:text-white text-sm leading-snug">
+<span class="font-bold">Sarah_J</span> invited you to <span class="font-bold text-primary">Art Gallery Opening</span>
+</p>
+<p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">1d ago</p>
+</div>
+<div class="shrink-0 flex items-center">
+<button class="flex min-w-[70px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-8 px-4 bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 text-gray-900 dark:text-white text-xs font-bold transition-colors">
+                    Joined
+                </button>
+</div>
+</div>
+</div>
+<!-- Content: Section THIS WEEK -->
+<div class="flex flex-col pb-20">
+<h3 class="text-gray-900 dark:text-white tracking-wide text-sm uppercase font-bold px-4 py-4 pt-6 opacity-80">This Week</h3>
+<!-- Item 6: Grouped Like Notification -->
+<div class="flex gap-3 px-4 py-3 hover:bg-gray-100 dark:hover:bg-surface-dark/50 transition-colors cursor-pointer group">
+<div class="shrink-0 relative w-12 h-12">
+<!-- Stacked Avatars -->
+<div class="absolute top-0 right-0 w-9 h-9 bg-center bg-cover rounded-full border-2 border-background-light dark:border-background-dark z-10" data-alt="Profile picture of User456" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC-8mgMmJVETDwPvTzMsuh7inaR33QMuPfHK2_K1XXcQpuIk7DoAiUPyfGU_AIm4GFlH-4YCwFec07GbGw5IvXiwJnWA386kWrR7VtbAwFmv08LuuUIJTmXs4fBGbXsuvR32OtUK_ehl4z2bzY8ntCQ50mHm2Npo33xYYjHkXfXRBvhRMLVcOuMdqzt5WKCjRvo0XvboXszmP26DQ4-xfhchWebLD53sBAiRA8Q_zNfQs5jLhqwYFLdx-9owOJY5Hf2N_8TmysVgLSx");'></div>
+<div class="absolute bottom-0 left-0 w-9 h-9 bg-center bg-cover rounded-full border-2 border-background-light dark:border-background-dark opacity-70" data-alt="Profile picture of another user" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuByW3AGOG3Zt1xe7tXLBhbCPscsThqH6tM7HqkwTPWGZrHXDmlbUEvRpXUm0ID312thYkTarngVPZHtAofJZLcg3ch3G6fsL1v-P1IHPdjDMXiHs28qUqc3Ep9yoCTn_OMnAxi9HlEXTLiWZxi4oVi4dHI8FjIiSbSRMpfhf8oQrjdgblsEKAJaulM6RJN8DaXrg7x63752urlJVC1s0mcR0WIvN6QqaeNH6faw9qz8rvwwtbbOSuE-tzLEWsXA4sQ7RUepaFE9gfqU");'></div>
+</div>
+<div class="flex flex-1 flex-col justify-center min-w-0 ml-1">
+<p class="text-gray-900 dark:text-white text-sm leading-snug">
+<span class="font-bold">User456</span> and <span class="font-bold">49 others</span> liked your video
+                </p>
+<p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">3d ago</p>
+</div>
+<div class="shrink-0">
+<div class="h-12 w-10 bg-cover bg-center rounded-lg relative overflow-hidden" data-alt="Thumbnail of video showing urban street scene" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDSkaA7xX4WckEjaxKdfzNzIFeugZDl4UyAJokDxDcu1PeBGlHUWVXgNMtqvS86sK4NZUoe1vioHDoGiYbKmTLTboR6zNrVn9gK978DRMeH0R2TDm_EahJLmQPn_u7kzcBGtU9H7KeG07jYOyQzEbtmzja0c1TP15AwTmhX2KEiagcF3VVtLgFfYMO179mYSnkv73bSMKEjX7xg5hgM5T09C1vqlQmFUjmkI0vruCfmr9f2UMeHajM4vDxXxeM6VScsZz8esWNQRZSO");'>
+<div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-base drop-shadow-md">play_arrow</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 7: System Notification -->
+<div class="flex gap-3 px-4 py-3 hover:bg-gray-100 dark:hover:bg-surface-dark/50 transition-colors cursor-pointer group">
+<div class="shrink-0 relative">
+<div class="h-12 w-12 rounded-full bg-surface-dark flex items-center justify-center border border-gray-700">
+<span class="material-symbols-outlined text-primary text-2xl">local_fire_department</span>
+</div>
+</div>
+<div class="flex flex-1 flex-col justify-center min-w-0">
+<p class="text-gray-900 dark:text-white text-sm leading-snug">
+                    Your video is trending in <span class="font-bold">#NeonNights</span>!
+                </p>
+<p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">5d ago</p>
+</div>
+<div class="shrink-0 flex items-center">
+<span class="material-symbols-outlined text-gray-500 text-lg">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation Spacer (Simulated) -->
+<div class="h-20 w-full bg-transparent"></div>
+</div>
+</body></html>

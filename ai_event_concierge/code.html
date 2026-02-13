@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Event Concierge</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#8c2bee",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#191022",
+                        "bubble-ai": "#2d1f3f",
+                        "bubble-user": "#8c2bee",
+                        "input-bg": "#251833"
+                    },
+                    fontFamily: {
+                        "display": ["Be Vietnam Pro", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Scrollbar for hidden feel */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white h-screen flex flex-col overflow-hidden selection:bg-primary selection:text-white">
+<!-- Top Header -->
+<header class="flex-none flex items-center justify-between px-6 py-4 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-sm z-20 sticky top-0 border-b border-gray-200 dark:border-white/5">
+<div class="flex items-center gap-3">
+<div class="relative">
+<div class="size-10 rounded-full bg-cover bg-center border-2 border-primary/30" data-alt="Abstract gradient purple AI avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAM0FVC0TUN8FkMAGLeHnP-u9v7gYr2VFAshjHArXEtOsJUxt7Z7ewrXBiWdOGZ-PmEEld__D4h5-KaXtg9StRlkMZZdT8Wj2RhVNg-EwD4tzDo5f7kf9SCVnLI2Rls7s0oACI7Xg70SZgZq2rQ7YlBnlSg4OkIdj7Jb2iOjKZ31XK6c2aTsAAxUcmQUuAQ6SR96BX640tF2vSmmmTu6ai2uBqdALmaj44iFrwOSPouA25jqamDkyg--oP3aEYGWuWBi6_EO4Vgp_CP')"></div>
+<div class="absolute bottom-0 right-0 size-3 bg-green-400 border-2 border-background-dark rounded-full"></div>
+</div>
+<div>
+<h1 class="text-base font-bold leading-tight">Concierge</h1>
+<p class="text-xs text-primary font-medium tracking-wide uppercase">Online</p>
+</div>
+</div>
+<button class="size-10 flex items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-gray-500 dark:text-gray-400">history</span>
+</button>
+</header>
+<!-- Chat Stream -->
+<main class="flex-1 overflow-y-auto p-4 pb-48 space-y-6 overscroll-contain">
+<!-- Timestamp -->
+<div class="flex justify-center">
+<span class="text-xs font-medium text-gray-400 dark:text-gray-500 bg-gray-200 dark:bg-white/5 px-3 py-1 rounded-full">Today 9:41 AM</span>
+</div>
+<!-- User Message 1 -->
+<div class="flex justify-end items-end gap-2 group">
+<div class="flex flex-col items-end max-w-[80%]">
+<div class="bg-primary text-white px-5 py-3 rounded-2xl rounded-tr-sm shadow-sm">
+<p class="text-base font-normal">What should I wear to the Jazz festival?</p>
+</div>
+<span class="text-[10px] text-gray-400 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">Read 9:42 AM</span>
+</div>
+</div>
+<!-- AI Response 1 (Text + Weather Widget) -->
+<div class="flex flex-col gap-2 items-start max-w-[90%]">
+<div class="flex items-end gap-3 w-full">
+<div class="size-8 rounded-full bg-cover bg-center shrink-0" data-alt="Small AI avatar icon" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAAJWgz50Qx8M1oEQsiocu0JiMtbPTcj4pDOqAbxBCQUq-oxvseXq8fbT6nCTYfGPv5kFZ3oLgkBgWE0g2uk0rlsQWIgSw3CnjYl5-EDr5l-5QpD5sIo_KGEWF8HKtJ9wOAa_rYSxuOZqXK9SSq0E811uAxNWftP95OpXssRJ3UBCr2ahDhUdC8tOzN2C5xaKOs56SXwCtQtbtiaWnxQEdiqSRbBJu4xJuIYQ5BGgqCoNrfcdvjzoJvLNGlouZRdmGYWmJ4XpsVBOZJ')"></div>
+<div class="flex flex-col gap-3 w-full">
+<!-- Text Bubble -->
+<div class="bg-gray-100 dark:bg-bubble-ai px-5 py-4 rounded-2xl rounded-tl-sm text-gray-800 dark:text-gray-100 shadow-sm w-fit">
+<p class="text-sm leading-relaxed">
+                            For the Jazz festival, aim for <span class="font-bold text-primary">Smart Casual</span> with breathable fabrics. It's looking warm out there! 🎷
+                        </p>
+</div>
+<!-- Weather Card Widget -->
+<div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 shadow-lg w-full max-w-xs">
+<!-- Background Image with Overlay -->
+<div class="absolute inset-0 bg-cover bg-center opacity-30 mix-blend-overlay" data-alt="Blue sky with white clouds pattern" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB8zzhJebumek9BapOFu895MyPn9zI7jMjcR2MBjKqMpirhHuyKLeCn5osiyvMU5daYDfekrd6cJ3L0Xa39ImFBls1-3jJzCd_s-537eE-9GAHGPOad1TXgCG3FpxPucEZH85zbPRqBm9oTdswsDWQC93GQu9jTCVBgftnYP7-MZwTZQwbewR_RdyjF1Hn3FJXdMtkQIGKkPF8QGLAYJsrc8tO46WUqV3TKvKdnslfL0Gt5Lbr8DLNPnsWvX5IPbsIGWfQ3suk8kffG')"></div>
+<div class="relative p-5 text-white flex justify-between items-center">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-yellow-300">wb_sunny</span>
+<span class="text-2xl font-bold">24°C</span>
+</div>
+<p class="text-xs font-medium opacity-90 uppercase tracking-wider">London • Sunny</p>
+</div>
+<div class="text-right">
+<div class="inline-flex items-center gap-1 bg-white/20 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/10">
+<span class="material-symbols-outlined text-[16px]">checkroom</span>
+<span class="text-xs font-semibold">Linen &amp; Chinos</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- User Message 2 -->
+<div class="flex justify-end items-end gap-2 group pt-4">
+<div class="flex flex-col items-end max-w-[80%]">
+<div class="bg-primary text-white px-5 py-3 rounded-2xl rounded-tr-sm shadow-sm">
+<p class="text-base font-normal">Find me events like Coachella in London.</p>
+</div>
+</div>
+</div>
+<!-- AI Response 2 (Text + Carousel) -->
+<div class="flex flex-col gap-2 items-start w-full">
+<div class="flex items-end gap-3 w-full">
+<div class="size-8 rounded-full bg-cover bg-center shrink-0" data-alt="Small AI avatar icon" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD9W3t1Xif_N7gPIIjSMEnbzJ7TIwixT2o1NpH-oVTHie5Va0D4ylkZ1bnMyzYlGXfBKMgZXrg0TRQaDZjGLJS4DZiIPj4ZpJjyx64TbJWLiWHY1HRgN4V42hX-xBDXPEtMaLQZwVikB65Zd5wEfI0Bwi_2UtnxncBfsIZs8aTr923KXSRBnL7isC3-iY5q4N5gqy6AcbZgomOd0OreeXsWaPGtN_IPgSX1rM4FevylH3_9ed61VWODTeeyJ5B0RaBulMPROkKIFn_-')"></div>
+<div class="bg-gray-100 dark:bg-bubble-ai px-5 py-4 rounded-2xl rounded-tl-sm text-gray-800 dark:text-gray-100 shadow-sm max-w-[85%]">
+<p class="text-sm leading-relaxed">
+                        I found a few high-energy festivals happening soon that match that vibe. Check these out:
+                    </p>
+</div>
+</div>
+<!-- Video Carousel (TikTok Style) -->
+<div class="w-full pl-11 overflow-x-auto no-scrollbar pb-2">
+<div class="flex gap-4 w-max pr-6">
+<!-- Card 1 -->
+<div class="relative w-40 h-64 rounded-xl overflow-hidden group cursor-pointer shrink-0">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="Concert crowd at sunset" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCQ4RPcjHjcVXaMyzDZ_Kffnqk5tQl5Wo97LVzKk2MawrcbCUvu4dqtAGoCefNw7tGl5AKxZreqenuce7dsJnzCQGrhsw1RzEnaE3eGuP2cmiThvY6GXDcjNARRr5-yAovX45Qy9MZqpVEJXAw7hy_FD561SzAyuBpNOrLq6bjcP626iyCvMTG6XitTZYiRduh4xiwKfGZvxZrEuzogwZWpuZruzzx_rkvigBJsMFf8gk3LM_wUNT9mI4VfvPSKfzKeLdcCjjtcYCWJ')"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/80"></div>
+<!-- Top Badge -->
+<div class="absolute top-2 right-2 bg-red-500/90 backdrop-blur text-white text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+<span class="size-1.5 rounded-full bg-white animate-pulse"></span> LIVE
+                        </div>
+<!-- Content -->
+<div class="absolute bottom-3 left-3 right-3 text-white">
+<h3 class="font-bold text-sm leading-tight mb-1">BST Hyde Park</h3>
+<p class="text-[10px] text-gray-300 flex items-center gap-1 mb-2">
+<span class="material-symbols-outlined text-[12px]">location_on</span> London
+                            </p>
+<button class="w-full bg-white/20 hover:bg-primary backdrop-blur-md text-white text-[10px] font-bold py-1.5 rounded-lg transition-colors border border-white/10">
+                                View Details
+                            </button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="relative w-40 h-64 rounded-xl overflow-hidden group cursor-pointer shrink-0">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="Festival stage with lasers" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDuzRMg7YfMJ81H4-7iO6i8Qx4fYq9gBEciwlAYj09swkfDgTjoswHNcR7TXNRvCX85K4NPUBAK6MKvUf6Yvu-oIIx7LkzkXNqhplLBm4XsvOs_T7Xzwt5x_yyjKRCzyeFsYqHVT3o6Om68VjHwLV25vwUZhXOhExnmyZNxvAGGE000rVKkZSAIiObTqZ2oxq3zzVsC7XuT0Ck4zivi81djS1gQOFxKRKr8Pxo-o0zUgxsw-KLeWCclil6zIR-qYT6B16N93L6ViZ0o')"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/80"></div>
+<div class="absolute top-2 right-2 bg-black/40 backdrop-blur text-white p-1 rounded-full">
+<span class="material-symbols-outlined text-[14px]">volume_off</span>
+</div>
+<div class="absolute bottom-3 left-3 right-3 text-white">
+<h3 class="font-bold text-sm leading-tight mb-1">Wireless Fest</h3>
+<p class="text-[10px] text-gray-300 flex items-center gap-1 mb-2">
+<span class="material-symbols-outlined text-[12px]">calendar_month</span> July 12
+                            </p>
+<button class="w-full bg-primary text-white text-[10px] font-bold py-1.5 rounded-lg shadow-lg shadow-primary/20">
+                                Get Tickets
+                            </button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="relative w-40 h-64 rounded-xl overflow-hidden group cursor-pointer shrink-0">
+<div class="absolute inset-0 bg-cover bg-center grayscale opacity-60" data-alt="Outdoor music event confetti" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBLMac-UIUkqj4yhFsGpwLmZPrVYp18gZTSJxjMMiNXrY9FkL7sLje1LEUXmZg2MvjlgEMT_-q4m-FYYuNHyIfSXbb3UGpP6mB6xxQdksmOsgl3fNqvkh6kZi2o09WkUGQCclXkIQtbqnqdpyeXXmEDzz44Y3vqELETmvNKiriEpDabZkyg1r9EANzH-4W6iXjBS7JdUG8GEJRJlX2BJPIS8iIxgkrIKnCgXraZtBRjsp40ADziLpZAs8s2fW4BoUVrCzFdt3Y3AAOt')"></div>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+<div class="text-center">
+<span class="material-symbols-outlined text-white text-3xl mb-1">lock</span>
+<p class="text-xs text-white font-medium">Coming Soon</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Simulate spacing for bottom bar -->
+<div class="h-2"></div>
+</main>
+<!-- Floating Input Area -->
+<footer class="fixed bottom-0 left-0 right-0 z-30">
+<!-- Gradient fade for smooth content scroll behind -->
+<div class="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-background-light dark:from-background-dark via-background-light/80 dark:via-background-dark/80 to-transparent pointer-events-none"></div>
+<div class="relative px-4 pb-6 pt-2 flex flex-col gap-3 max-w-md mx-auto w-full">
+<!-- Quick Prompts -->
+<div class="flex gap-2 overflow-x-auto no-scrollbar pb-1 w-full mask-linear-fade">
+<button class="shrink-0 bg-white dark:bg-white/10 border border-gray-200 dark:border-white/5 hover:bg-gray-50 dark:hover:bg-white/20 text-xs font-medium px-4 py-2 rounded-full transition-colors whitespace-nowrap text-gray-700 dark:text-gray-200">
+                    👗 Outfit check
+                </button>
+<button class="shrink-0 bg-white dark:bg-white/10 border border-gray-200 dark:border-white/5 hover:bg-gray-50 dark:hover:bg-white/20 text-xs font-medium px-4 py-2 rounded-full transition-colors whitespace-nowrap text-gray-700 dark:text-gray-200">
+                    🎟️ Events this weekend
+                </button>
+<button class="shrink-0 bg-white dark:bg-white/10 border border-gray-200 dark:border-white/5 hover:bg-gray-50 dark:hover:bg-white/20 text-xs font-medium px-4 py-2 rounded-full transition-colors whitespace-nowrap text-gray-700 dark:text-gray-200">
+                    📍 Nearby parties
+                </button>
+</div>
+<!-- Input Bar -->
+<div class="flex items-center gap-2 bg-white dark:bg-input-bg p-1.5 pl-4 rounded-full shadow-xl shadow-black/10 border border-gray-200 dark:border-white/10 backdrop-blur-xl">
+<input class="flex-1 bg-transparent border-none text-sm text-gray-800 dark:text-white placeholder-gray-400 focus:ring-0 p-0" placeholder="Ask about events, outfits..." type="text"/>
+<button class="p-2 text-gray-400 hover:text-white transition-colors rounded-full hover:bg-white/5">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+</button>
+<button class="size-10 bg-primary hover:bg-primary/90 text-white rounded-full flex items-center justify-center shadow-lg shadow-primary/30 transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+</button>
+</div>
+</div>
+</footer>
+</body></html>

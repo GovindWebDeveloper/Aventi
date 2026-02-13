@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Discover &amp; Search</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+            extend: {
+                colors: {
+                "primary": "#8c2bee",
+                "background-light": "#f7f6f8",
+                "background-dark": "#191022",
+                },
+                fontFamily: {
+                "display": ["Be Vietnam Pro", "sans-serif"]
+                },
+                borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+            },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for horizontal scroll */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased overflow-x-hidden">
+<div class="relative min-h-screen w-full flex flex-col max-w-md mx-auto shadow-2xl overflow-hidden bg-background-light dark:bg-background-dark">
+<!-- Search Header -->
+<div class="sticky top-0 z-50 w-full px-4 pt-12 pb-4 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md transition-colors duration-300">
+<label class="flex flex-col h-12 w-full shadow-lg shadow-primary/5 rounded-full">
+<div class="flex w-full flex-1 items-stretch rounded-full h-full bg-white dark:bg-[#362348] ring-1 ring-transparent focus-within:ring-primary/50 transition-all duration-300">
+<div class="text-[#ad92c9] flex border-none items-center justify-center pl-4 rounded-l-full border-r-0">
+<span class="material-symbols-outlined" style="font-size: 24px;">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-full text-gray-900 dark:text-white focus:outline-0 focus:ring-0 border-none bg-transparent focus:border-none h-full placeholder:text-gray-400 dark:placeholder:text-[#ad92c9] px-4 rounded-l-none border-l-0 pl-2 text-base font-medium leading-normal" placeholder="Search events, artists, or venues..." value=""/>
+</div>
+</label>
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto pb-24 space-y-2">
+<!-- Trending Section -->
+<div class="flex flex-col">
+<div class="flex items-center justify-between px-4 pt-4 pb-2">
+<h2 class="text-gray-900 dark:text-white tracking-tight text-[22px] font-bold leading-tight">Trending Now</h2>
+<button class="text-primary text-sm font-semibold hover:text-primary/80 transition-colors">See All</button>
+</div>
+<div class="flex overflow-x-auto hide-scrollbar pl-4 pb-4 gap-4 snap-x snap-mandatory">
+<!-- Card 1 -->
+<div class="relative flex-none w-60 h-80 rounded-[24px] overflow-hidden snap-center group cursor-pointer shadow-lg shadow-black/20 hover:shadow-primary/20 transition-all duration-300">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="Neon lit crowd at a music festival night event" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDi16u4EEdVT2YhrR4ubO2IA9HaTWy7tmELF4RlXqIYPS9fruEdPWFOUi9CQf50ur0T3Nr5JSdKVVy_vj8GgqCppzCcI38eU2uhajJD0FcdI2pVBhJoTqA7XTRbLKKAGXc0VQpbkE0SHtSKI1biaNLGlMFylvA-bVI99BXwSDQ6V8a-w2Ky2qn12gRvP1gHWHLRfKmWhAhFrtICTjy3UQ_bHtxlrSWvQvZej4sXmHCahTX_GWdLAI_8XIY8g5eja4GUR5BvaIO7SaGi");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+<div class="absolute top-3 right-3 bg-black/40 backdrop-blur-md px-2 py-1 rounded-full flex items-center gap-1 border border-white/10">
+<span class="material-symbols-outlined text-orange-500" style="font-size: 16px;">local_fire_department</span>
+<span class="text-xs font-semibold text-white">5.2k</span>
+</div>
+<div class="absolute bottom-0 p-4 w-full">
+<p class="text-white text-lg font-bold leading-tight mb-1">Neon Night</p>
+<p class="text-gray-300 text-sm font-medium">Tomorrow • 10 PM</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="relative flex-none w-60 h-80 rounded-[24px] overflow-hidden snap-center group cursor-pointer shadow-lg shadow-black/20 hover:shadow-primary/20 transition-all duration-300">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="Futuristic tech conference stage with bright screens" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDtzvB4XRrUlTIB892wnLpwzb4RYmdlUv6VMl3wuFCnKYMBLjrLmRkodRN1PV4TWdEqJxSP8N_pHKEcjFcvwW2Np8BJlH-H72L0Zj-twR_aiyvQw2Um7wnifFLBbDO6_kqdVgQ_1eL8aVyhawpL1N2fb1qAba5-f7KQFwgvAFIPljhcFAFCVxKEMciPEjxteMHpFCegNYf-G_yFyyqWUzNxO38_2FCFI6hCDdbIdHJ0anpXMIA1WfmeK6KgGm0nFoJkSRE1xmti0xzX");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+<div class="absolute top-3 right-3 bg-black/40 backdrop-blur-md px-2 py-1 rounded-full flex items-center gap-1 border border-white/10">
+<span class="material-symbols-outlined text-orange-500" style="font-size: 16px;">local_fire_department</span>
+<span class="text-xs font-semibold text-white">1.2k</span>
+</div>
+<div class="absolute bottom-0 p-4 w-full">
+<p class="text-white text-lg font-bold leading-tight mb-1">Tech Disrupt</p>
+<p class="text-gray-300 text-sm font-medium">Fri, Oct 24 • 9 AM</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="relative flex-none w-60 h-80 rounded-[24px] overflow-hidden snap-center group cursor-pointer shadow-lg shadow-black/20 hover:shadow-primary/20 transition-all duration-300">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="Outdoor summer block party with colorful decorations" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCNVk4UBIwaW20AcREkksx4zu5qlyWs-MYB4cdpPfRE_IAahrLE6qxukyqAwNGDZqROuMqGKkaJCdNylhOy_XIciZDnGZiAA8oNyrXy522rIA-VavLuFaVxJyRSCMpIp5Hm9Oh-zrxUzvISIKvV9XQtvC6yFUONn8fcn66M4jTpfi_EPegc1-W62Vyyf4Dzb4G1U7QsDBXHzCvyMGfY0r2s_5HqAbl8ighqrmzIo5skNaXADQ2206a8Tv9usJkLuvUNfwanbK5yZvqt");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+<div class="absolute top-3 right-3 bg-black/40 backdrop-blur-md px-2 py-1 rounded-full flex items-center gap-1 border border-white/10">
+<span class="material-symbols-outlined text-orange-500" style="font-size: 16px;">trending_up</span>
+<span class="text-xs font-semibold text-white">8.9k</span>
+</div>
+<div class="absolute bottom-0 p-4 w-full">
+<p class="text-white text-lg font-bold leading-tight mb-1">Block Party</p>
+<p class="text-gray-300 text-sm font-medium">Sat, Nov 02 • 2 PM</p>
+</div>
+</div>
+<!-- Spacer for scrolling -->
+<div class="w-1"></div>
+</div>
+</div>
+<!-- Categories Section -->
+<div class="flex flex-col mt-4">
+<div class="flex items-center justify-between px-4 pt-2 pb-3">
+<h2 class="text-gray-900 dark:text-white tracking-tight text-[22px] font-bold leading-tight">Browse Categories</h2>
+</div>
+<div class="grid grid-cols-2 gap-3 px-4 pb-8">
+<!-- Category 1 -->
+<div class="group relative overflow-hidden rounded-[24px] aspect-square cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Concert crowd silhouette with stage lights" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAizucGNYQJPl5idojsbSEtNp8c-ZfPwR5gvvyVh8HbAIJKPIGwRvzTJnJJfBRPdnPmyPNsmufAca-4oS5M-6owVj81oZ7odLQ7qRC7RDP-b5_41Fmchm8r8HNuG_bYwMFrnas26l2mHS_4KdbaxrkYjgWKd8u8QyvYkfH9cUgt3-M97N6UMx4dYdTIZDOR3JfNZVkXHLCTX8NhK8zBzx0k65fJMkMHZ2q-6ff8v5pQueTdN2ORRwgg-Ue0ADihvkIYbVxBeeq58J9o");'></div>
+<div class="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors"></div>
+<div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+<div class="bg-primary/20 p-3 rounded-full mb-2 backdrop-blur-sm group-hover:bg-primary/40 transition-colors">
+<span class="material-symbols-outlined text-white" style="font-size: 32px;">music_note</span>
+</div>
+<p class="text-white text-lg font-bold tracking-wide">Concerts</p>
+</div>
+</div>
+<!-- Category 2 -->
+<div class="group relative overflow-hidden rounded-[24px] aspect-square cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="People collaborating at a tech meetup with laptops" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBSpOI1RHW_Dnh8mThL36pss7Q3sBJPkEfnN3rwdnPRz1xi1h75H1YTimE5CJvBVMXTKXct1oEnEc1kWc13suFfmhadjiL-e2V8qjjuATPEwQJoPpC_000yQXGon5dVrXrZqJP4d4AxjcfE5Mbs5pJfrN2Kk30lOOyHf7n9Qa9tXSgLnTdc2u8O6x3Thbr49v9KO56DTSfayCuGUVEwRA9yERmk2uXBUTmGYms8cIVpTiEsaB4tCRiU1qtwAjCdG4mC13KC5TiYkSh1");'></div>
+<div class="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors"></div>
+<div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+<div class="bg-primary/20 p-3 rounded-full mb-2 backdrop-blur-sm group-hover:bg-primary/40 transition-colors">
+<span class="material-symbols-outlined text-white" style="font-size: 32px;">code</span>
+</div>
+<p class="text-white text-lg font-bold tracking-wide">Tech</p>
+</div>
+</div>
+<!-- Category 3 -->
+<div class="group relative overflow-hidden rounded-[24px] aspect-square cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Hands working on pottery or craft workshop" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDYCjok6xhajcs1ptBvGwHaOythv-eqwpSkDwlQ4FCrwrJEwwneZeXtAcestoY1VLdkAc1-CPHqtPB1WhDGr9nG1qGmGObIjxaAO-4wtwYGNtZcaxX0C6Oy98BPEPf1qXVO1prohdR_XzSBM9MULOHyf2Vz5jDNf2-GtwjuxcJlEZS5_bsQMFBNpv2czRWaFsAWoQjBI_1BqrzAhGQx-ihvZrb50ZF1UtwjrRP8Bs-MwapecqmgFLR4MzYIMl25FPeg-pDO7nB90zgA");'></div>
+<div class="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors"></div>
+<div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+<div class="bg-primary/20 p-3 rounded-full mb-2 backdrop-blur-sm group-hover:bg-primary/40 transition-colors">
+<span class="material-symbols-outlined text-white" style="font-size: 32px;">palette</span>
+</div>
+<p class="text-white text-lg font-bold tracking-wide">Workshops</p>
+</div>
+</div>
+<!-- Category 4 -->
+<div class="group relative overflow-hidden rounded-[24px] aspect-square cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="DJ mixing music at a nightlife club event" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB2ElwB4Hoc3noVtQkAZ5vdeBjQwCB1iO3kbJDAcfndjVTHraVrR54wsA_9hS2HWfpk_FV3U2REfn0Q-VJ03_QqiFdGT0aas1-AsqsQLRqw_cMQIX38WfnL4crp0Gsq3gN5YdjoDBDJqHZs8pUHlwbSx9zV5I_IvVZ2pRlU_IMPXANAiEbEY5NNi7e8JRq95y13ofnBl18m27rNztWJLPfKeg-eovkDkJfhIFy8lRJPoD_s0pCQEjw5POO3kOJQwHkM9uMbcbI6ENEm");'></div>
+<div class="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors"></div>
+<div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+<div class="bg-primary/20 p-3 rounded-full mb-2 backdrop-blur-sm group-hover:bg-primary/40 transition-colors">
+<span class="material-symbols-outlined text-white" style="font-size: 32px;">nightlife</span>
+</div>
+<p class="text-white text-lg font-bold tracking-wide">Nightlife</p>
+</div>
+</div>
+<!-- Category 5 -->
+<div class="group relative overflow-hidden rounded-[24px] aspect-square cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Healthy food bowl at a culinary event" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCBum6MsO5ovadlFsws4uoU1XtcxKI8FvEDM08mDgDxbmeTRzwt89bZUIiZiaYV0OV53lBFJObTcOlPeUoxI86eGuEKVTOC_pmrdhlWdrQPKrWWT5sFPeUT06DcxAAN37emuW2pAKOlQ6wqnklB2JUl0sVKIWd3E_fFPkuNG16I-rAIx8OBQMiqpOE9uVbmifjEpVjeCvc3ZtRcFVcBAsFWcjiLNVdCSDM9CRPVrnj1-oInkQ05mO-Ss8AQ2NSBvHIAeWmHU-D406iv");'></div>
+<div class="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors"></div>
+<div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+<div class="bg-primary/20 p-3 rounded-full mb-2 backdrop-blur-sm group-hover:bg-primary/40 transition-colors">
+<span class="material-symbols-outlined text-white" style="font-size: 32px;">restaurant</span>
+</div>
+<p class="text-white text-lg font-bold tracking-wide">Food</p>
+</div>
+</div>
+<!-- Category 6 -->
+<div class="group relative overflow-hidden rounded-[24px] aspect-square cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Abstract art installation in a gallery" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAfvG2PBdHN9RDGN3sGDYRMn5btOWwCHpYcrKUfs92haf8MHuwPlLWcSLVeh55AotjvTexNA2Sk4QhaJhV30F-48-reYTMoOoCcoQG_TZk4z031I5CI5ybVbkvMPY4539RxxGFnwg_j1LzHkGqe_nTEvuTmQMjeXuWF_m6W735hjrBp-QcG7HHnRsSowMgO4-RPWl12rWP6JLNeqoGevIJGW59tLef-HSJr2OObETMAcvHpAE4wUfTNGon4ot9sTIV0xu5fvgp71G0O");'></div>
+<div class="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors"></div>
+<div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+<div class="bg-primary/20 p-3 rounded-full mb-2 backdrop-blur-sm group-hover:bg-primary/40 transition-colors">
+<span class="material-symbols-outlined text-white" style="font-size: 32px;">theater_comedy</span>
+</div>
+<p class="text-white text-lg font-bold tracking-wide">Arts</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation -->
+<div class="absolute bottom-0 w-full bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-t border-gray-200 dark:border-white/5 pb-6 pt-3 px-6 z-50">
+<div class="flex items-center justify-between">
+<button class="flex flex-col items-center gap-1 group text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">home</span>
+<span class="text-[10px] font-medium group-hover:text-primary transition-colors">Feed</span>
+</button>
+<button class="flex flex-col items-center gap-1 group text-primary">
+<span class="material-symbols-outlined transition-colors">explore</span>
+<span class="text-[10px] font-medium transition-colors">Discover</span>
+</button>
+<button class="flex flex-col items-center justify-center -mt-6">
+<div class="bg-gradient-to-tr from-primary to-purple-400 rounded-full w-14 h-14 flex items-center justify-center shadow-lg shadow-primary/40 hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-white" style="font-size: 28px;">add</span>
+</div>
+</button>
+<button class="flex flex-col items-center gap-1 group text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">confirmation_number</span>
+<span class="text-[10px] font-medium group-hover:text-primary transition-colors">Tickets</span>
+</button>
+<button class="flex flex-col items-center gap-1 group text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">person</span>
+<span class="text-[10px] font-medium group-hover:text-primary transition-colors">Profile</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

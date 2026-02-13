@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Post-Event Recap &amp; Review</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#8c2bee",
+              "background-light": "#f7f6f8",
+              "background-dark": "#191022",
+              "surface-dark": "#2a1f36",
+            },
+            fontFamily: {
+              "display": ["Be Vietnam Pro", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased text-slate-900 dark:text-white selection:bg-primary selection:text-white">
+<div class="relative mx-auto flex h-full min-h-screen w-full max-w-md flex-col overflow-x-hidden bg-background-light dark:bg-background-dark pb-6">
+<!-- Header (Overlay) -->
+<div class="absolute top-0 left-0 right-0 z-20 flex items-center justify-between p-4 pt-6">
+<button class="flex size-10 items-center justify-center rounded-full bg-black/20 backdrop-blur-md text-white transition hover:bg-black/40">
+<span class="material-symbols-outlined">arrow_back_ios_new</span>
+</button>
+<button class="flex size-10 items-center justify-center rounded-full bg-black/20 backdrop-blur-md text-white transition hover:bg-black/40">
+<span class="material-symbols-outlined">ios_share</span>
+</button>
+</div>
+<!-- Video Hero Section -->
+<div class="relative m-2 mt-2 h-[60vh] overflow-hidden rounded-lg shadow-2xl bg-surface-dark group/video">
+<!-- Background Image mimicking video thumbnail -->
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Vibrant concert crowd at night with lasers and stage lights" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD5GknhMI4lgvNL2EPyOoCyLhkRVcSIph5jZlCrRZN6VaqqRDurPDKQwZ7HWuR7FOKYo2zj-CeHQ4BVEo8Kis-mqjOcjZbrppwnfPj49DqCtRG37J1d2eBtZU1fVzogH4y5n77bn3bIB6oGJm2KFJvXdCrsOFaZhO7rMXKsAu6vjdf_ipTt7noNQLLvnpmTCeEpPiEyDUDRpzldfJKV38WEe-WVZEgMbAVXvt07IQORY4sMvgY1BI-3J7Nx6JFYvlgdeSu7qTpRb9ZB");'>
+</div>
+<!-- Video Overlay Gradient -->
+<div class="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/90"></div>
+<!-- Play Button -->
+<div class="absolute inset-0 flex items-center justify-center">
+<button class="flex size-16 items-center justify-center rounded-full bg-white/20 backdrop-blur-sm text-white transition-transform hover:scale-105 active:scale-95 group-hover/video:bg-primary">
+<span class="material-symbols-outlined !text-[32px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<!-- Content Overlay -->
+<div class="absolute bottom-0 left-0 right-0 p-5 pt-12">
+<!-- Text Info -->
+<div class="mb-4">
+<h1 class="text-3xl font-bold leading-tight tracking-tight text-white drop-shadow-md">Electric Zoo 2024</h1>
+<p class="mt-1 text-sm font-medium text-white/80">Your Recap • Oct 24, 2023</p>
+</div>
+<!-- Scrubber -->
+<div class="flex flex-col gap-2">
+<div class="relative h-1.5 w-full rounded-full bg-white/30 backdrop-blur-sm">
+<!-- Progress -->
+<div class="absolute left-0 top-0 h-full w-[35%] rounded-full bg-primary shadow-[0_0_10px_rgba(140,43,238,0.5)]"></div>
+<!-- Thumb -->
+<div class="absolute top-1/2 -translate-y-1/2 left-[35%] size-3 rounded-full bg-white shadow-md"></div>
+</div>
+<div class="flex justify-between px-0.5 text-[10px] font-medium text-white/70">
+<span>0:15</span>
+<span>0:45</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Review Section -->
+<div class="flex flex-1 flex-col justify-end px-5 pt-6">
+<!-- Rating Header -->
+<div class="mb-5 flex flex-col gap-1">
+<h2 class="text-xl font-bold text-slate-900 dark:text-white">How was the experience?</h2>
+<p class="text-sm text-slate-500 dark:text-slate-400">Rate the vibe to unlock your badge.</p>
+</div>
+<!-- Stars -->
+<div class="mb-6 flex gap-3">
+<button class="group transition-transform hover:scale-110 focus:outline-none">
+<span class="material-symbols-outlined !text-[32px] text-yellow-400" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+<button class="group transition-transform hover:scale-110 focus:outline-none">
+<span class="material-symbols-outlined !text-[32px] text-yellow-400" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+<button class="group transition-transform hover:scale-110 focus:outline-none">
+<span class="material-symbols-outlined !text-[32px] text-yellow-400" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+<button class="group transition-transform hover:scale-110 focus:outline-none">
+<span class="material-symbols-outlined !text-[32px] text-yellow-400" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+<button class="group transition-transform hover:scale-110 focus:outline-none">
+<span class="material-symbols-outlined !text-[32px] text-slate-300 dark:text-slate-600 hover:text-yellow-400">star</span>
+</button>
+</div>
+<!-- Vibe Tags -->
+<div class="mb-6">
+<div class="flex gap-3 overflow-x-auto pb-2 hide-scrollbar">
+<button class="flex shrink-0 items-center gap-1.5 rounded-full border border-primary bg-primary/20 px-4 py-2 text-sm font-semibold text-primary transition active:scale-95">
+<span>🔥</span>
+<span>Lit</span>
+</button>
+<button class="flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white dark:border-slate-700 dark:bg-surface-dark px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 transition hover:bg-slate-50 dark:hover:bg-white/5 active:scale-95">
+<span>🔊</span>
+<span>Bass Heavy</span>
+</button>
+<button class="flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white dark:border-slate-700 dark:bg-surface-dark px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 transition hover:bg-slate-50 dark:hover:bg-white/5 active:scale-95">
+<span>💃</span>
+<span>Great Crowd</span>
+</button>
+<button class="flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white dark:border-slate-700 dark:bg-surface-dark px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 transition hover:bg-slate-50 dark:hover:bg-white/5 active:scale-95">
+<span>😵</span>
+<span>Crowded</span>
+</button>
+</div>
+</div>
+<!-- Write Review Input Trigger -->
+<div class="mb-8">
+<button class="flex w-full items-center justify-between rounded-2xl bg-slate-100 dark:bg-surface-dark p-4 text-left transition active:scale-[0.99]">
+<span class="text-sm font-medium text-slate-400">Write a review...</span>
+<span class="material-symbols-outlined text-slate-400 text-sm">edit</span>
+</button>
+</div>
+<!-- Action Buttons -->
+<div class="mt-auto flex flex-col gap-3 pb-2">
+<button class="relative flex h-14 w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-primary text-white font-bold shadow-lg shadow-primary/40 transition-all hover:brightness-110 active:scale-[0.98]">
+<span class="material-symbols-outlined">save_alt</span>
+<span>Save to Memories</span>
+</button>
+<button class="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-transparent text-sm font-bold text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-white/5 transition-colors">
+                    Post Review
+                </button>
+</div>
+</div>
+</div>
+</body></html>

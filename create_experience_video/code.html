@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Create Experience Video</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#8c2bee",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#191022",
+                    },
+                    fontFamily: {
+                        "display": ["Be Vietnam Pro", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .text-shadow {
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+        }
+        .drop-shadow-custom {
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-white font-display overflow-hidden select-none">
+<!-- Main Container -->
+<div class="relative h-screen w-full flex flex-col items-center justify-between overflow-hidden bg-black">
+<!-- Camera Viewport Simulation -->
+<div class="absolute inset-0 z-0">
+<img alt="A lively concert crowd with stage lights creating a vibrant atmosphere" class="w-full h-full object-cover" data-alt="A lively concert crowd with stage lights creating a vibrant atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClIrG2UV3f6iGuBHeAYgtW12e_-zsiHn-MhXiN7Hpgi5K7d8Yizh1L9R9Xj7L4w2WTuMCqccGH-XMBYdH28iGsWvMr-DHbQkW2za9Yb4m5ffX7Y7ATkuDhJO2V8JTM0fA-hbdMrCHmWk6yfA16dBIqRvB7DROgYHlIFn5I-_6rpvsRngxuEwR17yCjW356RRfn083AMiWqXNH_e2eqccDtiZ4ODob1bf9IqmDto2a5keqnbiq5hVfqHSRe57dpEdniY10I3yUZl0QX"/>
+<!-- Vignette / Gradient Overlay for UI Visibility -->
+<div class="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60 pointer-events-none"></div>
+</div>
+<!-- Top Controls Area -->
+<div class="relative z-10 w-full pt-14 pb-4 px-5 flex items-start justify-between">
+<!-- Close Button -->
+<button class="flex items-center justify-center size-10 rounded-full bg-black/20 backdrop-blur-md text-white hover:bg-black/40 transition-colors drop-shadow-custom">
+<span class="material-symbols-outlined text-2xl">close</span>
+</button>
+<!-- Add Sound Pill -->
+<button class="flex items-center gap-2 h-9 px-5 rounded-full bg-black/40 backdrop-blur-md text-white border border-white/10 hover:bg-black/50 transition-all drop-shadow-custom transform active:scale-95">
+<span class="material-symbols-outlined text-lg">music_note</span>
+<span class="text-sm font-bold truncate max-w-[120px]">Add Sound</span>
+</button>
+<!-- Spacer for visual balance with close button -->
+<div class="size-10"></div>
+</div>
+<!-- Right Sidebar Toolset -->
+<div class="absolute right-4 top-24 z-10 flex flex-col gap-6 items-center pt-4">
+<!-- Flip Camera -->
+<button class="group flex flex-col items-center gap-1">
+<div class="flex items-center justify-center size-10 rounded-full bg-black/10 backdrop-blur-sm group-hover:bg-black/30 transition-colors">
+<span class="material-symbols-outlined text-white text-2xl drop-shadow-md">flip_camera_ios</span>
+</div>
+<span class="text-[11px] font-medium text-white text-shadow tracking-wide">Flip</span>
+</button>
+<!-- Speed -->
+<button class="group flex flex-col items-center gap-1">
+<div class="flex items-center justify-center size-10 rounded-full bg-black/10 backdrop-blur-sm group-hover:bg-black/30 transition-colors">
+<span class="material-symbols-outlined text-white text-2xl drop-shadow-md">speed</span>
+</div>
+<span class="text-[11px] font-medium text-white text-shadow tracking-wide">Speed</span>
+</button>
+<!-- Filters -->
+<button class="group flex flex-col items-center gap-1">
+<div class="flex items-center justify-center size-10 rounded-full bg-black/10 backdrop-blur-sm group-hover:bg-black/30 transition-colors">
+<span class="material-symbols-outlined text-white text-2xl drop-shadow-md">auto_fix_high</span>
+</div>
+<span class="text-[11px] font-medium text-white text-shadow tracking-wide">Filters</span>
+</button>
+<!-- Timer -->
+<button class="group flex flex-col items-center gap-1">
+<div class="flex items-center justify-center size-10 rounded-full bg-black/10 backdrop-blur-sm group-hover:bg-black/30 transition-colors">
+<span class="material-symbols-outlined text-white text-2xl drop-shadow-md">timer</span>
+</div>
+<span class="text-[11px] font-medium text-white text-shadow tracking-wide">Timer</span>
+</button>
+<!-- Flash -->
+<button class="group flex flex-col items-center gap-1">
+<div class="flex items-center justify-center size-10 rounded-full bg-black/10 backdrop-blur-sm group-hover:bg-black/30 transition-colors">
+<span class="material-symbols-outlined text-white text-2xl drop-shadow-md">flash_on</span>
+</div>
+<span class="text-[11px] font-medium text-white text-shadow tracking-wide">Flash</span>
+</button>
+<!-- Expanded Sidebar arrow (optional context) -->
+<button class="group flex flex-col items-center gap-1 mt-2 opacity-60">
+<div class="flex items-center justify-center size-8 rounded-full bg-black/10 backdrop-blur-sm">
+<span class="material-symbols-outlined text-white text-xl">expand_more</span>
+</div>
+</button>
+</div>
+<!-- Bottom Controls Area -->
+<div class="relative z-10 w-full flex flex-col items-center justify-end pb-8 gap-5 bg-gradient-to-t from-black/80 to-transparent pt-12">
+<!-- Duration Segmented Control -->
+<div class="flex items-center justify-center">
+<div class="flex h-9 items-center justify-center rounded-full bg-black/40 backdrop-blur-md p-1 border border-white/10">
+<label class="relative flex cursor-pointer h-full items-center justify-center rounded-full px-4 group">
+<input class="peer sr-only" name="duration" type="radio" value="15s"/>
+<span class="text-white/70 text-sm font-semibold transition-colors peer-checked:text-white z-10">15s</span>
+<div class="absolute inset-0 rounded-full bg-white/20 opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+</label>
+<label class="relative flex cursor-pointer h-full items-center justify-center rounded-full px-4 group">
+<input checked="" class="peer sr-only" name="duration" type="radio" value="60s"/>
+<span class="text-white/70 text-sm font-semibold transition-colors peer-checked:text-primary z-10 peer-checked:font-bold">60s</span>
+<div class="absolute inset-0 rounded-full bg-white opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+</label>
+<label class="relative flex cursor-pointer h-full items-center justify-center rounded-full px-4 group">
+<input class="peer sr-only" name="duration" type="radio" value="3m"/>
+<span class="text-white/70 text-sm font-semibold transition-colors peer-checked:text-white z-10">3m</span>
+<div class="absolute inset-0 rounded-full bg-white/20 opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+</label>
+</div>
+</div>
+<!-- Main Shutter Controls -->
+<div class="flex w-full items-center justify-center gap-8 px-8">
+<!-- Gallery / Upload -->
+<button class="flex flex-col items-center justify-center gap-1 w-16 group">
+<div class="relative size-10 rounded-lg overflow-hidden border-2 border-white/20 group-hover:border-white transition-colors shadow-lg">
+<img alt="Small thumbnail preview of the last photo in gallery" class="w-full h-full object-cover opacity-80 group-hover:opacity-100" data-alt="Small thumbnail preview of the last photo in gallery" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6xGx7e81sYZeXsp4BB1Nr7NNXU1rRqPuP6wSYRF5EwbN6DdMOQZEYqU9MB50Z9u13iCAzUGlnEFR0EWnzLC2Wx1S-nJ9D0qgI4HZ66eLjObn_mlo0kzlhKEUtW6xr_HmqlUdRdvf_bg4mQEmypPs-qkbTYBApKuqWLBBa5cdM0sXVYGSDLejtXldy0Y_e7YYrstyW2kMedefhRGfis9jJzFmVK7NGG7WKyqCxifEhffICAYzYZEJz4xgFYoBLYyaU0pkatRQigZME"/>
+</div>
+<span class="text-[10px] font-semibold text-white/90 text-shadow">Upload</span>
+</button>
+<!-- Shutter Button -->
+<button class="relative flex shrink-0 items-center justify-center size-20 rounded-full border-4 border-white/30 bg-transparent transition-transform active:scale-95 touch-manipulation">
+<!-- Red Recording Circle -->
+<div class="size-[66px] rounded-full bg-primary shadow-[0_0_15px_rgba(140,43,238,0.5)] border-4 border-white"></div>
+<!-- Optional pulsing ring animation effect (visual only) -->
+<div class="absolute inset-0 rounded-full border border-white/10 scale-110"></div>
+</button>
+<!-- Effects -->
+<button class="flex flex-col items-center justify-center gap-1 w-16 group">
+<div class="flex items-center justify-center size-10 rounded-full bg-black/20 backdrop-blur-sm border border-white/10 group-hover:bg-black/40 transition-colors">
+<span class="material-symbols-outlined text-white text-2xl drop-shadow-md">auto_awesome</span>
+</div>
+<span class="text-[10px] font-semibold text-white/90 text-shadow">Effects</span>
+</button>
+</div>
+<!-- Bottom Tab Indicator (Simulated) -->
+<div class="flex gap-6 text-sm font-bold text-white/50 pt-2">
+<span class="text-white cursor-pointer drop-shadow-md">Camera</span>
+<span class="cursor-pointer hover:text-white/80 transition-colors drop-shadow-md">Templates</span>
+</div>
+</div>
+</div>
+</body></html>

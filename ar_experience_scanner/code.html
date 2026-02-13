@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AR Experience Scanner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#8c2bee",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#191022",
+                    },
+                    fontFamily: {
+                        "display": ["Be Vietnam Pro", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-white font-display overflow-hidden select-none">
+<!-- Main Container representing the phone screen -->
+<div class="relative flex h-screen w-full flex-col bg-black overflow-hidden">
+<!-- 1. Simulated Live Camera Feed (Background) -->
+<div class="absolute inset-0 z-0">
+<img class="h-full w-full object-cover opacity-90" data-alt="POV shot of a modern city street at night with neon lights, simulating a camera viewfinder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCaNYV4RGsJMlCwN_Vgtsy9H2ATKehC9hUSBnRf8kAv-JsHOkv78Q2ivPo9j9p65KwB1Aiz6b1WK8EbhrvDAfUrJ6GsahTA3Vd1lHBwfX4e4ldpL9aGucee_RFgvRjk3r1-qoipgmtBuVCSHDXHtDCOw8CHjz04e-q3EY9iWH0K3KAfjSJyWUV-f05hfr-ubyF9pH2sBd9DlSenkSOYeG_m6dyGRtzNB6tJE8KmeFIfIjGx_Ph2Q71Und12pUIw5hAtNfXNJkEtbmT"/>
+<!-- Overlay Gradients for Readability -->
+<div class="absolute inset-0 bg-gradient-to-b from-black/70 via-transparent to-black/90 pointer-events-none"></div>
+</div>
+<!-- 2. Top Navigation Bar (HUD Style) -->
+<div class="relative z-20 flex w-full items-center justify-between p-4 pt-12"> <!-- pt-12 accounts for status bar -->
+<!-- Back Button -->
+<button class="group flex h-12 w-12 items-center justify-center rounded-full bg-white/10 backdrop-blur-md border border-white/10 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-white group-hover:text-primary transition-colors">arrow_back</span>
+</button>
+<!-- Right Side Tools -->
+<div class="flex items-center gap-3">
+<!-- Mini-Map / Radar Widget -->
+<div class="relative h-12 w-12 overflow-hidden rounded-full border border-white/20 bg-black/40 backdrop-blur-md">
+<div class="absolute inset-0 bg-cover bg-center opacity-60" data-alt="Abstract map view of Tokyo streets" data-location="Tokyo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAu6SqQWuKMCulxM8DvljymMBz8urr0bjNlLmkAPKR0UP5TpjUMGRrWl0HvplQaEEnmTUNuAmhX8svLCkgGcRGiy8tv-iHldkPOCXGwI5FVqicBylUp1sJxRl6mYvrTQLt87_EAojHdHtA3Kf-q2eZmD8AHvNkP21BNy-wFoMEqaSB5TZw9ndQuVZBKVwBhC3ba7_DlINRNHyQJ8GaIvdlpYwKyzPcVwHSt24sBrkdIWhzP6ZUMimUx5EVeUx_hYpI0IkeCPoNZ7RE8");'>
+</div>
+<!-- Radar Ping Animation -->
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="h-2 w-2 rounded-full bg-primary shadow-[0_0_10px_#8c2bee]"></div>
+<div class="absolute h-8 w-8 rounded-full border border-primary/50 animate-ping"></div>
+</div>
+</div>
+<!-- Flash/Settings Toggle -->
+<button class="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 backdrop-blur-md border border-white/10 text-white">
+<span class="material-symbols-outlined">flash_on</span>
+</button>
+</div>
+</div>
+<!-- 3. Central AR Scanner Area -->
+<div class="relative z-10 flex flex-1 flex-col items-center justify-center px-6">
+<!-- Contextual Tooltip (Chips Component adaptation) -->
+<div class="mb-8 animate-bounce">
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary/90 pl-5 pr-5 shadow-[0_0_20px_rgba(140,43,238,0.4)] backdrop-blur-md border border-white/20">
+<span class="material-symbols-outlined text-sm font-bold">view_in_ar</span>
+<p class="text-white text-sm font-bold leading-normal tracking-wide">Poster Detected</p>
+</div>
+</div>
+<!-- Scanner Reticle (EmptyState adaptation) -->
+<div class="relative flex h-64 w-64 flex-col items-center justify-center rounded-3xl border border-white/10 bg-white/5 backdrop-blur-[2px]">
+<!-- Animated Scanning Line -->
+<div class="absolute left-0 right-0 top-0 h-[2px] w-full bg-gradient-to-r from-transparent via-primary to-transparent opacity-70 animate-[scan_3s_ease-in-out_infinite]" style="top: 10%;"></div>
+<!-- Corner Markers -->
+<div class="absolute -left-0.5 -top-0.5 h-8 w-8 rounded-tl-3xl border-l-4 border-t-4 border-primary shadow-[0_0_10px_rgba(140,43,238,0.5)]"></div>
+<div class="absolute -right-0.5 -top-0.5 h-8 w-8 rounded-tr-3xl border-r-4 border-t-4 border-primary shadow-[0_0_10px_rgba(140,43,238,0.5)]"></div>
+<div class="absolute -bottom-0.5 -left-0.5 h-8 w-8 rounded-bl-3xl border-l-4 border-b-4 border-primary shadow-[0_0_10px_rgba(140,43,238,0.5)]"></div>
+<div class="absolute -bottom-0.5 -right-0.5 h-8 w-8 rounded-br-3xl border-r-4 border-b-4 border-primary shadow-[0_0_10px_rgba(140,43,238,0.5)]"></div>
+<!-- Center Crosshair -->
+<div class="flex h-12 w-12 items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-white/50">add</span>
+</div>
+</div>
+<!-- Helper Text -->
+<p class="mt-6 text-center text-sm font-medium text-white/90 drop-shadow-md max-w-[200px]">
+                Align markers with target to unlock content
+            </p>
+</div>
+<!-- 4. Bottom Controls & Filter Carousel -->
+<div class="relative z-20 flex flex-col items-center pb-8 pt-4">
+<!-- Filter Name Headline -->
+<div class="flex flex-col items-center gap-1 pb-6">
+<h3 class="text-white tracking-wide text-xl font-bold leading-tight text-center drop-shadow-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">lock</span>
+                    Neon Cyber-City
+                </h3>
+<p class="text-xs font-medium text-gray-300 uppercase tracking-widest">Location Locked</p>
+</div>
+<!-- AR Filter Carousel -->
+<div class="flex w-full items-center justify-center gap-6 px-4 pb-8 overflow-x-auto no-scrollbar mask-image-linear-gradient">
+<!-- Inactive Filter -->
+<div class="flex flex-col items-center gap-2 opacity-50 transition-opacity hover:opacity-100">
+<div class="h-14 w-14 rounded-full border-2 border-white/30 p-1">
+<img class="h-full w-full rounded-full object-cover" data-alt="Abstract liquid oil gradient thumbnail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3cac5wvVmDAvMuYsPuNon45wk2vQ8H1anBwo5OX414TDXheIA2xc9p5-0LEy26WdNkyW5CdINKiq4vVTyFbKanpG1zhwJg20w8CKgWtz1y5x8-URDkN6TWi2NnY_4HAbnkm63GNdTiBgUN1EJ3Q8nZ8TBRB36XbnD1vtPxtgoqJ9tJ25PB12ebKVb7r9DaWq1PeflLf9Zk1eHn0IZFef8xNg6rngvgx0HjVHha99zn7ghVrDrObO-NjF3HMoh3k4AmXS-_JLCK8DP"/>
+</div>
+</div>
+<!-- Active Filter (Center) -->
+<div class="relative flex flex-col items-center gap-2 scale-110">
+<div class="h-16 w-16 rounded-full border-[3px] border-primary p-0.5 shadow-[0_0_20px_rgba(140,43,238,0.5)] bg-black/50 backdrop-blur-sm">
+<img class="h-full w-full rounded-full object-cover" data-alt="Neon cyberpunk city lights thumbnail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBm71Yfqm0V4TkYmn9nSSQ0oYVgvb_fLr06wy_FWzySqagAUny8QjZlIO5IRAxW-VJdAalu6X2iGLXywopP6lLqd7U_Q0X_TaTK7zBlOtL6i-CveF7EuaIpk_ZWkZuAq8pWRc_YMZON4jKWGoBe1tQl8pSZrIe0E9K-Z3_luPTEHQyMd5_c04W9jUwaYb_038wtz32Iie0uw-h5jZsMbRRcp-su3STB1hLm6wrDLUsEnLOTShOMCURiAHk_FmbE7hsbJLRnT4jxkId8"/>
+<!-- Lock Overlay -->
+<div class="absolute inset-0 flex items-center justify-center rounded-full bg-black/60">
+<span class="material-symbols-outlined text-white">lock</span>
+</div>
+</div>
+<div class="h-1.5 w-1.5 rounded-full bg-primary mt-1 shadow-[0_0_5px_#8c2bee]"></div>
+</div>
+<!-- Inactive Filter -->
+<div class="flex flex-col items-center gap-2 opacity-50 transition-opacity hover:opacity-100">
+<div class="h-14 w-14 rounded-full border-2 border-white/30 p-1">
+<img class="h-full w-full rounded-full object-cover" data-alt="Cyber security digital rain thumbnail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGiXjRCZzz2w3xM3W1_0IAaHzR5T18i8C9VE03SKL8Cm4tEzgQVS9JGDrZICxxglamzKOGB1vQ6vqLt4xGUGtSX1r8tHt4MotFvFoLqH0USBakUZ1etR2nMFOuSTcUQlInje6X5hF4n_i3-yMO_RWkymv_YiYaP34-FTb0s4PTfLdmP3_zvwzYHkRIeKiO7GeST7hXagbiOvhGLWRwCFUDmW4Kqmn6BshE2ZoVGqAFVdH9uDQzagj9FRtOGZbjBLxjOzaELr8vd5z4"/>
+</div>
+</div>
+<!-- Inactive Filter -->
+<div class="flex flex-col items-center gap-2 opacity-50 transition-opacity hover:opacity-100">
+<div class="h-14 w-14 rounded-full border-2 border-white/30 p-1">
+<img class="h-full w-full rounded-full object-cover" data-alt="Holographic iridescent texture thumbnail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB35bAECM3iX1UraW7ds6viAYArrjNynJrRteTcwxGTkYY42rpnEe_Z4nqKcgOrJ1FUTAc3uNBo5BnZT2A5nUa2bUEdb4CLPYeQJiP9sw-HAch-fitfWiyFmS5tjrPZlqJz3DwTWTCkGGqZeZnfAb2WfdU6b4rHGXU5FqxhnkaR5hr0Ela6dKxOXyRtovPued2sjchDtFXlOt3ugq-wrKLJ4iw8rmFQghCn69wIcIP1fsbrtiygnp_dnlmQKfRvIacSOZQkYCesl2cK"/>
+</div>
+</div>
+</div>
+<!-- Main Actions Row -->
+<div class="flex w-full items-center justify-between px-10">
+<!-- Gallery Action -->
+<button class="flex flex-col items-center gap-1.5 group">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 backdrop-blur-md border border-white/5 transition-all group-active:scale-95">
+<span class="material-symbols-outlined text-white">photo_library</span>
+</div>
+<span class="text-[10px] font-bold text-white tracking-wider uppercase opacity-80">Gallery</span>
+</button>
+<!-- Shutter Button -->
+<button class="relative flex h-20 w-20 items-center justify-center rounded-full border-[5px] border-white/90 bg-transparent transition-transform active:scale-95 shadow-2xl">
+<div class="h-[66px] w-[66px] rounded-full bg-primary shadow-inner hover:bg-[#7a25d1] transition-colors"></div>
+</button>
+<!-- Flip Camera Action -->
+<button class="flex flex-col items-center gap-1.5 group">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 backdrop-blur-md border border-white/5 transition-all group-active:scale-95">
+<span class="material-symbols-outlined text-white">cached</span>
+</div>
+<span class="text-[10px] font-bold text-white tracking-wider uppercase opacity-80">Flip</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Scan Animation Keyframes -->
+<style>
+        @keyframes scan {
+            0% { top: 5%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 95%; opacity: 0; }
+        }
+    </style>
+</body></html>

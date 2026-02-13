@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>3D Venue Map</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b8cee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-dark": "#192633",
+                        "surface-dark-transparent": "rgba(25, 38, 51, 0.85)",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                    backdropBlur: {
+                        xs: '2px',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Pulse animation for user location */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.33); opacity: 1; }
+            80%, 100% { opacity: 0; }
+        }
+        @keyframes pulse-dot {
+            0% { transform: scale(0.8); }
+            50% { transform: scale(1); }
+            100% { transform: scale(0.8); }
+        }
+        .pulse-ring {
+            animation: pulse-ring 1.25s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        .pulse-dot {
+            animation: pulse-dot 1.25s cubic-bezier(0.455, 0.03, 0.515, 0.955) -0.4s infinite;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white overflow-hidden h-screen w-screen selection:bg-primary selection:text-white">
+<!-- Full Screen Map Container -->
+<div class="relative w-full h-full group/design-root">
+<!-- 3D Map Background Layer -->
+<div class="absolute inset-0 z-0 bg-background-dark">
+<img class="w-full h-full object-cover opacity-60 mix-blend-overlay" data-alt="Abstract dark textured background for map base" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_1hfhgvmpgtlHBGu7Fy1IpASwafCAZe0TOFg5DpksxYyqI55yzmgL9IVTVJdImd209vJNp64yry53Fy14eZfum8hrzAC7ieXHFOFPmctRTjeLZbbWz_ny0lvlGhh9LXpTznEv4llnFau7i5UjMcLRk0AAu-MD60-6N8PY7xFp7yA47_sjpwP4ajvsF4Y6M_rkAZyK_wzqFxaqm3V4OM8__FYStQ-y-JhTb9IIVaAJvh2unh9zZ-6mUavC_xWjcwrcaDc1bR3bGA-y"/>
+<!-- Simulated 3D Map Content (Using an image to represent the 3D model) -->
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out scale-110" data-alt="3D isometric wireframe map of a large indoor convention center with neon blue glowing pathways" data-location="Convention Center" style="background-image: url('https://placeholder.pics/svg/300'); filter: contrast(1.2) brightness(0.6) hue-rotate(190deg) saturate(1.5);"></div>
+<!-- Gradient overlay for better text visibility -->
+<div class="absolute inset-0 bg-gradient-to-b from-background-dark/80 via-transparent to-background-dark/90 pointer-events-none"></div>
+</div>
+<!-- Simulated Map Markers (World Space UI) -->
+<div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+<!-- User Location -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
+<div class="relative flex h-8 w-8">
+<span class="pulse-ring absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex h-4 w-4 m-auto rounded-full bg-primary pulse-dot border-2 border-white"></span>
+</div>
+</div>
+<!-- Floating Label 1 -->
+<div class="absolute top-[35%] left-[20%] flex flex-col items-center gap-1 group cursor-pointer pointer-events-auto">
+<div class="bg-surface-dark/90 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/10 shadow-lg transform transition-transform group-hover:scale-110">
+<span class="text-xs font-bold tracking-wide">VIP Lounge</span>
+</div>
+<div class="h-8 w-0.5 bg-gradient-to-b from-white/50 to-transparent"></div>
+<div class="w-2 h-2 rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)]"></div>
+</div>
+<!-- Floating Label 2 (Active/Selected) -->
+<div class="absolute top-[45%] right-[25%] flex flex-col items-center gap-1 group cursor-pointer pointer-events-auto">
+<div class="bg-primary/90 backdrop-blur-md px-3 py-1.5 rounded-lg border border-primary/50 shadow-[0_0_15px_rgba(43,140,238,0.5)] transform scale-110">
+<span class="text-xs font-bold tracking-wide text-white">Main Stage</span>
+</div>
+<div class="h-12 w-0.5 bg-gradient-to-b from-primary to-transparent"></div>
+<div class="w-3 h-3 rounded-full bg-primary shadow-[0_0_15px_rgba(43,140,238,1)]"></div>
+</div>
+</div>
+<!-- UI Layer (Screen Space) -->
+<div class="relative z-10 flex flex-col h-full pointer-events-none">
+<!-- Top Header Area -->
+<div class="pointer-events-auto flex flex-col gap-4 p-4 pt-12 pb-2 bg-gradient-to-b from-background-dark via-background-dark/90 to-transparent">
+<!-- Top Navigation Row -->
+<div class="flex items-center justify-between mb-1">
+<button class="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-dark/50 backdrop-blur-md text-white hover:bg-surface-dark transition-colors border border-white/5">
+<span class="material-symbols-outlined" style="font-size: 24px;">arrow_back</span>
+</button>
+<h2 class="text-white text-lg font-bold tracking-tight shadow-black drop-shadow-md">Venue Map</h2>
+<button class="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-dark/50 backdrop-blur-md text-white hover:bg-surface-dark transition-colors border border-white/5">
+<span class="material-symbols-outlined" style="font-size: 24px;">settings</span>
+</button>
+</div>
+<!-- Search Bar -->
+<div class="w-full shadow-lg">
+<label class="flex flex-col w-full h-12">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full backdrop-blur-md bg-surface-dark-transparent border border-white/10 focus-within:border-primary/50 transition-colors">
+<div class="text-[#92adc9] flex items-center justify-center pl-4 pr-2">
+<span class="material-symbols-outlined" style="font-size: 24px;">search</span>
+</div>
+<input class="flex w-full min-w-0 flex-1 bg-transparent border-none text-white focus:outline-0 focus:ring-0 placeholder:text-[#92adc9] px-2 text-base font-medium leading-normal" placeholder="Find booths, food, restrooms..." value=""/>
+<div class="flex items-center justify-center pr-4 text-white/50">
+<span class="material-symbols-outlined" style="font-size: 20px;">mic</span>
+</div>
+</div>
+</label>
+</div>
+<!-- Chips Row -->
+<div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mask-linear-fade">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface-dark-transparent backdrop-blur-md border border-white/10 pl-3 pr-4 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary" style="font-size: 20px;">restaurant</span>
+<p class="text-white text-sm font-medium">Food</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface-dark-transparent backdrop-blur-md border border-white/10 pl-3 pr-4 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-purple-400" style="font-size: 20px;">checkroom</span>
+<p class="text-white text-sm font-medium">Merch</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface-dark-transparent backdrop-blur-md border border-white/10 pl-3 pr-4 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-blue-300" style="font-size: 20px;">wc</span>
+<p class="text-white text-sm font-medium">Restrooms</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface-dark-transparent backdrop-blur-md border border-white/10 pl-3 pr-4 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-red-400" style="font-size: 20px;">medical_services</span>
+<p class="text-white text-sm font-medium">First Aid</p>
+</button>
+</div>
+</div>
+<!-- Middle Spacer / Interactive Map Area -->
+<div class="flex-1 w-full relative pointer-events-none">
+<!-- Right Side Controls -->
+<div class="absolute right-4 top-4 flex flex-col gap-6 pointer-events-auto items-end">
+<!-- Floor Selector -->
+<div class="bg-surface-dark-transparent backdrop-blur-md rounded-xl p-1.5 flex flex-col gap-1 border border-white/10 shadow-xl">
+<button class="w-10 h-10 rounded-lg flex items-center justify-center text-white/50 hover:bg-white/5 transition-colors text-sm font-bold">R</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center text-white/50 hover:bg-white/5 transition-colors text-sm font-bold">L3</button>
+<button class="w-10 h-10 rounded-lg bg-primary text-white flex items-center justify-center shadow-lg text-sm font-bold">L2</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center text-white/50 hover:bg-white/5 transition-colors text-sm font-bold">L1</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center text-white/50 hover:bg-white/5 transition-colors text-sm font-bold">G</button>
+</div>
+<!-- Map Controls -->
+<div class="bg-surface-dark-transparent backdrop-blur-md rounded-xl p-1 flex flex-col gap-0.5 border border-white/10 shadow-xl">
+<button class="flex size-10 items-center justify-center text-white hover:text-primary transition-colors">
+<span class="material-symbols-outlined" style="font-size: 24px;">add</span>
+</button>
+<div class="h-px w-6 bg-white/10 mx-auto"></div>
+<button class="flex size-10 items-center justify-center text-white hover:text-primary transition-colors">
+<span class="material-symbols-outlined" style="font-size: 24px;">remove</span>
+</button>
+<div class="h-px w-6 bg-white/10 mx-auto"></div>
+<button class="flex size-10 items-center justify-center text-primary active:text-white transition-colors">
+<span class="material-symbols-outlined" style="font-size: 20px; font-variation-settings: 'FILL' 1;">near_me</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bottom Area: POI Card & Main CTA -->
+<div class="pointer-events-auto p-4 pb-8 flex flex-col gap-4 bg-gradient-to-t from-background-dark via-background-dark/95 to-transparent">
+<!-- Selected POI Card (Simulated TikTok-style preview) -->
+<div class="bg-surface-dark rounded-xl border border-white/10 p-3 flex gap-3 shadow-2xl animate-fade-in-up">
+<div class="relative w-20 h-24 shrink-0 rounded-lg overflow-hidden bg-black group">
+<!-- Video Thumbnail Placeholder -->
+<img class="w-full h-full object-cover opacity-80" data-alt="Concert crowd at main stage with lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBN9VLF_-Q2rTqpM_Dqtlbz5m_QvRMmovDk3uBv1PqzUSlPOjNUDavYuDUDB1ooSFJrU_w-B1sFVvx_DwkpOGpDiMxD236ZqeeP7xu_7FjZMPPetigrwVvPfKbHSzPHiFqMXd4uUVcb6uRsV3WJzpsow7e1VIA4cbj_GXvGK1JRiljOrkybWod_k4qNSlWyiodTsHqGQxUdAFh0hzIcMPbpaLiOhMrwxNlV6RLhsViq1qSVseY1hM3k_rUcEsancKkPJei-Kt1N8txJ"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/20">
+<div class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center border border-white/50">
+<span class="material-symbols-outlined text-white" style="font-size: 18px; font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-1 right-1 bg-black/60 px-1 rounded text-[10px] font-mono text-white">LIVE</div>
+</div>
+<div class="flex flex-col justify-center flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-white font-bold text-base leading-tight truncate">Main Stage</h3>
+<p class="text-primary text-xs font-medium mt-0.5">Live Now: Keynote Speech</p>
+</div>
+<button class="text-white/50 hover:text-white">
+<span class="material-symbols-outlined" style="font-size: 20px;">close</span>
+</button>
+</div>
+<div class="flex items-center gap-2 mt-2">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border border-surface-dark bg-gray-600 bg-cover" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDfK8Bpn9UotF-T4q9QL2LaXSFXNgP3QnaEUyx5-ba7X7-8IdOGkMYHTDKPbzzRVINJgW--kfDPPKnzT509iWo2MLBcidymdhiWNEB5b5RLM_V0LBuAlGe34m1cskeCScjfmqrP6TkhemRgAQgzcg0vza1xveAaFmdPZTheByls8Hn-aNN9Mt7Aj7UuQWxYV4gZTfiNE4tnzHUecDQXGrOwKVfF_M_F5t9myL-oIIjBwZ9A8ZS0ydtsDeeqgAZoVD9VLjnr0X6He-8h');"></div>
+<div class="w-6 h-6 rounded-full border border-surface-dark bg-gray-600 bg-cover" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAU5DRGsI1GY6JyRckv6yi4ZuaRXeuAFDGH3h1Ewu3l3gI2Etd6fLsDPy3Aoz6PjRLgh3suHEeZZ5_rg9SlF48KRx_MWLmtqrg7vh0OJyo-aKP-fHatZErki6KPRQ9XB-15X7RVbXejdB3rZdo0A4je6oU6CQWtutnkJSgYLucN_7pVyW2AXr3cXWjMk5gz1WIEl1ygtgC74MMs4RHdRe-R-yCXpByIvO6cNwcn-fPAypq1R54gSu-1nDeKt20UAPnK4Pt12T7uFLN9');"></div>
+<div class="w-6 h-6 rounded-full border border-surface-dark bg-gray-600 bg-cover flex items-center justify-center text-[8px] font-bold bg-gray-700 text-white">+82</div>
+</div>
+<span class="text-xs text-gray-400">friends are here</span>
+</div>
+</div>
+</div>
+<!-- FAB - Find My Seat -->
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 px-5 bg-primary hover:bg-primary/90 active:scale-[0.98] transition-all text-white shadow-[0_0_20px_rgba(43,140,238,0.4)]">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" style="font-size: 24px;">confirmation_number</span>
+<span class="text-base font-bold tracking-wide">Find My Seat</span>
+</div>
+<!-- Ticket info pill -->
+<div class="ml-auto bg-white/20 px-2 py-0.5 rounded text-xs font-medium">
+                        SEC 102
+                    </div>
+</button>
+</div>
+</div>
+</div>
+</body></html>

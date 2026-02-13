@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Event Memory Capsule Creator</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#256af4",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white overflow-hidden h-screen w-full relative selection:bg-primary/30">
+<!-- Camera Viewport (Background) -->
+<div class="absolute inset-0 z-0 bg-gray-900">
+<!-- Main Camera Feed -->
+<img class="w-full h-full object-cover opacity-90" data-alt="First person view of a vibrant concert crowd with stage lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAS9Y2k_ZtLLiQ65mdMZ-SZHd_e9v5z9k9aLJ71QwBwHwCQtfEGs4hSG0KOIAgprKr5HNbuB-nptPChGqBd8HnvuqlubcQrIuQHnfK5FVJloE6lUhoBJXHPWFBz-ZxC3vT7jD9k3Fde2YFELjT9WPAO1ywuV1LOIbvKjKN7JI2_ko86MihrpskzFTxompH2QBjN9tShY2POmyUc4nwxk6UMMU08_nzt0e4klXVTscoHA4XwoAQq0KSF3eJJ3RYmtToiFJNBdfbvhM4_"/>
+<!-- Time-Travel Filter Overlay (90s Camcorder Vibe) -->
+<div class="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/60 pointer-events-none mix-blend-overlay"></div>
+<div class="absolute inset-0 opacity-[0.08] pointer-events-none" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC4qfG6GomZI5O8KPA4ir10Wne-oHHw_L57qcDIWibOYSFBpzYKZ0Atrd8bZAXQVRaG5sofPkC0MoWhUn9Hq_57QH7jGnOvaXO3tS2IMcuV4UvC2GQ7FvTcvitP-7H4x13UmMBwH-rf8MuiNg-j5BVW-DK4yrPLcdVN3jU6u9GB3JdbLjLbACF7QM4mHbg43dikUQzxsrN3opK84icf7kccly9JiRrR32m5pBgOoHrLouB14_-K6wHne3NV045Ymp9E4aJMUULV1xjv');"></div>
+<!-- Rec Indicator & Timestamp (Old Camcorder Style) -->
+<div class="absolute top-24 left-6 flex flex-col gap-1 pointer-events-none opacity-80">
+<div class="flex items-center gap-2">
+<div class="size-3 rounded-full bg-red-500 animate-pulse"></div>
+<span class="text-xl font-mono font-bold tracking-widest drop-shadow-md">REC</span>
+</div>
+<span class="text-sm font-mono tracking-wider drop-shadow-md text-white/80">SP 0:00:14</span>
+<span class="text-xs font-mono tracking-wider drop-shadow-md text-white/60">JUN 24 1998</span>
+</div>
+</div>
+<!-- Top Navigation -->
+<div class="absolute top-0 left-0 right-0 z-30 pt-12 pb-4 px-4 bg-gradient-to-b from-black/80 to-transparent flex items-center justify-between">
+<!-- Close Button -->
+<button class="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/10 backdrop-blur-md text-white hover:bg-white/20 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 24px;">close</span>
+</button>
+<!-- Title -->
+<div class="flex flex-col items-center flex-1">
+<h2 class="text-white text-base font-bold leading-tight tracking-wide drop-shadow-md">Memory Capsule</h2>
+<div class="flex items-center gap-2 mt-1">
+<div class="h-1.5 w-16 bg-white/20 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[45%] rounded-full shadow-[0_0_10px_rgba(37,106,244,0.5)]"></div>
+</div>
+<span class="text-[10px] font-bold text-white/80">14s / 30s</span>
+</div>
+</div>
+<!-- Next Button -->
+<button class="flex h-10 px-6 items-center justify-center rounded-full bg-primary hover:bg-primary/90 transition-colors text-white text-sm font-bold tracking-wide shadow-lg shadow-primary/20">
+            Next
+        </button>
+</div>
+<!-- Right-Side Action Stack -->
+<div class="absolute top-32 right-4 z-20 flex flex-col items-end gap-6">
+<!-- Filter Control -->
+<div class="flex flex-col items-center gap-1 group">
+<button class="size-12 rounded-full bg-black/40 backdrop-blur-md border border-white/10 flex items-center justify-center text-white shadow-lg transition-transform active:scale-95 group-hover:bg-black/50">
+<span class="material-symbols-outlined text-primary drop-shadow-[0_0_8px_rgba(37,106,244,0.8)]" style="font-size: 24px;">auto_fix</span>
+</button>
+<span class="text-white text-[11px] font-bold tracking-wide drop-shadow-md">VHS 98</span>
+</div>
+<!-- Voiceover -->
+<div class="flex flex-col items-center gap-1 group">
+<button class="size-12 rounded-full bg-black/40 backdrop-blur-md border border-white/10 flex items-center justify-center text-white shadow-lg transition-transform active:scale-95 group-hover:bg-black/50">
+<span class="material-symbols-outlined" style="font-size: 24px;">mic</span>
+</button>
+<span class="text-white text-[11px] font-bold tracking-wide drop-shadow-md">Voice</span>
+</div>
+<!-- Flash -->
+<div class="flex flex-col items-center gap-1 group">
+<button class="size-12 rounded-full bg-black/40 backdrop-blur-md border border-white/10 flex items-center justify-center text-white shadow-lg transition-transform active:scale-95 group-hover:bg-black/50">
+<span class="material-symbols-outlined" style="font-size: 24px;">flash_on</span>
+</button>
+<span class="text-white text-[11px] font-bold tracking-wide drop-shadow-md">Flash</span>
+</div>
+<!-- Timer -->
+<div class="flex flex-col items-center gap-1 group">
+<button class="size-12 rounded-full bg-black/40 backdrop-blur-md border border-white/10 flex items-center justify-center text-white shadow-lg transition-transform active:scale-95 group-hover:bg-black/50">
+<span class="material-symbols-outlined" style="font-size: 24px;">timer</span>
+</button>
+<span class="text-white text-[11px] font-bold tracking-wide drop-shadow-md">Timer</span>
+</div>
+</div>
+<!-- Center Tip (Overlay) -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none opacity-0 animate-[fadeInOut_3s_ease-in-out_forwards]">
+<p class="text-white/80 text-sm font-medium backdrop-blur-sm bg-black/20 px-4 py-2 rounded-full border border-white/10">
+            Swipe left to change era
+        </p>
+</div>
+<!-- Bottom Dock -->
+<div class="absolute bottom-0 left-0 right-0 z-30 flex flex-col justify-end bg-gradient-to-t from-black via-black/90 to-transparent pb-8 pt-12">
+<!-- Timeline Editor Strip -->
+<div class="flex flex-col gap-2 mb-6">
+<div class="flex items-center justify-between px-4 mb-1">
+<p class="text-xs font-bold text-white/70 uppercase tracking-wider">Timeline</p>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-size: 14px;">cut</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Trim Mode</span>
+</div>
+</div>
+<div class="flex items-center gap-3 overflow-x-auto px-4 pb-2 no-scrollbar scroll-smooth">
+<!-- Clip 1 (Active/Selected) -->
+<div class="relative shrink-0 group">
+<div class="w-24 h-16 rounded-xl overflow-hidden ring-2 ring-primary ring-offset-2 ring-offset-black/50 relative">
+<img class="w-full h-full object-cover" data-alt="Thumbnail of people dancing at a concert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgJSG1Eid6VfiQ_Uf70w_sb23Q1CVjXwVp1K1S-bnigKYO93W_4o3Ptag7ExP419aazd5ShKv9gLzeHQsWrCYwPZongtJ7GJHYGjcMa15s_uWitV4_vrFEPHOvR4-ffhg-iot3NKOv0qtaVDBVhg3klX6viQpV1A4RFwCLuB975ZBXkmamxKY3HsdJkGNFysPDA_l0mAU1LU6zVgts5bqzYbL8NwVzSHBy51vkvoP6VDz5EDr1fjQXfb5r6NwvLeFhrl4Dy2mDBdfg"/>
+<div class="absolute inset-0 bg-primary/10"></div>
+<!-- Clip Duration -->
+<div class="absolute bottom-1 right-1 bg-black/60 backdrop-blur-sm px-1.5 py-0.5 rounded text-[9px] font-mono font-bold">0:04</div>
+</div>
+<!-- Trim Handles (Visual) -->
+<div class="absolute -left-1 top-1/2 -translate-y-1/2 h-8 w-1.5 bg-white rounded-full shadow-lg"></div>
+<div class="absolute -right-1 top-1/2 -translate-y-1/2 h-8 w-1.5 bg-white rounded-full shadow-lg"></div>
+</div>
+<!-- Clip 2 -->
+<div class="relative shrink-0 opacity-60 hover:opacity-100 transition-opacity">
+<div class="w-20 h-16 rounded-xl overflow-hidden border border-white/20 relative">
+<img class="w-full h-full object-cover grayscale" data-alt="Thumbnail of a stage performance with lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCODlMokSCowHmeReRbgoun1Ynp7D8VGsNkGAZeX8VP_5fEiGJO6iNlObgMeoKCnPTm3jrAvrLv3CSvIOgrNs2P6WLa56TqxR4M67TH4toxGHYcw97NySh8ZzouGkGJv4Stx9JAm0kt29kElMLHuKWOKtS4T25vcHCXloBS9xFIaY6dkiYRD1IlHfq3t67y2jkIEpzNzPxZjCCxRHWwI2D3LM4yxxbR-vYpjm2TeSawWAWVmGFgdmOvynsf7nj7BeLsJ9pmbatAVoNx"/>
+<div class="absolute bottom-1 right-1 bg-black/60 backdrop-blur-sm px-1.5 py-0.5 rounded text-[9px] font-mono font-bold">0:03</div>
+</div>
+</div>
+<!-- Clip 3 -->
+<div class="relative shrink-0 opacity-60 hover:opacity-100 transition-opacity">
+<div class="w-28 h-16 rounded-xl overflow-hidden border border-white/20 relative">
+<img class="w-full h-full object-cover grayscale" data-alt="Thumbnail of a surfer in the sunset" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1dpUWcblVoYMEz5idI2xFND7_SNWzR_qpHJoQhjLTbpIvSht2UcbuU9L4sHoRUVO8wB3w0GnGdxk3pHyO4FEFdRC1Dxhn6X1gNZa3WQ5ivlC0RQb70jCf0rRNbqYJzqiJpiul2PfmoTlOaVMDMiJNmkfNwWsGe-fLmR2hpPD6azv9kY4W44zZNpf-c3wAe9X9trgiJ_CdjZC5lOcD7EQa3TWz34nYrTc2H4P6nOyDmSuAF3wtvICGXNVtp60QYSm_rp_45Fa506UZ"/>
+<div class="absolute bottom-1 right-1 bg-black/60 backdrop-blur-sm px-1.5 py-0.5 rounded text-[9px] font-mono font-bold">0:07</div>
+</div>
+</div>
+<!-- Add Clip Button -->
+<button class="shrink-0 w-12 h-16 rounded-xl border border-dashed border-white/30 bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-white/50" style="font-size: 24px;">add</span>
+</button>
+</div>
+</div>
+<!-- Camera Controls -->
+<div class="flex items-center justify-center gap-12 px-6 pt-2">
+<!-- Gallery Button -->
+<button class="flex shrink-0 items-center justify-center rounded-xl size-12 bg-black/40 border border-white/10 overflow-hidden hover:scale-105 transition-transform">
+<img class="w-full h-full object-cover opacity-80" data-alt="Most recent photo in gallery" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAGwyb7jSUxzRzAH0CA8Mp-ECNjM3n4l_eWZ6fo8lwhD2uFNsXkDllilTHDr-m6WGB39pizbmjOpXPDuaR803Xq5Uc_N1KL2p-ZHvPt004xarQYSrO--bjqxfPbbBsZl4ZhMlYdeHOOdw11HHzsZzi6CeLvPXp13fjSOl9GsI-xgYHtBo3O2AW9fXugHV-OsvB1ifiJ3JVkGTY58jW3cEA_SpImW0vIKTzAGsN3nKE6baYJuT4xTlJquzzBfdN7CS0xSLan0mv_Udj"/>
+</button>
+<!-- Shutter Button with Progress Ring -->
+<div class="relative flex items-center justify-center group cursor-pointer">
+<!-- Outer Glow -->
+<div class="absolute inset-0 rounded-full bg-primary/20 blur-xl group-hover:bg-primary/30 transition-all"></div>
+<!-- SVG Ring -->
+<svg class="size-20 -rotate-90 transform" viewbox="0 0 100 100">
+<!-- Track -->
+<circle class="text-white/20" cx="50" cy="50" fill="none" r="46" stroke="currentColor" stroke-width="3"></circle>
+<!-- Progress (45% filled) -->
+<circle class="text-primary drop-shadow-[0_0_8px_rgba(37,106,244,0.6)]" cx="50" cy="50" fill="none" r="46" stroke="currentColor" stroke-dasharray="289" stroke-dashoffset="158" stroke-linecap="round" stroke-width="3"></circle>
+</svg>
+<!-- Inner Button -->
+<button class="absolute size-16 rounded-full bg-white border-4 border-white/10 shadow-[inset_0_-4px_8px_rgba(0,0,0,0.2)] hover:scale-95 transition-all active:scale-90 flex items-center justify-center">
+<div class="size-4 rounded bg-primary/20 opacity-0 group-active:opacity-100 transition-opacity"></div>
+</button>
+</div>
+<!-- Flip Camera -->
+<button class="flex shrink-0 items-center justify-center rounded-full size-12 bg-black/40 border border-white/10 text-white hover:bg-white/10 transition-colors active:rotate-180 transition-transform duration-300">
+<span class="material-symbols-outlined" style="font-size: 24px;">flip_camera_ios</span>
+</button>
+</div>
+</div>
+<!-- Keyframe animation for hint text -->
+<style>
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translate(-50%, -40%); }
+            20% { opacity: 1; transform: translate(-50%, -50%); }
+            80% { opacity: 1; transform: translate(-50%, -50%); }
+            100% { opacity: 0; transform: translate(-50%, -60%); }
+        }
+    </style>
+</body></html>
